@@ -125,6 +125,7 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);mi
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -198,18 +199,15 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);mi
     <div class="col-body">
 
       <div class="kpi-grid">
-        <div class="kpi"><div class="k">Pairs</div><div class="v" id="kPairs">60,000</div></div>
-        <div class="kpi"><div class="k">Variants</div><div class="v" id="kVar">4,976</div></div>
-        <div class="kpi"><div class="k">Entropy</div><div class="v" id="kEnt">4.885</div></div>
-        <div class="kpi"><div class="k">θ</div><div class="v" id="kTh">0.246</div></div>
+        <div class="kpi"><div class="k">Output rows</div><div class="v" id="kPairs">—</div></div>
+        <div class="kpi"><div class="k">PageXML files</div><div class="v" id="kVar">—</div></div>
+        <div class="kpi"><div class="k">Last output</div><div class="v" id="kEnt">—</div></div>
+        <div class="kpi"><div class="k">Exit code</div><div class="v" id="kTh">—</div></div>
       </div>
 
-      <div class="tree-section" style="border-bottom:1px solid var(--bdr);padding:0 0 4px;margin-bottom:8px">EM Iterations</div>
+      <div class="tree-section" style="border-bottom:1px solid var(--bdr);padding:0 0 4px;margin-bottom:8px">Pipeline Status</div>
       <div class="em-iter" id="emIter">
-        <div class="em-row"><span class="lbl">Iter 1</span><span class="v">θ=0.412 · E=9.541</span></div>
-        <div class="em-row"><span class="lbl">Iter 2</span><span class="v">θ=0.318 · E=7.122</span></div>
-        <div class="em-row"><span class="lbl">Iter 3</span><span class="v">θ=0.268 · E=5.901</span></div>
-        <div class="em-row"><span class="lbl">Iter 4 ✓</span><span class="v">θ=0.246 · E=4.885</span></div>
+        <div class="em-row"><span class="lbl">No run yet</span><span class="v">Click "Run pipeline.py" to start</span></div>
       </div>
 
       <div class="tree-section" style="border-bottom:1px solid var(--bdr);padding:0 0 4px;margin:14px 0 8px">Parameters</div>
@@ -275,7 +273,7 @@ import numpy as np
 import pandas as pd
 
 VERSION = "42.1"
-BASELINE = "05c"          # Ben Hayyim 1525 (Mikraot Gedolot)
+BASELINE = "05c"          # Ben Hayyim 1525 (Miqraʾot Gedolot)
 MAX_ITER = 4
 EPS = 1e-3
 
@@ -599,41 +597,72 @@ function clearConsole(){
   logLine('<span class="em">pipeline.py v42.1</span> console cleared','');
 }
 
-/* ── Run pipeline (simulated EM) ─────────────────────────────── */
-let iter = 0;
-const ITERS = [
-  {theta:0.4120, ent:9.541},
-  {theta:0.3180, ent:7.122},
-  {theta:0.2680, ent:5.901},
-  {theta:0.2460, ent:4.885},
-];
-function runPipeline(){
-  iter = 0;
-  logLine('<span class="em">→ pipeline.py</span> starting eCBGM v42.1 …','ok');
-  logLine('  loading 55 witnesses · baseline=05c');
-  logLine('  60,000 alignment pairs ready');
-  const t = setInterval(()=>{
-    if(iter>=ITERS.length){ clearInterval(t); logLine('✓ <span class="em">converged</span> · ECM coherence vs 05c: −0.4830','ok'); return; }
-    const r = ITERS[iter];
-    iter++;
-    logLine(`  iter ${iter}/4 · θ=${r.theta.toFixed(4)} · H=${r.ent.toFixed(4)}`);
-    document.getElementById('iterLbl').textContent = `${iter}/4`;
-    document.getElementById('thetaLbl').textContent = r.theta.toFixed(4);
-  }, 600);
+/* ── Run pipeline (real backend) ─────────────────────────────── */
+function authHeaders(extra){
+  const token=sessionStorage.getItem('masorah_token')||'';
+  return Object.assign({'Content-Type':'application/json'},token?{'Authorization':'Bearer '+token}:{},extra||{});
 }
-function emStep(){
-  if(iter<ITERS.length){
-    const r = ITERS[iter]; iter++;
-    logLine(`  iter ${iter}/4 · θ=${r.theta.toFixed(4)} · H=${r.ent.toFixed(4)}`);
-    document.getElementById('iterLbl').textContent = `${iter}/4`;
-    document.getElementById('thetaLbl').textContent = r.theta.toFixed(4);
-  } else { logLine('Max iterations reached','warn'); }
+let _pipelineWS=null;
+function connectPipelineLog(){
+  try{
+    if(_pipelineWS && _pipelineWS.readyState===WebSocket.OPEN) return;
+    _pipelineWS=new WebSocket('ws://localhost:8000/ws/log');
+    _pipelineWS.onmessage=(ev)=>{ logLine(ev.data,'ok'); };
+    _pipelineWS.onerror=()=>{};
+    _pipelineWS.onclose=()=>{ _pipelineWS=null; };
+  }catch(e){}
 }
-function saveFile(){ logLine(`Saved ${currentFile} → corpus/`,'ok'); }
-function exportJSON(){
-  const blob = new Blob([JSON.stringify({version:'42.1',iters:ITERS,coherence_05c:-0.4830},null,2)],{type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='em_output_v42.1.json'; a.click();
-  logLine('Exported em_output_v42.1.json','ok');
+async function runPipeline(){
+  logLine('<span class="em">→ pipeline.py</span> requesting real run via /api/v1/engine/run-script …','ok');
+  connectPipelineLog();
+  try{
+    const r=await fetch('http://localhost:8000/api/v1/engine/run-script',{
+      method:'POST',headers:authHeaders(),body:JSON.stringify({filename:'pipeline.py'}),
+      signal:AbortSignal.timeout(8000)
+    });
+    if(r.status===409){ logLine('A pipeline run is already in progress — see status panel','warn'); refreshPipelineStatus(); return; }
+    if(r.status===401||r.status===403){ logLine('Not authorized (level 4+ required) — sign in via Launch_Masorah.bat login','warn'); return; }
+    if(!r.ok){ logLine('Pipeline API offline or errored (status '+r.status+')','warn'); return; }
+    const d=await r.json();
+    logLine('  '+(d.message||'started'),'ok');
+    refreshPipelineStatus();
+  }catch(e){
+    logLine('Masorah API offline (Launch_Masorah.bat not running) — cannot start a real run','warn');
+  }
+}
+function emStep(){ refreshPipelineStatus(); }
+function saveFile(){ logLine(`Save (editor pane only — not wired to a file write yet)`,'warn'); }
+async function exportJSON(){
+  try{
+    const r=await fetch('http://localhost:8000/api/v1/pipeline/status',{headers:authHeaders(),signal:AbortSignal.timeout(4000)});
+    const d=r.ok?await r.json():{found:false,reason:'status endpoint unreachable'};
+    const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pipeline_status.json'; a.click();
+    logLine('Exported pipeline_status.json','ok');
+  }catch(e){ logLine('Export failed — API offline','warn'); }
+}
+async function refreshPipelineStatus(){
+  try{
+    const r=await fetch('http://localhost:8000/api/v1/pipeline/status',{headers:authHeaders(),signal:AbortSignal.timeout(4000)});
+    if(!r.ok) return;
+    const d=await r.json();
+    const out=d.output||{};
+    const kPairs=document.getElementById('kPairs'),kVar=document.getElementById('kVar'),kEnt=document.getElementById('kEnt'),kTh=document.getElementById('kTh');
+    if(kPairs) kPairs.textContent = (out.found && out.rows!=null) ? out.rows.toLocaleString() : '—';
+    if(kVar) kVar.textContent = (d.input && d.input.pagexml_file_count!=null) ? d.input.pagexml_file_count : '—';
+    if(kEnt) kEnt.textContent = (out.found && out.modified) ? out.modified.slice(0,16).replace('T',' ') : '—';
+    if(kTh) kTh.textContent = (d.exit_code!=null) ? d.exit_code : '—';
+    const em=document.getElementById('emIter');
+    if(em){
+      if(d.running){
+        em.innerHTML='<div class="em-row"><span class="lbl">Running…</span><span class="v">pid '+(d.pid||'?')+'</span></div>';
+      }else if(d.finished_at){
+        em.innerHTML='<div class="em-row"><span class="lbl">Last run</span><span class="v">'+d.finished_at+' · exit '+d.exit_code+'</span></div>';
+      }else{
+        em.innerHTML='<div class="em-row"><span class="lbl">No run yet</span><span class="v">Click &quot;Run pipeline.py&quot; to start</span></div>';
+      }
+    }
+  }catch(e){}
 }
 
 /* ── API probe ───────────────────────────────
@@ -653,6 +682,7 @@ async function probeAPI(){
   clearTimeout(_apiTimer); _apiTimer=setTimeout(probeAPI,_apiPollMs);
 }
 probeAPI();
+refreshPipelineStatus();
 
 render();
 </script>

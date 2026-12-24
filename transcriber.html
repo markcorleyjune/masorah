@@ -18,7 +18,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .banner-row{display:flex;align-items:center;gap:14px;height:56px;max-width:100%}
 .brand{display:flex;align-items:center;gap:11px;padding-right:14px;border-right:1px solid var(--bdr)}
 .brand-glyph{font-family:'Frank Ruhl Libre',serif;font-size:32px;color:var(--gold);line-height:1;text-shadow:1px 1px 0 #fff}
-.brand-text h1{font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.1}
+.brand-text h1{font-family:'EB Garamond',serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.1}
 .brand-text p{font-size:9.5px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
 .nav{display:flex;gap:1px;flex:1;overflow-x:auto}.nav::-webkit-scrollbar{height:0}
 .nav a{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;font-size:12.5px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:.14s;border:1px solid transparent}
@@ -191,7 +191,7 @@ input[type=file]{display:none}
 
 <header class="banner">
   <div class="banner-row">
-    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer"><div class="brand-glyph">מ</div><div class="brand-text"><h1>Masorah</h1><p>Transcriber · HTR / OCR Workbench</p></div></div>
+    <div class="brand" onclick="location.href='index.html'" style="cursor:pointer"><div class="brand-glyph">מ</div><div class="brand-text"><h1>Masorah</h1><p>Transcriber · HTR / OCR Workbench</p></div></div>
     <nav class="nav">
       <a href="architecture.html">⧉ Arch</a>
       <a class="active" href="transcriber.html">✍ Transcriber</a>
@@ -199,6 +199,7 @@ input[type=file]{display:none}
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -208,7 +209,7 @@ input[type=file]{display:none}
     <div class="status-cluster">
       <span class="pill warn" id="apiPill"><span class="dot"></span> Offline</span>
       <div class="user"><div class="user-av">M</div><span class="user-n">Mark Corley</span><span class="user-lvl">L4</span></div>
-      <button class="logout" onclick="masorahLogout()">Logout</button>
+      <button class="logout" onclick="location.href='login.html'">Logout</button>
     </div>
   </div>
 </header>
@@ -375,28 +376,6 @@ input[type=file]{display:none}
 <div id="toast"></div>
 
 <script>
-/* ── Shared session guard (Masorah unified auth) ──
-   Reads the session written by login.html's setSession(). Every gated
-   workbench page runs this same check so identity/level are never
-   hardcoded per-page and a missing session always bounces to login. ── */
-(function(){
-  const raw=sessionStorage.getItem('masorah_user');
-  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
-  if(raw){
-    try{
-      const u=JSON.parse(raw);
-      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
-      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
-      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    }catch(e){}
-  }
-})();
-function masorahLogout(){
-  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
-  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
-  location.href='login.html?logout=true';
-}
-
 /* ════════════════════════════════════════════════════════════
    MASORAH CORPUS — Transcriber (Transkribus-style HTR/OCR)
    Real in-browser OCR via Tesseract.js · TIFF via UTIF
@@ -404,17 +383,17 @@ function masorahLogout(){
    ════════════════════════════════════════════════════════════ */
 const $=id=>document.getElementById(id);
 const PATHS={
-  archive:'C:\\Users\\markc\\Masorah_1525\\01_Computational_Lab\\1. Digital Archive',
-  forensic:'C:\\Users\\markc\\Masorah_1525\\02_Forensic_Nodes',
-  interface:'C:\\Users\\markc\\Masorah_1525\\03. Interface and Analysis\\Misc\\csv',
+  archive:'C:\\Users\\markc\\Masorah\\01_Computational_Lab\\1. Digital Archive',
+  forensic:'C:\\Users\\markc\\Masorah\\02_Forensic_Nodes',
+  interface:'C:\\Users\\markc\\Masorah\\03. Interface and Analysis\\Misc\\csv',
+  pipeline:'C:\\Users\\markc\\Masorah\\01_Computational_Lab\\1. Digital Archive\\03c_Sassoon_1053\\PageXML\\page',
   downloads:'(browser Downloads — then move into the tree)'
 };
 const MODELS=[
   {id:'tess-heb',ico:'א',name:'Masoretic Eagle (Tesseract heb)',badge:null,sub:'Real OCR · Hebrew trained data',lang:'HEB',engine:'tesseract',tlang:'heb'},
   {id:'tess-heb-eng',ico:'מ',name:'Bilingual Scribe (heb+eng)',badge:null,sub:'Hebrew + Latin marginalia',lang:'HEB ENG',engine:'tesseract',tlang:'heb+eng'},
   {id:'tess-titan',ico:'✦',name:'The Text Titan I bis',badge:'Super',sub:'Best out-of-box · multi-script (heb+eng+ara+grc)',lang:'HEB +7',engine:'tesseract',tlang:'heb+eng'},
-  {id:'htr-sassoon',ico:'ס',name:'Sassoon 1053 HTR (local engine)',badge:null,sub:'Fine-tuned model · needs Launch_Masorah.bat',lang:'HEB',engine:'backend',endpoint:'/htr'},
-  {id:'htr-aleppo',ico:'ת',name:'Tiberian Codex HTR (local engine)',badge:null,sub:'Aleppo/Leningrad hand · backend',lang:'HEB',engine:'backend',endpoint:'/htr'},
+  {id:'kraken-general',ico:'⌁',name:'Kraken (local engine)',badge:null,sub:'Real OCR, general model — not yet fine-tuned for Masoretic script',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
 ];
 let state={
   tool:'select',
@@ -883,20 +862,21 @@ function demoFill(){
   },1500);
 }
 async function runBackendHTR(md){
-  startScan('Sending to local HTR engine…');
+  startScan('Running Kraken (local engine)…');
   const p=state.pages[state.curPage];
-  const r=await tryBackend('/htr/transcribe-zone',{method:'POST',body:JSON.stringify({zone_id:(state.zone||'main'),image_path:(p&&(p.rel||p.name))||''}),timeout:15000});
+  const r=await tryBackend('/htr/kraken/run',{method:'POST',body:JSON.stringify({image_path:(p&&(p.rel||p.name))||''}),timeout:130000});
   stopScan();
-  if(r){
-    const d=await r.json();
-    pushUndo();
-    const id='htr'+(Date.now()%100000);
-    const top=state.natH*0.1,h=state.natH*0.12;
-    state.boxes.push({x:state.natW*0.08,y:top,w:state.natW*0.84,h,type:'line',text:d.transcription,conf:(d.confidence||0.9)*100,id});
-    state.lines.push({box:id,text:d.transcription,conf:(d.confidence||0.9)*100});
-    renderAll();bump();
-    toast('HTR ('+(d.model||'engine')+'): '+(d.confidence?Math.round(d.confidence*100)+'% confidence':'done'));
-  }else{toast('Local engine offline or not signed in (Launch_Masorah.bat + login). Using Tesseract instead.');state.selModel=MODELS[0];runOCR();}
+  if(!r){toast('Masorah API offline (Launch_Masorah.bat not running) — using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
+  const d=await r.json();
+  if(!d.found){toast('Kraken: '+(d.reason||'not available')+' — using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
+  pushUndo();
+  state.boxes=state.boxes.filter(b=>b.type==='region');state.lines=[];
+  const rawLines=(d.text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  if(!rawLines.length){toast('Kraken ran but returned no text for this image.');renderAll();bump();return;}
+  const top=state.natH*0.1,step=(state.natH*0.8)/rawLines.length;
+  rawLines.forEach((txt,i)=>{const id='kr'+i;state.boxes.push({x:state.natW*0.08,y:top+i*step,w:state.natW*0.84,h:step*0.7,type:'line',text:txt,id});state.lines.push({box:id,text:txt,conf:null});});
+  renderAll();bump();
+  toast('Kraken ('+(d.model||'general model')+'): '+rawLines.length+' line(s) — review before saving, not yet fine-tuned for this script');
 }
 async function runOCRBatch(){
   if(!state.pages.length){toast('No pages loaded');return;}
@@ -928,6 +908,7 @@ function openSaveModal(){
   $('pathPick').innerHTML=[
     ['forensic','📂 Forensic Nodes','Revised output (default)',PATHS.forensic],
     ['archive','🗂 Digital Archive','Alongside source scans',PATHS.archive],
+    ['pipeline','⇒ Pipeline Input','PAGE-XML feeding pipeline.py directly (Sassoon 1053)',PATHS.pipeline],
     ['interface','📊 Interface / CSV','Analysis & CSV',PATHS.interface],
     ['downloads','⤓ Browser Download','Save then move manually',PATHS.downloads],
   ].map(([k,t,d,p])=>`<div class="path-card ${state.savePath===k?'sel':''}" onclick="pickPath('${k}')"><div class="pc-t">${t}</div><div style="font-size:10px;color:var(--ink3)">${d}</div><div class="pc-p">${p}</div></div>`).join('');
@@ -983,8 +964,7 @@ function alto(stem){const ls=state.lines.map((l,i)=>{const b=state.boxes.find(x=
       <TextBlock ID="block_1">
 ${ls}
       </TextBlock></PrintSpace></Page></Layout></alto>`;}
-function hocr(stem){const ls=state.lines.map((l,i)=>{const b=state.boxes.find(x=>x.id===l.box)||{x:0,y:0,w:0,h:0};return `   <span class='ocr_line' id='line_${i+1}' title='bbox ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x+b.w)} ${Math.round(b.y+b.h)}'>${esc(l.text)}</span>`;}).join('\n');return `<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='ocr-system' content='Masorah'></head><body><div class='ocr_page' title='image "${esc(stem)}.jpg"; bbox 0 0 ${state.natW} ${state.natH}'>\n${ls}\n</div><script src="shared-banner.js"></script>
-</body></html>`;}
+function hocr(stem){const ls=state.lines.map((l,i)=>{const b=state.boxes.find(x=>x.id===l.box)||{x:0,y:0,w:0,h:0};return `   <span class='ocr_line' id='line_${i+1}' title='bbox ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x+b.w)} ${Math.round(b.y+b.h)}'>${esc(l.text)}</span>`;}).join('\n');return `<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='ocr-system' content='Masorah'></head><body><div class='ocr_page' title='image "${esc(stem)}.jpg"; bbox 0 0 ${state.natW} ${state.natH}'>\n${ls}\n</div></body></html>`;}
 /* TEI P5, with real <facsimile>/<surface>/<zone> linking each transcribed
    line and zone to its actual image-pixel region (state.boxes), so the
    transcription is anchored to the page image the way P5 sourceDoc/facsimile
@@ -1026,8 +1006,7 @@ ${zoneXML}
 ${lineXML}
 ${kvpXML ? '        <listAnnotation>\n'+kvpXML+'\n        </listAnnotation>' : ''}
       </div>
-    <script src="shared-banner.js"></script>
-</body>
+    </body>
   </text>
 </TEI>`;
 }
@@ -1119,6 +1098,5 @@ buildAIMenu();renderAll();probe();setInterval(probe,9000);
 $('saveStem')&&$('saveStem').addEventListener('input',updateSaveHint);
 trySilentRecall(state.savePath).then(h=>{if(h){state.fsDirHandle=h;updateSaveHint();}});
 </script>
-<script src="shared-banner.js"></script>
 </body>
 </html>

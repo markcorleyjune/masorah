@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masorah — Coherence (CBGM for the Tanakh)</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+
+/* ── banner (shared chrome, same as paleography.html/analysis.html) ── */
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 20px;flex-shrink:0;box-shadow:var(--shadow);z-index:200}
+.banner-row{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:11px;padding-right:14px;border-right:1px solid var(--bdr)}
+.brand-glyph{font-family:'Frank Ruhl Libre',serif;font-size:34px;color:var(--gold);line-height:1;text-shadow:1px 1px 0 #fff}
+.brand-text h1{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.1}
+.brand-text p{font-size:10px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.nav{display:flex;gap:1px;flex:1;overflow-x:auto}.nav::-webkit-scrollbar{height:0}
+.nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;font-size:13px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:.14s;border:1px solid transparent}
+.nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}
+.nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:18px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600;border:1px solid var(--bdr);background:var(--paper)}
+.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.user{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
+.user-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:12px}
+.user-n{font-size:12px;color:var(--ink2)}.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
+.logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 7px;border-radius:var(--r);font-family:inherit}.logout:hover{color:var(--err)}
+.status-cluster{display:flex;align-items:center;gap:9px;flex-shrink:0}
+
+/* ── sub-tab bar (Coherence & Textual Flow / Comparison of Witnesses / Find Relatives) ── */
+.subtabs{display:flex;gap:2px;background:var(--paper);border-bottom:1px solid var(--bdr);padding:0 20px;flex-shrink:0;overflow-x:auto}
+.subtab{display:flex;align-items:center;gap:8px;padding:12px 18px;font-family:'Cinzel',serif;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.14s;background:none;border-left:none;border-right:none;border-top:none}
+.subtab .ico{font-size:15px;color:var(--gold-dk)}
+.subtab:hover{color:var(--gold-dk);background:var(--gold-bg)}
+.subtab.active{color:var(--gold-dk);border-bottom-color:var(--gold);background:var(--gold-bg)}
+
+/* ── layout ── */
+.wrap{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
+.panel{overflow-y:auto;display:flex;flex-direction:column;background:var(--paper)}
+.panel.l{border-right:1px solid var(--bdr)}
+.center{overflow-y:auto;background:var(--cream);padding:18px}
+.sec{padding:14px 16px;border-bottom:1px solid var(--bdr)}
+.sec-h{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:10px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.fld select,.fld input{width:100%;padding:8px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:13px;background:var(--gold-bg);color:var(--ink)}
+.fld select:focus,.fld input:focus{outline:none;border-color:var(--gold);background:#fff}
+.fld-row{display:flex;gap:8px}
+.fld-row .fld{flex:1}
+.btn{width:100%;padding:9px;border:1px solid var(--gold-dk);border-radius:var(--r);background:var(--gold);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--gold-lt)}
+.btn.ghost{background:var(--gold-bg);color:var(--gold-dk);border-color:var(--bdr)}.btn.ghost:hover{background:var(--gold-pale)}
+.navrow{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.navrow button{flex:0 0 auto;width:30px;height:30px;border:1px solid var(--bdr);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font-size:14px;cursor:pointer}
+.navrow button:hover{background:var(--gold-pale)}
+.navrow .navlabel{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink2);background:var(--gold-bg);border:1px solid var(--bdr);border-radius:var(--r);padding:7px 4px}
+.slider-row{display:flex;align-items:center;gap:8px}
+.slider-row input[type=range]{flex:1;accent-color:var(--gold)}
+.slider-row .sv{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-dk);width:26px;text-align:right}
+.chiprow{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.chip{font-size:10.5px;padding:4px 9px;border:1px solid var(--bdr);border-radius:12px;background:var(--gold-bg);color:var(--ink2);cursor:pointer;user-select:none}
+.chip.sel{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
+
+/* ── apparatus source toggle + file loader ── */
+.src-toggle{display:flex;border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.src-toggle button{flex:1;padding:7px 4px;border:none;background:var(--paper);color:var(--ink2);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;border-right:1px solid var(--bdr)}
+.src-toggle button:last-child{border-right:none}
+.src-toggle button.sel{background:var(--gold);color:#fff}
+.src-toggle button:not(.sel):hover{background:var(--gold-pale)}
+.filebox{border:1px dashed var(--bdr2);border-radius:var(--r);padding:10px;background:var(--gold-bg)}
+.filebox input[type=file]{width:100%;font-size:11px;margin-bottom:8px}
+.filebox .fstat{font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.5}
+.tmpl-cols{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r);padding:6px 8px;margin-top:8px;line-height:1.6;word-break:break-all}
+
+/* ── cards ── */
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);box-shadow:var(--shadow-sm);margin-bottom:18px;overflow:hidden}
+.card-h{padding:12px 16px;background:linear-gradient(180deg,var(--gold-bg),var(--paper));border-bottom:1px solid var(--bdr);font-family:'Cinzel',serif;font-size:14px;color:var(--gold-dk);font-weight:600;display:flex;align-items:center;gap:8px}
+.card-h .tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--gold);color:#fff;padding:2px 8px;border-radius:9px}
+.card-b{padding:16px}
+.real-note{font-size:11px;color:var(--ink4);font-style:italic;margin-top:8px;line-height:1.5}
+.warn-note{font-size:12.5px;color:var(--warn);padding:6px 0}
+.err-note{font-size:12.5px;color:var(--err);padding:6px 0}
+
+/* ── apparatus / reading groups ── */
+.rg-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bdr)}
+.rg-row:last-child{border-bottom:none}
+.rg-letter{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:13px}
+.rg-letter.b{background:#3f8ed0}.rg-letter.c{background:#3a9d6e}.rg-letter.d{background:#9a6cc4}.rg-letter.e{background:#c0394b}
+.rg-body{flex:1}
+.rg-text{font-family:'Frank Ruhl Libre',serif;font-size:19px;direction:rtl;color:var(--ink);margin-bottom:5px;line-height:1.5}
+.rg-wits{display:flex;flex-wrap:wrap;gap:5px}
+.rg-wit{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--gold-pale);border:1px solid var(--bdr);color:var(--ink2);padding:2px 7px;border-radius:9px;cursor:default}
+.rg-count{font-size:10.5px;color:var(--ink3);margin-left:6px}
+
+/* ── bubble graph (Coherence at Variant Passages) ── */
+#bubbleSvg{width:100%;height:220px;display:block}
+.bubble-lab{font-family:'Cinzel',serif;font-size:12px;fill:#fff;text-anchor:middle;font-weight:700}
+.bubble-sub{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink3);text-anchor:middle}
+.bedge{stroke:#b8a878;stroke-width:1.6;fill:none}
+.belabel{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:#6a5a30;text-anchor:middle}
+
+/* ── attestations ranked list ── */
+.attest-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--bdr)}
+.attest-row:last-child{border-bottom:none}
+.attest-rank{flex:0 0 22px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);text-align:right}
+.attest-code{flex:0 0 46px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gold-dk)}
+.attest-name{flex:1;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agree-bar{flex:0 0 160px;height:16px;border-radius:8px;background:var(--bdr2);overflow:hidden}
+.agree-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:9px;font-weight:700}
+.attest-n{flex:0 0 90px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);text-align:right}
+
+/* ── comparison table ── */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:center;padding:7px 8px;border-bottom:1px solid var(--bdr)}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);background:var(--gold-bg);cursor:pointer;user-select:none}
+th:hover{color:var(--gold-dk)}
+th:first-child,td:first-child{text-align:left}
+td.pct{font-family:'JetBrains Mono',monospace;font-weight:600}
+tr.tot td{background:var(--gold-pale);font-weight:700;border-top:2px solid var(--gold)}
+tbody tr:hover td{background:#fbf5e2}
+
+/* ── find-relatives hub/spoke svg ── */
+#relSvg{width:100%;height:auto;display:block}
+.hub-node circle{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 5px rgba(60,40,10,.25))}
+.hub-node text{font-family:'Cinzel',serif;font-size:11px;fill:#1a1208;text-anchor:middle;font-weight:600}
+.hub-edge{stroke:var(--gold);fill:none}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(26,18,8,.92);color:#fff;padding:9px 20px;border-radius:24px;font-size:13px;font-family:'JetBrains Mono',monospace;z-index:9999;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;bottom:36px}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="banner-row">
+    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer"><div class="brand-glyph">מ</div><div class="brand-text"><h1>Masorah</h1><p>Coherence · CBGM for the Tanakh</p></div></div>
+    <nav class="nav">
+      <a href="architecture.html">⧉ Arch</a>
+      <a href="transcriber.html">✍ Transcriber</a>
+      <a href="pipeline.html">⫯ Pipeline</a>
+      <a href="annotate.html">▤ Annotate</a>
+      <a href="provenance.html">⟳ Provenance</a>
+      <a href="paleography.html">◉ Paleography</a>
+      <a class="active" href="coherence.html">⋔ Coherence</a>
+      <a href="analysis.html">∿ Analysis</a>
+      <a href="chat.html">◍ Chat</a>
+      <a href="graph.html">⌬ Graph</a>
+      <a href="reader.html">▦ Reader</a>
+      <a href="publish.html">⥤ Publish</a>
+    </nav>
+    <div class="status-cluster">
+      <span class="pill warn" id="apiPill"><span class="dot"></span> Offline</span>
+      <div class="user"><div class="user-av">M</div><span class="user-n">Mark Corley</span><span class="user-lvl">L4</span></div>
+      <button class="logout" onclick="masorahLogout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="subtabs">
+  <button class="subtab active" data-tab="flow" onclick="showTab('flow',this)"><span class="ico">⋔</span> Coherence &amp; Textual Flow</button>
+  <button class="subtab" data-tab="cmp" onclick="showTab('cmp',this)"><span class="ico">⇄</span> Comparison of Witnesses</button>
+  <button class="subtab" data-tab="rel" onclick="showTab('rel',this)"><span class="ico">⌖</span> Find Relatives</button>
+</div>
+
+<!-- ══════════════ TAB 1 — COHERENCE & TEXTUAL FLOW ══════════════ -->
+<div class="wrap" id="tab-flow">
+  <aside class="panel l">
+    <div class="sec">
+      <div class="sec-h">Verse Address</div>
+      <div class="fld"><label>Book</label><select id="fBook" onchange="reloadAddress()"></select></div>
+      <div class="fld-row">
+        <div class="fld"><label>Chapter</label><input id="fChapter" type="number" min="1" value="1" onchange="reloadAddress()"></div>
+        <div class="fld"><label>Verse</label><input id="fVerse" type="number" min="1" value="1" onchange="reloadAddress()"></div>
+      </div>
+      <div class="navrow">
+        <button onclick="stepVerse(-1)" title="Previous verse">‹</button>
+        <div class="navlabel" id="fNavLabel">— : —</div>
+        <button onclick="stepVerse(1)" title="Next verse">›</button>
+      </div>
+      <div class="fld"><label>Tiers scanned</label>
+        <div class="chiprow" id="fTiers"></div>
+      </div>
+      <button class="btn" onclick="reloadAddress()">▶ Load Apparatus</button>
+    </div>
+    <div class="sec">
+      <div class="sec-h">Apparatus Source</div>
+      <div class="src-toggle">
+        <button class="sel" id="srcBtnLive" onclick="setApparatusSource('live')">⟲ Live Corpus API</button>
+        <button id="srcBtnFile" onclick="setApparatusSource('file')">⌘ Load File</button>
+      </div>
+      <div class="real-note" id="liveSrcNote" style="margin:0 0 6px">Reads real per-verse XML at runtime from 02_Forensic_Nodes via main_api.py (Launch_Masorah.bat must be running).</div>
+      <div class="filebox" id="fileSrcBox" style="display:none">
+        <input type="file" id="apFileInput" accept=".xlsx,.xls,.csv" onchange="handleApparatusFile(event)">
+        <button class="btn ghost" style="margin-top:2px" onclick="downloadApparatusTemplate()">⤓ Download Blank Template (CSV)</button>
+        <div class="fstat" id="apFileStat">No file loaded yet — download the template above, fill it in (Excel or any spreadsheet app), then load it here.</div>
+        <div class="tmpl-cols">Columns: <b>Book, Chapter, Verse, Witness_Code, Witness_Name, Reading_Text, Group</b><br>· Book/Chapter/Verse select the address (same fields as above).<br>· Group is optional — leave blank to auto-group rows with identical Reading_Text.</div>
+      </div>
+    </div>
+    <div class="sec" style="flex:1">
+      <div class="sec-h">About This Method</div>
+      <p style="font-size:11.5px;color:var(--ink3);line-height:1.6">Live mode groups every real witness with per-verse XML at this address by an exact (sha-256) checksum of its transcribed text — the same real-data method as the BCV Constraint Model in Analysis. File mode groups whatever rows you loaded, the same way. Either way, no editorial priority of readings is asserted; this is a cross-check of the Masoretic apparatus, not a fabricated stemma.</p>
+    </div>
+  </aside>
+  <div class="center">
+    <div class="card">
+      <div class="card-h">⌗ Apparatus <span class="tag" id="fBcvTag">—</span></div>
+      <div class="card-b" id="apparatusBody"><p style="color:var(--ink3);font-size:13px">Choose a Book / Chapter / Verse on the left and press <b>Load Apparatus</b>.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-h">⌬ Coherence at Variant Passages <span class="tag">reading clusters</span></div>
+      <div class="card-b" id="bubbleWrap"><p style="color:var(--ink3);font-size:13px">Load a verse to see how witnesses cluster by reading.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-h">☖ Coherence in Attestations <span class="tag" id="attestTag">—</span></div>
+      <div class="card-b">
+        <div class="chiprow" id="attestGroupPicker" style="margin-bottom:10px"></div>
+        <div id="attestBody"><p style="color:var(--ink3);font-size:13px">Load a verse, then pick a reading group above to rank its supporting witnesses by real whole-corpus textual agreement.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 2 — COMPARISON OF WITNESSES ══════════════ -->
+<div class="wrap" id="tab-cmp" style="display:none">
+  <aside class="panel l">
+    <div class="sec">
+      <div class="sec-h">Compare</div>
+      <div class="fld"><label>Witness 1</label><select id="cA"></select></div>
+      <div class="fld"><label>Witness 2</label><select id="cB"></select></div>
+      <div class="fld"><label>Book</label><select id="cBook"></select></div>
+      <button class="btn" onclick="runCompareChapters()">▶ Go</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="exportCompareChaptersCSV()">⤓ Export CSV</button>
+    </div>
+    <div class="sec" style="flex:1">
+      <div class="sec-h">Columns</div>
+      <p style="font-size:11.5px;color:var(--ink3);line-height:1.6">Real, per-chapter counts from the corpus's actual per-verse XML — the Tanakh equivalent of the CBGM's witness-comparison table. <b>Eq</b> = exact match once cantillation/vowel points are stripped; <b>Uncl</b> = neither witness has real "Extant" text for that verse.</p>
+    </div>
+  </aside>
+  <div class="center">
+    <div class="card">
+      <div class="card-h">⇄ Comparison of Witnesses <span class="tag" id="cmpTag">—</span></div>
+      <div class="card-b" style="padding:0;overflow-x:auto" id="cmpTableWrap">
+        <p style="padding:16px;color:var(--ink3);font-size:13px">Pick two witnesses and a book on the left, then press <b>Go</b>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 3 — FIND RELATIVES ══════════════ -->
+<div class="wrap" id="tab-rel" style="display:none">
+  <aside class="panel l">
+    <div class="sec">
+      <div class="sec-h">Find Relatives</div>
+      <div class="fld"><label>Witness</label><select id="rWit"></select></div>
+      <div class="fld"><label>Book</label><select id="rBook"></select></div>
+      <div class="fld"><label>Connectivity (max results)</label>
+        <div class="slider-row"><input type="range" id="rConn" min="3" max="30" value="10" oninput="document.getElementById('rConnV').textContent=this.value"><span class="sv" id="rConnV">10</span></div>
+      </div>
+      <div class="fld"><label>Min. verses in common</label><input id="rMinBoth" type="number" min="1" value="5"></div>
+      <button class="btn" onclick="runFindRelatives()">▶ Search</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="exportRelativesCSV()">⤓ Export CSV</button>
+    </div>
+  </aside>
+  <div class="center">
+    <div class="card">
+      <div class="card-h">⌖ Manuscripts Related to <span class="tag" id="relTag">—</span></div>
+      <div class="card-b">
+        <div id="relSvgWrap"></div>
+        <div id="relListBody"><p style="color:var(--ink3);font-size:13px">Pick a witness and a book on the left, then press <b>Search</b>.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Shared session guard (Masorah unified auth) ── */
+(function(){
+  const raw=sessionStorage.getItem('masorah_user');
+  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
+  if(raw){
+    try{
+      const u=JSON.parse(raw);
+      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
+      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
+      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
+    }catch(e){}
+  }
+})();
+function masorahLogout(){
+  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
+  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
+  location.href='login.html?logout=true';
+}
+
+const API_BASE='http://localhost:8000';
+
+/* ── Shared fetch helper with a generous timeout and an honest error kind.
+   Several corpus endpoints (constraint-model, find-relatives especially)
+   parse EVERY real per-witness XML on their first touch after the server
+   starts — some of those files are 15-45MB (Sassoon 1053 alone is ~43MB)
+   — so a cold first request across the whole corpus can genuinely take
+   over a minute even though the API is reachable and working correctly.
+   A short client-side timeout used to misreport that as "unreachable";
+   this distinguishes timeout / HTTP error / real network failure so the
+   message on screen matches what actually happened. Every subsequent
+   request for an already-touched witness is served from main_api.py's
+   in-memory cache and returns in well under a second. ── */
+async function fetchJSON(url, timeoutMs){
+  let r;
+  try{
+    r = await fetch(url, {signal:AbortSignal.timeout(timeoutMs), cache:'no-store'});
+  }catch(e){
+    const err = new Error(e && e.name==='TimeoutError' || e && e.name==='AbortError'
+      ? `Timed out after ${Math.round(timeoutMs/1000)}s waiting for the Corpus API.`
+      : 'Corpus API unreachable (network error).');
+    err.kind = (e && (e.name==='TimeoutError'||e.name==='AbortError')) ? 'timeout' : 'network';
+    throw err;
+  }
+  let body=null;
+  try{ body = await r.json(); }catch(e){ /* non-JSON body, handled below */ }
+  if(!r.ok){
+    const err = new Error((body && (body.detail||body.reason)) ? String(body.detail||body.reason) : `Corpus API returned HTTP ${r.status}.`);
+    err.kind = 'http'; err.status = r.status;
+    throw err;
+  }
+  if(body===null){
+    const err = new Error('Corpus API returned a non-JSON response.');
+    err.kind = 'http';
+    throw err;
+  }
+  return body;
+}
+function apiErrorMessage(e, hint){
+  if(e && e.kind==='timeout') return `⚠ ${e.message} This usually means the API is warming up (parsing large per-witness XML for the first time since it started) — wait a bit and try again. ${hint||''}`;
+  if(e && e.kind==='http') return `⚠ ${e.message}`;
+  return `⚠ Corpus API unreachable — run Launch_Masorah.bat (reads real XML from 02_Forensic_Nodes), or switch to <b>Load File</b> above. ${hint||''}`;
+}
+
+/* ── Real 43-witness corpus (same dataset as analysis.html / annotate.html —
+   the local 01_Computational_Lab/1. Digital Archive tree). Kept as an
+   independent copy here (same convention analysis.html already uses)
+   rather than a shared module, so this page has no load-order dependency
+   on any other page. ── */
+const WITNESSES=[
+  {tier:'Tier 01',id:'01a_Umm_el_Marra',code:'01a',name:'Umm el-Marra Cuneiform Tablet'},
+  {tier:'Tier 01',id:'01b_Wadi_el_Hol',code:'01b',name:'Wadi el-Hol Inscriptions'},
+  {tier:'Tier 01',id:'01c_Serabit_el_Khadim',code:'01c',name:'Serabit el-Khadim Inscriptions'},
+  {tier:'Tier 01',id:'01d_Proto_Canaanite',code:'01d',name:'Proto-Canaanite Inscriptions'},
+  {tier:'Tier 01',id:'01e_Gezer_Calendar',code:'01e',name:'Gezer Calendar'},
+  {tier:'Tier 01',id:'01f_Mesha_Stele',code:'01f',name:'Mesha Stele'},
+  {tier:'Tier 01',id:'01g_Ketef_Hinnom',code:'01g',name:'Ketef Hinnom Silver Scrolls'},
+  {tier:'Tier 02',id:'02a_DSS_General',code:'02a',name:'Dead Sea Scrolls (General)'},
+  {tier:'Tier 02',id:'02b_Great_Isaiah_Scroll',code:'02b',name:'Great Isaiah Scroll (1QIsaa)'},
+  {tier:'Tier 02',id:'02c_Nash_Papyrus',code:'02c',name:'Nash Papyrus'},
+  {tier:'Tier 02',id:'02d_Job_Targum',code:'02d',name:'Targum of Job (11QtgJob)'},
+  {tier:'Tier 02',id:'02e_Wadi_Murabbaat_Fragments',code:'02e',name:"Wadi Murabba'at Fragments"},
+  {tier:'Tier 02',id:'02f_En_Gedi_Scroll',code:'02f',name:'En-Gedi Leviticus Scroll'},
+  {tier:'Tier 02',id:'02g_Severus_Rubrics',code:'02g',name:'Severus Rubrics'},
+  {tier:'Tier 02',id:'02h_Samaritan_Pentateuch',code:'02h',name:'Samaritan Pentateuch'},
+  {tier:'Tier 02',id:'02i_Nahal_Hever_Fragments',code:'02i',name:'Nahal Hever Fragments'},
+  {tier:'Tier 02',id:'02j_Cairo_Genizah',code:'02j',name:'Cairo Genizah Fragments'},
+  {tier:'Tier 02',id:'02k_Syriac_Peshitta',code:'02k',name:'Syriac Peshitta'},
+  {tier:'Tier 03',id:'03a_Aleppo_Codex',code:'03a',name:'Aleppo Codex'},
+  {tier:'Tier 03',id:'03b_Leningrad_Codex',code:'03b',name:'Leningrad Codex'},
+  {tier:'Tier 03',id:'03c_Sassoon_1053',code:'03c',name:'Tanakh (MS Sassoon 1053)'},
+  {tier:'Tier 03',id:'03d_Codex_Muggeh',code:'03d',name:'Codex Muggeh'},
+  {tier:'Tier 03',id:'03e_Codex_Hilleli',code:'03e',name:'Codex Hilleli'},
+  {tier:'Tier 03',id:'03f_Codex_Sanbuki',code:'03f',name:'Codex Sanbuki'},
+  {tier:'Tier 03',id:'03g_Codex_Yerushalmi',code:'03g',name:'Codex Yerushalmi'},
+  {tier:'Tier 03',id:'03h_Codex_Jericho',code:'03h',name:'Codex Jericho (Jericho Pentateuch)'},
+  {tier:'Tier 03',id:'03i_Codex_Sinai',code:'03i',name:'Codex Sinai'},
+  {tier:'Tier 03',id:'03j_Codex_Great_Mahzor',code:'03j',name:'Codex Great Mahzor'},
+  {tier:'Tier 03',id:'03k_Codex_Ezra',code:'03k',name:'Codex Ezra'},
+  {tier:'Tier 03',id:'03l_Codex_Babylon',code:'03l',name:'Codex Babylon (Eastern recension)'},
+  {tier:'Tier 03',id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445)'},
+  {tier:'Tier 03',id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis'},
+  {tier:'Tier 03',id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets'},
+  {tier:'Tier 03',id:'03p_Valmadonna_I',code:'03p',name:'Valmadonna I Pentateuch'},
+  {tier:'Tier 03',id:'03q_Codex_Madrid_M1',code:'03q',name:'Codex Madrid M1'},
+  {tier:'Tier 03',id:'03r_Erfurt_Codex_1',code:'03r',name:'Erfurt Codex 1'},
+  {tier:'Tier 03',id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus'},
+  {tier:'Tier 03',id:'03t_Yemenite_Taj',code:'03t',name:'Yemenite Taj'},
+  {tier:'Tier 04',id:'04a_Huntington_148',code:'04a',name:'Huntington 148 Targum'},
+  {tier:'Tier 04',id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum'},
+  {tier:'Tier 04',id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum'},
+  {tier:'Tier 04',id:'04d_MS_Madrid_116',code:'04d',name:'MS Madrid 116 Targum'},
+  {tier:'Tier 04',id:'04e_Berliners_Onkelos',code:'04e',name:"Berliner's Onkelos Edition"},
+  {tier:'Tier 05',id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot'},
+  {tier:'Tier 05',id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (1517)'},
+  {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525)'},
+  {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Second Rabbinic Bible (1548)'},
+  {tier:'Tier 05',id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)'},
+  {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591'},
+  {tier:'Tier 05',id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition'},
+  {tier:'Tier 05',id:'05h_Lagarde_Jonathan_1872',code:'05h',name:'Lagarde Edition of Targum Jonathan'},
+  {tier:'Tier 05',id:'05i_Sperber_Targum_1959',code:'05i',name:'Sperber Targum Edition'},
+  {tier:'Tier 05',id:'05j_Ginsburg_1894',code:'05j',name:'Ginsburg Edition'},
+  {tier:'Tier 05',id:'05k_BHS_1977',code:'05k',name:'Biblia Hebraica Stuttgartensia'},
+  {tier:'Tier 05',id:'05l_BHQ_Quinta',code:'05l',name:'Biblia Hebraica Quinta'},
+];
+const WIT_BY_CODE={}; WITNESSES.forEach(w=>{ if(!WIT_BY_CODE[w.code]) WIT_BY_CODE[w.code]=w; });
+const CORPUS_BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
+const RG_COLORS=['','b','c','d','e']; // css suffix classes rg-letter.b/.c/.d/.e (first group unstyled = gold default)
+
+/* ── tab switching ── */
+function showTab(name,btn){
+  ['flow','cmp','rel'].forEach(t=>{document.getElementById('tab-'+t).style.display=(t===name?'grid':'none');});
+  document.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── populate selectors ── */
+let selectedTiers=new Set(['01','02','03','04','05']);
+function renderTierChips(){
+  document.getElementById('fTiers').innerHTML=['01','02','03','04','05'].map(t=>
+    `<span class="chip ${selectedTiers.has(t)?'sel':''}" data-t="${t}" onclick="toggleTier(this)">Tier ${t}</span>`).join('');
+}
+function toggleTier(el){
+  const t=el.dataset.t; el.classList.toggle('sel');
+  if(selectedTiers.has(t)) selectedTiers.delete(t); else selectedTiers.add(t);
+}
+function populateAll(){
+  const bookOpts=CORPUS_BOOKS.map(b=>`<option>${b}</option>`).join('');
+  document.getElementById('fBook').innerHTML=bookOpts;
+  document.getElementById('cBook').innerHTML=bookOpts;
+  document.getElementById('rBook').innerHTML=bookOpts;
+  document.getElementById('fBook').value='Genesis';
+  document.getElementById('cBook').value='Genesis';
+  document.getElementById('rBook').value='Genesis';
+  const witOpts=WITNESSES.map(w=>`<option value="${w.code}">${w.code} — ${w.name}</option>`).join('');
+  document.getElementById('cA').innerHTML=witOpts;
+  document.getElementById('cB').innerHTML=witOpts;
+  document.getElementById('rWit').innerHTML=witOpts;
+  document.getElementById('cA').value='03c';
+  document.getElementById('cB').value='03a';
+  document.getElementById('rWit').value='03c';
+  renderTierChips();
+}
+
+/* ══════════════════════ TAB 1 — COHERENCE & TEXTUAL FLOW ══════════════════════ */
+let lastApparatus=null, lastGroups=null;
+function reloadAddress(){
+  if(apparatusSource==='file') applyFileApparatus(); else fetchApparatus();
+}
+function stepVerse(dir){
+  const v=document.getElementById('fVerse');
+  v.value=Math.max(1,(parseInt(v.value)||1)+dir);
+  reloadAddress();
+}
+/* ── Apparatus source toggle (Live Corpus API ⇄ Load File) ── */
+let apparatusSource='live';
+let uploadedRows=[];
+function setApparatusSource(mode){
+  apparatusSource=mode;
+  document.getElementById('srcBtnLive').classList.toggle('sel', mode==='live');
+  document.getElementById('srcBtnFile').classList.toggle('sel', mode==='file');
+  document.getElementById('liveSrcNote').style.display = mode==='live' ? 'block' : 'none';
+  document.getElementById('fileSrcBox').style.display = mode==='file' ? 'block' : 'none';
+  if(mode==='live'){ fetchApparatus(); }
+  else if(uploadedRows.length){ applyFileApparatus(); }
+}
+function normalizeHebrewClient(s){ return (s||'').replace(/[֑-ׇ]/g,'').trim(); }
+function normalizeUploadedRow(r){
+  const keys=Object.keys(r);
+  const get=(...names)=>{
+    for(const name of names){
+      const hit=keys.find(k=>k.trim().toLowerCase().replace(/\s+/g,'_')===name);
+      if(hit && String(r[hit]).trim()!=='') return String(r[hit]).trim();
+    }
+    return '';
+  };
+  return {
+    book:get('book'),
+    chapter:parseInt(get('chapter','ch','chap'))||null,
+    verse:parseInt(get('verse','vs','vrs'))||null,
+    code:get('witness_code','code','sigla','sigil'),
+    name:get('witness_name','name','witness'),
+    text:get('reading_text','reading','text'),
+    group:get('group','reading_group','grp'),
+  };
+}
+function handleApparatusFile(evt){
+  const file=evt.target.files[0]; if(!file) return;
+  const stat=document.getElementById('apFileStat');
+  stat.textContent=`Reading ${file.name}…`;
+  const reader=new FileReader();
+  const isCSV=/\.csv$/i.test(file.name);
+  reader.onload=function(e){
+    try{
+      const wb = isCSV ? XLSX.read(e.target.result,{type:'string'}) : XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const sheet=wb.Sheets[wb.SheetNames[0]];
+      const raw=XLSX.utils.sheet_to_json(sheet,{defval:''});
+      uploadedRows=raw.map(normalizeUploadedRow).filter(r=>r.book && r.chapter && r.verse);
+      stat.textContent=`Loaded ${uploadedRows.length} apparatus row(s) from ${file.name}.`;
+      toast(`Loaded ${uploadedRows.length} rows from ${file.name}`);
+      if(apparatusSource==='file') applyFileApparatus();
+    }catch(err){
+      stat.textContent=`⚠ Could not parse ${file.name}: ${err.message||err}`;
+    }
+  };
+  if(isCSV) reader.readAsText(file); else reader.readAsArrayBuffer(file);
+}
+function downloadApparatusTemplate(){
+  const rows=[
+    ['Book','Chapter','Verse','Witness_Code','Witness_Name','Reading_Text','Group'],
+    ['Genesis','1','1','03c','Tanakh (MS Sassoon 1053)','בראשית ברא אלהים','a'],
+    ['Genesis','1','1','03a','Aleppo Codex','בראשית ברא אלהים','a'],
+    ['Genesis','1','1','02h','Samaritan Pentateuch','ברשית ברא אלהים','b'],
+  ];
+  downloadCSV('coherence_apparatus_template.csv', rows);
+  toast('Template downloaded');
+}
+function applyFileApparatus(){
+  const book=document.getElementById('fBook').value;
+  const chapter=parseInt(document.getElementById('fChapter').value)||1;
+  const verse=parseInt(document.getElementById('fVerse').value)||1;
+  document.getElementById('fNavLabel').textContent=`${book} ${chapter}:${verse}`;
+  document.getElementById('fBcvTag').textContent=`${book} ${chapter}:${verse} (file)`;
+  document.getElementById('bubbleWrap').innerHTML='';
+  document.getElementById('attestBody').innerHTML='';
+  document.getElementById('attestGroupPicker').innerHTML='';
+  if(!uploadedRows.length){
+    document.getElementById('apparatusBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Load a file above first.</p>';
+    return;
+  }
+  const rows=uploadedRows.filter(r=>r.book.toLowerCase()===book.toLowerCase() && r.chapter===chapter && r.verse===verse);
+  if(!rows.length){
+    document.getElementById('apparatusBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ No rows in the loaded file match ${book} ${chapter}:${verse}.</p>`;
+    return;
+  }
+  const groups={};
+  rows.forEach(r=>{
+    const key = r.group ? ('G:'+r.group) : ('T:'+normalizeHebrewClient(r.text));
+    (groups[key]=groups[key]||{text:r.text,wits:[]}).wits.push(r.code||r.name||'?');
+  });
+  const ordered=Object.values(groups).sort((a,b)=>b.wits.length-a.wits.length);
+  lastGroups=ordered;
+  const letters='abcdefghijklmnopqrstuvwxyz';
+  renderApparatusGroups(ordered, letters, `${rows.length} row(s) loaded from file for this address.`);
+  renderBubbles(ordered, letters, book, chapter, verse);
+  renderAttestPicker(ordered, letters);
+}
+
+function renderApparatusGroups(ordered, letters, noteHTML){
+  document.getElementById('apparatusBody').innerHTML=
+    `<div class="real-note" style="margin-bottom:6px">${noteHTML}</div>` +
+    ordered.map((g,i)=>`
+      <div class="rg-row">
+        <div class="rg-letter ${RG_COLORS[i%RG_COLORS.length]}">${letters[i]||'?'}</div>
+        <div class="rg-body">
+          <div class="rg-text">${(g.text||'<span style="color:var(--ink4);font-style:italic;direction:ltr">(no real text)</span>')}</div>
+          <div class="rg-wits">${g.wits.map(c=>`<span class="rg-wit">${c}</span>`).join('')}<span class="rg-count">${g.wits.length} witness${g.wits.length===1?'':'es'}</span></div>
+        </div>
+      </div>`).join('');
+}
+
+async function fetchApparatus(){
+  if(apparatusSource!=='live') return; // file mode drives its own render path
+  const book=document.getElementById('fBook').value;
+  const chapter=parseInt(document.getElementById('fChapter').value)||1;
+  const verse=parseInt(document.getElementById('fVerse').value)||1;
+  document.getElementById('fNavLabel').textContent=`${book} ${chapter}:${verse}`;
+  document.getElementById('fBcvTag').textContent=`${book} ${chapter}:${verse}`;
+  const tiers=[...selectedTiers].join(',')||'01,02,03,04,05';
+  document.getElementById('apparatusBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Scanning real per-verse XML across the corpus… <span style="color:var(--ink4)">(first run after starting Launch_Masorah.bat can take up to a minute or two while large witness files are parsed and cached)</span></p>';
+  document.getElementById('bubbleWrap').innerHTML='';
+  document.getElementById('attestBody').innerHTML='';
+  document.getElementById('attestGroupPicker').innerHTML='';
+  let d;
+  try{
+    d = await fetchJSON(`${API_BASE}/api/v1/analysis/constraint-model?book=${encodeURIComponent(book)}&chapter=${chapter}&verse=${verse}&tiers=${tiers}`, 90000);
+  }catch(e){
+    document.getElementById('apparatusBody').innerHTML=`<div class="err-note">${apiErrorMessage(e)}</div>`;
+    return;
+  }
+  lastApparatus=d;
+  if(!d.results||!d.results.length){
+    document.getElementById('apparatusBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.witnesses_scanned} witness(es) scanned in the selected tiers, but none has a real record at this exact address.</p>`;
+    return;
+  }
+  // Group by main_text checksum (byte-identical reading = same "reading group", a/b/c… largest first)
+  const groups={};
+  d.results.forEach(r=>{
+    const c=r.checksums.main_text;
+    if(c===null) return;
+    (groups[c]=groups[c]||{text:r.preview.main_text||'',wits:[]}).wits.push(r.code);
+  });
+  const ordered=Object.values(groups).sort((a,b)=>b.wits.length-a.wits.length);
+  lastGroups=ordered;
+  const letters='abcdefghijklmnopqrstuvwxyz';
+  renderApparatusGroups(ordered, letters,
+    `${d.witnesses_with_bcv_data} of ${d.witnesses_scanned} scanned witnesses have real BCV-structured text at this address (live, from 02_Forensic_Nodes). ${d.note}`);
+  renderBubbles(ordered, letters, book, chapter, verse);
+  renderAttestPicker(ordered, letters);
+}
+
+function renderBubbles(ordered, letters, book, chapter, verse){
+  const wrap=document.getElementById('bubbleWrap');
+  if(ordered.length<1){ wrap.innerHTML='<p style="color:var(--ink3);font-size:13px">No groups to display.</p>'; return; }
+  const W=Math.max(wrap.clientWidth||700,400), H=220;
+  const n=ordered.length, gap=W/(n+1);
+  const maxN=Math.max(...ordered.map(g=>g.wits.length));
+  let svg=`<svg id="bubbleSvg" viewBox="0 0 ${W} ${H}">`;
+  const cy=H/2;
+  const centers=[];
+  ordered.forEach((g,i)=>{
+    const cx=gap*(i+1);
+    const r=18+Math.sqrt(g.wits.length/maxN)*46;
+    centers.push({cx,cy,r,g});
+  });
+  // star edges from largest group's lead witness to each other group's lead witness (real whole-book agreement %)
+  if(centers.length>1){
+    for(let i=1;i<centers.length;i++){
+      svg+=`<line class="bedge" x1="${centers[0].cx}" y1="${centers[0].cy}" x2="${centers[i].cx}" y2="${centers[i].cy}"/>`;
+    }
+  }
+  centers.forEach((c,i)=>{
+    const color=['#B8860B','#3f8ed0','#3a9d6e','#9a6cc4','#c0394b'][i%5];
+    svg+=`<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${color}" fill-opacity=".88" stroke="#fff" stroke-width="2.5"/>`;
+    svg+=`<text class="bubble-lab" x="${c.cx}" y="${c.cy-2}">${letters[i]}</text>`;
+    svg+=`<text class="bubble-lab" x="${c.cx}" y="${c.cy+14}" style="font-size:9px">${c.g.wits.length}</text>`;
+    svg+=`<text class="bubble-sub" x="${c.cx}" y="${c.cy+c.r+16}">${c.g.wits.slice(0,4).join(', ')}${c.g.wits.length>4?'…':''}</text>`;
+  });
+  svg+='</svg>';
+  wrap.innerHTML=svg+`<div class="real-note">Bubble size ∝ number of real witnesses in the reading group. This is a cross-check snapshot of one verse, not an editorially-asserted local stemma.</div>`;
+}
+
+function renderAttestPicker(ordered, letters){
+  const box=document.getElementById('attestGroupPicker');
+  if(!ordered.length){ box.innerHTML=''; return; }
+  box.innerHTML=ordered.map((g,i)=>`<span class="chip" onclick="loadAttestations(${i},this)">${letters[i]} (${g.wits.length})</span>`).join('');
+  loadAttestations(0, box.firstElementChild);
+}
+async function loadAttestations(idx, chipEl){
+  document.querySelectorAll('#attestGroupPicker .chip').forEach(c=>c.classList.remove('sel'));
+  if(chipEl) chipEl.classList.add('sel');
+  const g=lastGroups[idx]; if(!g) return;
+  const book=document.getElementById('fBook').value;
+  const lead=g.wits[0];
+  document.getElementById('attestTag').textContent=`group of ${g.wits.length}, lead ${lead}`;
+  document.getElementById('attestBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Ranking real whole-book agreement for '+lead+'… <span style="color:var(--ink4)">(first time through this book can take a minute while its witnesses are parsed and cached)</span></p>';
+  let d;
+  try{
+    d = await fetchJSON(`${API_BASE}/api/v1/coherence/find-relatives?code=${lead}&book=${encodeURIComponent(book)}&limit=25&min_both_extant=3`, 120000);
+  }catch(e){
+    document.getElementById('attestBody').innerHTML=`<div class="err-note">${apiErrorMessage(e)}</div>`;
+    return;
+  }
+  if(!d.found){
+    document.getElementById('attestBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.reason}</p>`;
+    return;
+  }
+  const inGroup=new Set(g.wits);
+  const rows=d.relatives.filter(rel=>inGroup.has(rel.code));
+  const rest=d.relatives.filter(rel=>!inGroup.has(rel.code)).slice(0,8);
+  document.getElementById('attestBody').innerHTML=
+    `<div class="real-note" style="margin-bottom:6px">Ranked by real exact-match agreement with <b>${lead}</b> across ${book} (whole book, not just this verse). Rows marked ✓ also attest this verse's reading group.</div>` +
+    [...rows,...rest].map(rel=>{
+      const w=WIT_BY_CODE[rel.code]||{name:rel.witness,tier:''};
+      return `<div class="attest-row">
+        <span class="attest-rank">${inGroup.has(rel.code)?'✓':'—'}</span>
+        <span class="attest-code">${rel.code}</span>
+        <span class="attest-name">${w.name}</span>
+        <span class="agree-bar"><span class="agree-fill" style="width:${rel.agreement_pct}%">${rel.agreement_pct}%</span></span>
+        <span class="attest-n">${rel.exact_match_verses}/${rel.both_extant_verses} vs</span>
+      </div>`;
+    }).join('') || '<p style="color:var(--ink3);font-size:13px">No other witness shares ≥3 real verses with '+lead+' in '+book+' yet.</p>';
+}
+
+/* ══════════════════════ TAB 2 — COMPARISON OF WITNESSES ══════════════════════ */
+let lastCompareChapters=null;
+let cmpSort={col:'chapter',dir:1};
+async function runCompareChapters(){
+  const a=document.getElementById('cA').value, b=document.getElementById('cB').value, book=document.getElementById('cBook').value;
+  if(a===b){ toast('Pick two different witnesses'); return; }
+  document.getElementById('cmpTag').textContent=`${a} vs ${b} — ${book}`;
+  document.getElementById('cmpTableWrap').innerHTML='<p style="padding:16px;color:var(--ink3);font-size:13px">Querying real per-verse XML for both witnesses… <span style="color:var(--ink4)">(first time through either witness can take a minute while it\'s parsed and cached)</span></p>';
+  toast(`Comparing ${a} vs ${b} in ${book} (real XML)…`);
+  let d;
+  try{
+    d = await fetchJSON(`${API_BASE}/api/v1/coherence/compare-chapters?code_a=${a}&code_b=${b}&book=${encodeURIComponent(book)}`, 90000);
+  }catch(e){
+    document.getElementById('cmpTableWrap').innerHTML=`<p style="padding:16px;color:var(--err)">${apiErrorMessage(e)}</p>`;
+    return;
+  }
+  if(!d.found){
+    document.getElementById('cmpTableWrap').innerHTML=`<p style="padding:16px;color:var(--warn)">⚠ ${d.reason}</p>`;
+    return;
+  }
+  lastCompareChapters=d;
+  renderCompareTable();
+}
+function sortCmp(col){
+  cmpSort.dir = (cmpSort.col===col) ? -cmpSort.dir : 1;
+  cmpSort.col=col;
+  renderCompareTable();
+}
+function renderCompareTable(){
+  const d=lastCompareChapters; if(!d) return;
+  const rows=[...d.chapters].sort((x,y)=>{
+    const va=x[cmpSort.col], vb=y[cmpSort.col];
+    const na=(va===null||va===undefined)?-1:va, nb=(vb===null||vb===undefined)?-1:vb;
+    return na<nb?-cmpSort.dir:(na>nb?cmpSort.dir:0);
+  });
+  const t=d.book_total;
+  document.getElementById('cmpTableWrap').innerHTML=`
+    <table>
+      <thead><tr>
+        <th onclick="sortCmp('chapter')">Ch.</th>
+        <th onclick="sortCmp('verses')">Verses</th>
+        <th onclick="sortCmp('both_extant')">Both Extant</th>
+        <th onclick="sortCmp('exact_match')">Eq</th>
+        <th onclick="sortCmp('agreement_pct')">Perc</th>
+        <th onclick="sortCmp('a_only_extant')">${d.code_a} only</th>
+        <th onclick="sortCmp('b_only_extant')">${d.code_b} only</th>
+        <th onclick="sortCmp('neither_extant')">Uncl</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(r=>`<tr><td>${r.chapter}</td><td>${r.verses}</td><td>${r.both_extant}</td><td>${r.exact_match}</td>
+          <td class="pct">${r.agreement_pct===null?'—':r.agreement_pct+'%'}</td>
+          <td>${r.a_only_extant}</td><td>${r.b_only_extant}</td><td>${r.neither_extant}</td></tr>`).join('')}
+        <tr class="tot"><td>Total</td><td>${t.verses}</td><td>${t.both_extant}</td><td>${t.exact_match}</td>
+          <td class="pct">${t.agreement_pct===null?'—':t.agreement_pct+'%'}</td>
+          <td>${t.a_only_extant}</td><td>${t.b_only_extant}</td><td>${t.neither_extant}</td></tr>
+      </tbody>
+    </table>
+    <div class="real-note" style="padding:10px 16px">Every number is computed live from the real per-verse XML on disk for ${d.code_a} and ${d.code_b} in ${d.book} — click a column header to sort.</div>`;
+}
+function csvCell(v){ const s=(v===undefined||v===null)?'':String(v); return '"'+s.replace(/"/g,'""')+'"'; }
+function downloadCSV(filename,rows){
+  const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function exportCompareChaptersCSV(){
+  const d=lastCompareChapters; if(!d){ toast('Run Go first.'); return; }
+  const rows=[['chapter','verses','both_extant','exact_match','agreement_pct','a_only_extant','b_only_extant','neither_extant']];
+  d.chapters.forEach(r=>rows.push([r.chapter,r.verses,r.both_extant,r.exact_match,r.agreement_pct,r.a_only_extant,r.b_only_extant,r.neither_extant]));
+  rows.push(['TOTAL',d.book_total.verses,d.book_total.both_extant,d.book_total.exact_match,d.book_total.agreement_pct,d.book_total.a_only_extant,d.book_total.b_only_extant,d.book_total.neither_extant]);
+  downloadCSV(`comparison_${d.code_a}_vs_${d.code_b}_${d.book.replace(/\s+/g,'_')}.csv`,rows);
+  toast('Exported comparison CSV');
+}
+
+/* ══════════════════════ TAB 3 — FIND RELATIVES ══════════════════════ */
+let lastRelatives=null;
+async function runFindRelatives(){
+  const code=document.getElementById('rWit').value, book=document.getElementById('rBook').value;
+  const limit=document.getElementById('rConn').value, minBoth=document.getElementById('rMinBoth').value||3;
+  document.getElementById('relTag').textContent=`${code} — ${book}`;
+  document.getElementById('relListBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Scanning real per-verse XML across the corpus… <span style="color:var(--ink4)">(first time through this book can take a minute or two while its witnesses are parsed and cached — every later search is fast)</span></p>';
+  document.getElementById('relSvgWrap').innerHTML='';
+  toast(`Ranking relatives of ${code} in ${book} (real XML)…`);
+  let d;
+  try{
+    d = await fetchJSON(`${API_BASE}/api/v1/coherence/find-relatives?code=${code}&book=${encodeURIComponent(book)}&limit=${limit}&min_both_extant=${minBoth}`, 120000);
+  }catch(e){
+    document.getElementById('relListBody').innerHTML=`<p style="color:var(--err);font-size:13px">${apiErrorMessage(e)}</p>`;
+    return;
+  }
+  if(!d.found){
+    document.getElementById('relListBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.reason}</p>`;
+    return;
+  }
+  lastRelatives=d;
+  renderRelSvg(d);
+  document.getElementById('relListBody').innerHTML=
+    `<div class="real-note" style="margin-bottom:8px">${d.count} witness${d.count===1?'':'es'} share ≥${minBoth} real verses with ${d.base_code} in ${d.book}, ranked by exact-match agreement rate. No genealogical priority is asserted — this is measured textual agreement only.</div>`+
+    d.relatives.map((rel,i)=>{
+      const w=WIT_BY_CODE[rel.code]||{name:rel.witness,tier:''};
+      return `<div class="attest-row">
+        <span class="attest-rank">${i+1}</span>
+        <span class="attest-code">${rel.code}</span>
+        <span class="attest-name">${w.name}<span style="color:var(--ink4);font-size:10px"> · ${w.tier||''}</span></span>
+        <span class="agree-bar"><span class="agree-fill" style="width:${rel.agreement_pct}%">${rel.agreement_pct}%</span></span>
+        <span class="attest-n">${rel.exact_match_verses}/${rel.both_extant_verses} vs</span>
+      </div>`;
+    }).join('') || '<p style="color:var(--ink3);font-size:13px">No relatives found at this threshold.</p>';
+}
+function renderRelSvg(d){
+  const wrap=document.getElementById('relSvgWrap');
+  if(!d.relatives.length){ wrap.innerHTML=''; return; }
+  const top=d.relatives.slice(0,10);
+  const W=Math.max(wrap.clientWidth||700,400), H=200, hubX=W/2, hubY=36;
+  const gap=W/(top.length+1);
+  let svg=`<svg id="relSvg" viewBox="0 0 ${W} ${H}">`;
+  top.forEach((rel,i)=>{
+    const x=gap*(i+1), y=H-40;
+    const w=Math.max(1,rel.agreement_pct/100*6);
+    const opac=Math.max(.25,rel.agreement_pct/100);
+    svg+=`<line class="hub-edge" x1="${hubX}" y1="${hubY}" x2="${x}" y2="${y}" stroke-width="${w}" stroke-opacity="${opac}"/>`;
+  });
+  svg+=`<g class="hub-node"><circle cx="${hubX}" cy="${hubY}" r="22" fill="#B8860B"/><text x="${hubX}" y="${hubY+4}">${d.base_code}</text></g>`;
+  top.forEach((rel,i)=>{
+    const x=gap*(i+1), y=H-40;
+    svg+=`<g class="hub-node"><circle cx="${x}" cy="${y}" r="16" fill="#6a5a30" fill-opacity=".85"/><text x="${x}" y="${y+4}" style="font-size:9.5px">${rel.code}</text></g>`;
+    svg+=`<text x="${x}" y="${y+30}" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink3);text-anchor:middle">${rel.agreement_pct}%</text>`;
+  });
+  svg+='</svg>';
+  wrap.innerHTML=svg;
+}
+function exportRelativesCSV(){
+  const d=lastRelatives; if(!d){ toast('Run Search first.'); return; }
+  const rows=[['rank','code','witness','both_extant_verses','exact_match_verses','agreement_pct']];
+  d.relatives.forEach((r,i)=>rows.push([i+1,r.code,r.witness,r.both_extant_verses,r.exact_match_verses,r.agreement_pct]));
+  downloadCSV(`find-relatives_${d.base_code}_${d.book.replace(/\s+/g,'_')}.csv`,rows);
+  toast('Exported relatives CSV');
+}
+
+/* ── misc ── */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
+async function probeAPI(){const pill=document.getElementById('apiPill');if(!pill)return;try{const r=await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(r.ok){pill.className='pill live';pill.innerHTML='<span class="dot"></span> Active';return;}}catch(e){}pill.className='pill warn';pill.innerHTML='<span class="dot"></span> Offline';}
+
+populateAll();
+probeAPI();setInterval(probeAPI,9000);
+</script>
+<script src="shared-banner.js"></script>
+</body>
+</html>

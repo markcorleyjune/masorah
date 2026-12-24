@@ -299,6 +299,7 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);di
       <a class="active" href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -771,7 +772,7 @@ function loadFromPath(){
 }
 /* ── Forensic AI ── */
 function setFAMode(el,mode){document.querySelectorAll('.fa-mode-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');faMode=mode}
-const FA_RESPONSES={ecc:'ECC Analysis: Zone identified as Masorah Parva (MP). Frequency count: ל׳ ב׳ (3 occurrences). Consistent with Massekhet Soferim Ch. 6.3. Confidence: 94%.',dating:'Paleographic Dating: Letter forms consistent with Tiberias school, ca. 950–1050 CE. Aleph: angular top-heavy; Bet: closed base. Compare Leningrad Codex (1009 CE) at 87% similarity.',stemma:'Stemmatic Mapping: Zone links to Sassoon 1053 (03c). Diachronic path: Cairo Genizah (02h) → Aleppo (03a) → Sassoon (03c). CBGM coherence vs 05c: −0.483.',bright:'★ Bright Node: Gen 1:1 registers ±3.2σ from corpus mean. Variant: בְּרֵאשִׁית vs בָּרֵאשִׁית. Attested in 7 witnesses; diverges from 05c baseline.',cbgm:'CBGM Coherence: 03c ↔ 05c = 0.924. 812 extant folios processed. Best ancestor: Aleppo (03a, 0.971). θ=0.246 iter 4/4.'};
+const FA_RESPONSES={ecc:'ECC Analysis: Zone identified as Masorah Parva (MP). Frequency count: ל׳ ב׳ (3 occurrences). Consistent with Massekhet Soferim Ch. 6.3. Confidence: 94%.',dating:'Paleographic Dating: Letter forms consistent with Tiberias school, ca. 950–1050 CE. Aleph: angular top-heavy; Bet: closed base. Compare Leningrad Codex (1009 CE) at 87% similarity.',stemma:'Stemmatic Mapping: Zone links to Sassoon 1053 (03c). Diachronic path: Cairo Genizah (02j) → Aleppo (03a) → Sassoon (03c). CBGM coherence vs 05c: −0.483.',bright:'★ Bright Node: Gen 1:1 registers ±3.2σ from corpus mean. Variant: בְּרֵאשִׁית vs בָּרֵאשִׁית. Attested in 7 witnesses; diverges from 05c baseline.',cbgm:'CBGM Coherence: 03c ↔ 05c = 0.924. 812 extant folios processed. Best ancestor: Aleppo (03a, 0.971). θ=0.246 iter 4/4.'};
 function sendFAQuery(){
   const q=document.getElementById('faQuery').value.trim();if(!q)return;
   const status=document.getElementById('faStatus');const result=document.getElementById('faResult');

@@ -103,7 +103,7 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
     <div class="field"><label>Password</label><input type="password" id="password" autocomplete="current-password"></div>
     <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In to Workbench</button>
     <div class="tiers">
-      <div class="tier-row"><span class="lv lv1">L1</span>Reader · Apparatus · Architecture</div>
+      <div class="tier-row"><span class="lv lv1">L1</span>Reader · Annotate · Architecture</div>
       <div class="tier-row"><span class="lv lv2">L2</span>Provenance · Forensics</div>
       <div class="tier-row"><span class="lv lv3">L3</span>Transcriber · Paleography · Chat · Graph</div>
       <div class="tier-row"><span class="lv lv4">L4</span>Pipeline · Analysis · LaTeX Publish</div>
@@ -119,7 +119,7 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
     <div class="field"><label>Institution</label><input type="text" id="regInst" placeholder="University / Research Institute"></div>
     <div class="field"><label>Requested Level</label>
       <select id="regLevel">
-        <option value="1">L1 – Reader (Apparatus, Architecture)</option>
+        <option value="1">L1 – Reader (Annotate, Architecture)</option>
         <option value="2">L2 – Researcher (Provenance, Forensics)</option>
         <option value="3">L3 – Advanced (Transcriber, Paleography, Chat, Graph)</option>
         <option value="4">L4 – Full Access (Pipeline, Analysis, Publish)</option>
@@ -134,23 +134,13 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
     <a onclick="showHistory()">Login history</a>
     <span>·</span>
     <a href="workbench.html">Skip to Workbench →</a>
-    <span>·</span>
-    <a onclick="triggerAdmin()" style="color:#D0C090;font-size:9.5px">Admin</a>
   </div>
 </div>
 
 <script>
-const ADMIN={username:'markcorleyjune',password:'masorah1525',level:4,name:'Mark Corley'};
-// Advisor accounts — Level 4, shared prototype password. These mirror the
-// entries in main_api.py's USERS dict so the two advisors can sign in even
-// when the local API engine isn't running (same offline-fallback path as
-// ADMIN below). This is a client-visible credential store, not real
-// security — fine for a private research prototype, not for anything
-// public-facing.
-const ADVISORS=[
-  {username:'lutz.edzard@fau.de',password:'masorah1525',level:4,name:'Prof. Lutz Edzard'},
-  {username:'nachumd@tauex.tau.ac.il',password:'masorah1525',level:4,name:'Prof. Nachum Dershowitz'},
-];
+// Real credentials live server-side only (see main_api.py / masorah_users.local.json).
+// This page never ships a password, real or demo, in its own source — the
+// only way to sign in is via the real /api/v1/auth/login API below.
 const UK='masorah_users', RK='masorah_requests';
 
 function getUsers(){try{return JSON.parse(localStorage.getItem(UK)||'[]');}catch{return [];}}
@@ -196,24 +186,17 @@ async function doLogin(){
     }
   }catch(e){/* engine offline/unreachable — fall through to offline auth below */}
 
-  // Engine offline — fall back to hardcoded admin / locally-registered users.
-  // No JWT is issued on this path, so authenticated agent features stay in
-  // demo/offline mode until Launch_Masorah.bat is running and login retried.
-  if(u.toLowerCase()===ADMIN.username.toLowerCase()&&p===ADMIN.password){
-    setSession(ADMIN.username,ADMIN.level,ADMIN.name);
-    window.location.href='workbench.html';return;
-  }
-  const advisor=ADVISORS.find(a=>a.username.toLowerCase()===u.toLowerCase()&&p===a.password);
-  if(advisor){
-    setSession(advisor.username,advisor.level,advisor.name);
-    window.location.href='workbench.html';return;
-  }
+  // Engine offline — fall back to any locally-registered users approved via
+  // the Request Access flow (stored only in this browser's own localStorage,
+  // never shipped in page source). No JWT is issued on this path, so
+  // authenticated agent features stay in demo/offline mode until
+  // Launch_Masorah.bat is running and login is retried.
   const users=getUsers();
   const found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.pw===p);
   if(found){setSession(found.username,found.level,found.name);window.location.href='workbench.html';return;}
 
   btn.disabled=false;btn.textContent='Sign In to Workbench';
-  showMsg('loginErr','err','Invalid username or password. (API offline — check Launch_Masorah.bat for full agent access)');
+  showMsg('loginErr','err','Invalid username or password, or the Masorah API is offline — start Launch_Masorah.bat and try again. (Use "Skip to Workbench" below for a read-only look without signing in.)');
 }
 
 function setSession(username,level,name,token){
@@ -236,23 +219,15 @@ function submitRequest(){
   ['regName','regEmail','regInst','regPurpose'].forEach(id=>document.getElementById(id).value='');
 }
 
-function triggerAdmin(){
-  const pw=prompt('Admin password:');
-  if(pw===ADMIN.password){setSession(ADMIN.username,ADMIN.level,ADMIN.name);window.location.href='workbench.html';}
-  else if(pw!==null) alert('Incorrect admin password.');
-}
-
 function showHistory(){
   const log=JSON.parse(localStorage.getItem('masorah_login_log')||'[]');
   if(!log.length){alert('No login history yet.');return;}
   alert('Recent logins:\n\n'+log.slice(0,15).map(e=>e.t.slice(0,19).replace('T',' ')+'  '+e.user).join('\n'));
 }
 
-// Pre-fill admin credentials
-document.getElementById('username').value='markcorleyjune';
-document.getElementById('password').value='masorah1525';
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
 document.getElementById('username').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('password').focus();});
 </script>
+<script src="live-link.js"></script>
 </body>
 </html>

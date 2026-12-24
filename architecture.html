@@ -83,7 +83,7 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);mi
 .kg-node-sub{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink3);text-anchor:middle}
 .kg-edge{stroke:var(--gold);stroke-width:1;stroke-dasharray:4,3;fill:none;opacity:.6}
 .kg-edge.solid{stroke-dasharray:none;stroke-width:1.5;opacity:.9}
-.kg-node-rect.hermes{fill:#f3e6cf;stroke:var(--gold-dk);stroke-width:2;stroke-dasharray:6,3}
+.kg-node-rect.hina{fill:#f3e6cf;stroke:var(--gold-dk);stroke-width:2;stroke-dasharray:6,3}
 .kg-edge.ext{stroke:var(--ink4);stroke-width:1;stroke-dasharray:2,3;opacity:.55}
 .kg-lbl-page{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:var(--ink3);text-anchor:middle}
 .kg-lbl-note{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink4);text-anchor:middle;font-style:italic}
@@ -152,6 +152,12 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
 .agent-sched{display:flex;align-items:center;gap:5px;margin-top:7px}
 .agent-sched input{width:56px;padding:4px 6px;border:1px solid var(--bdr);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px}
 .agent-sched span{font-size:10px;color:var(--ink3)}
+.agent-console{height:150px;background:#0e0a02;border:1px solid var(--bdr);border-radius:var(--r);padding:8px 12px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d8c890;margin-bottom:12px}
+.agent-console .con-line{padding:1px 0}
+.agent-console .con-line .ts{color:#5a4830;margin-right:8px}
+.agent-console .con-line.ok{color:#90c890}
+.agent-console .con-line.warn{color:#e8a020}
+.agent-console .con-line.err{color:#f4a8a8}
 .agent-status-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9.5px;font-family:'JetBrains Mono',monospace;font-weight:600;text-transform:uppercase;margin-top:8px}
 .agent-status-badge.completed{background:#e8f5e9;color:#1b5e20;border:1px solid #2e7d32}
 .agent-status-badge.pending_approval{background:#fff3e0;color:#bf360c;border:1px solid #e65100}
@@ -190,6 +196,7 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -258,11 +265,11 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
     <!-- ── PANEL: Knowledge Graph ── -->
     <div class="panel active" id="panel-graph">
       <div class="kg-canvas">
-        <svg class="kg-svg" id="kgSvg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet">
+        <svg class="kg-svg" id="kgSvg" viewBox="0 0 1200 690" preserveAspectRatio="xMidYMid meet">
           <!-- ══ Real system topology — main_api.py (FastAPI v40, port 8000, JWT-gated)
                is the single hub; the 8 clusters below mirror its actual
                "ENDPOINT N" sections; the page under each is what really calls
-               it. Hermes (bottom) is a separate Claude scheduled task, not a
+               it. Hina (bottom) also emails weekly from Cowork; that part is not a
                FastAPI route — drawn detached and dashed to show that. ══ -->
           <g id="kgEdges">
             <path class="kg-edge solid" d="M 600,100 L 130,230"/>
@@ -289,7 +296,7 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
             <rect class="kg-node-rect ai" x="-115" y="-32" width="230" height="64" rx="8"/>
             <text class="kg-node-text" y="-6">main_api.py</text>
             <text class="kg-node-sub" y="10">FastAPI v40 · :8000 · JWT-gated</text>
-            <text class="kg-node-sub" y="22">15 endpoints across 8 modules</text>
+            <text class="kg-node-sub" y="22">52 routes across 8 modules</text>
           </g>
 
           <!-- Tier 1: endpoint clusters (real /api/v1/* groups) -->
@@ -318,26 +325,36 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
           <text class="kg-lbl-note" x="1110" y="410">↳ live fetch (client-side, no auth):</text>
           <text class="kg-lbl-note" x="1110" y="422">Sefaria (Hebrew) + bible-api.com (WEB)</text>
 
-          <!-- Hermes — independent scheduled agent, detached from the hub -->
-          <g id="kgEdgesHermes">
+          <!-- Hina — independent scheduled agent, detached from the hub -->
+          <g id="kgEdgesHina">
             <path class="kg-edge ext" d="M 600,480 L 490,480"/>
             <path class="kg-edge ext" d="M 600,480 L 710,480"/>
           </g>
           <g transform="translate(600,480)">
-            <rect class="kg-node-rect hermes" x="-95" y="-28" width="190" height="56" rx="8"/>
-            <text class="kg-node-text" y="-4">Hermes</text>
-            <text class="kg-node-sub" y="12">Scheduled research + email agent</text>
+            <rect class="kg-node-rect hina" x="-95" y="-28" width="190" height="56" rx="8"/>
+            <text class="kg-node-text" y="-4">Hina</text>
+            <text class="kg-node-sub" y="12">Research watch + weekly email</text>
           </g>
           <g transform="translate(430,480)"><ellipse class="kg-node-rect" cx="0" cy="0" rx="55" ry="22"/><text class="kg-lbl-page" y="4">Web Search</text></g>
-          <g transform="translate(770,480)"><ellipse class="kg-node-rect" cx="0" cy="0" rx="60" ry="22"/><text class="kg-lbl-page" y="-3">Gmail draft →</text><text class="kg-lbl-page" y="9">markcorleyjune@gmail.com</text></g>
-          <text class="kg-lbl-note" x="600" y="530">runs weekly · Mon 08:00 local · independent of main_api.py — no JWT, no FastAPI route</text>
+          <g transform="translate(770,480)"><ellipse class="kg-node-rect" cx="0" cy="0" rx="60" ry="22"/><text class="kg-lbl-page" y="-3">Gmail draft →</text><text class="kg-lbl-page" y="9">mark.corley@fau.de</text></g>
+          <text class="kg-lbl-note" x="600" y="530">daily watch in the Gateway and main_api.py · weekly email runs in Cowork</text>
+
+          <!-- Masora Gateway — local control plane beside main_api.py. The
+               orchestrator files approval requests through it; Juri answers
+               through it and also runs as an agent on main_api.py. -->
+          <path class="kg-edge solid" d="M 385,600 L 488,600"/>
+          <path class="kg-edge solid" d="M 712,600 L 815,600"/>
+          <g transform="translate(290,600)"><rect class="kg-node-rect" x="-95" y="-28" width="190" height="56" rx="8"/><text class="kg-node-text" y="-4">Orchestrator</text><text class="kg-node-sub" y="12">:8081 · GPU + checkpoint jobs</text></g>
+          <g transform="translate(600,600)"><rect class="kg-node-rect ai" x="-112" y="-28" width="224" height="56" rx="8"/><text class="kg-node-text" y="-4">Masora Gateway</text><text class="kg-node-sub" y="12">:8080 · registry · cost · approvals</text></g>
+          <g transform="translate(910,600)"><rect class="kg-node-rect ai" x="-95" y="-28" width="190" height="56" rx="8"/><text class="kg-node-text" y="-4">Juri</text><text class="kg-node-sub" y="12">research lead · also /agents/run</text></g>
+          <text class="kg-lbl-note" x="600" y="652">local services on Mark's machine · consequential actions wait for human approval</text>
         </svg>
       </div>
       <div class="footer-bar">
         <span><span class="ok-dot">●</span> Engine active</span>
         <span>·</span>
         <span>ws: default</span>
-        <span style="margin-left:auto">μΣΩΡΗ ARCHITECTURE · main_api.py (FastAPI :8000) · 8 endpoint clusters · Hermes (independent) · reader.html live-fetch</span>
+        <span style="margin-left:auto">μΣΩΡΗ ARCHITECTURE · main_api.py (FastAPI :8000) · 8 endpoint clusters · Masora Gateway (:8080) · Juri · Hina (independent) · reader.html live-fetch</span>
       </div>
     </div>
 
@@ -356,8 +373,11 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
             <button class="btn" onclick="loadRuns()">↻ Refresh</button>
           </div>
         </div>
+        <div class="agent-console" id="agentConsole">
+          <div class="con-line" style="color:#8a7a50">Live agent activity (same socket pipeline.html's console uses — ws://localhost:8000/ws/log). Connecting…</div>
+        </div>
         <table class="runlog-tbl">
-          <thead><tr><th style="width:44px">#</th><th>Agent</th><th style="width:110px">Status</th><th style="width:80px">Trigger</th><th style="width:150px">Time (UTC)</th><th>Result / Note</th><th style="width:120px">Actions</th></tr></thead>
+          <thead><tr><th style="width:44px">#</th><th>Agent</th><th style="width:110px">Status</th><th style="width:80px">Trigger</th><th style="width:150px">Time (UTC)</th><th>Result / Note</th><th style="width:150px">Actions</th></tr></thead>
           <tbody id="runLogBody"></tbody>
         </table>
       </div>
@@ -430,7 +450,7 @@ function showPanel(p){
   const idx = {graph:0, agents:1, runlog:2, nodes:3}[p];
   document.querySelectorAll('.subnav > button')[idx].classList.add('active');
   if(p==='agents') loadAgents();
-  if(p==='runlog') loadRuns();
+  if(p==='runlog'){ loadRuns(); connectAgentLog(); }
 }
 
 /* ── Agent orchestration (real, backed by main_api.py /api/v1/agents/*) ──
@@ -447,7 +467,10 @@ const AGENT_META = {
   forensic_ocr: {ico:'✍', desc:'TesserACT + Dicta-HTR v2 (PyLaia 2.42.0) for Hebrew square-script transcription with ECC bit-check.', model:'TesserACT + Dicta-HTR'},
   stemma:       {ico:'⌬', desc:'CBGM stemma construction using EM posteriors and 05c baseline coherence.', model:'pipeline.cbgm'},
   bright_node:  {ico:'∿', desc:'Flags ±3σ outliers in scribal coherence as candidate Masoretic Code locations.', model:'Gaussian + bootstrap'},
-  hermes:       {ico:'&#9993;', desc:'Weekly research sweep for new Masoretic-text scholarship, manuscript digitizations, and library resources — drafts a summary email rather than sending it, so it is always reviewed before it goes out.', model:'Cowork scheduled task'},
+  apparatus_audit: {ico:'⚖', desc:'Audits Masorah Parva/Magna occurrence-count notes against this witness\'s real transcribed text (Q3.7) — matches/mismatches, never fabricated.', model:'apparatus-consistency v1'},
+  external_llm: {ico:'\u2301', desc:'Logs every frontier external-LLM call (chat.html) through the same real run/manifest/review system as the other agents — the PDCA feedback loop around Opus 5.5 / Fable 5 / GPT-6 Astra / Gemini 4 Argon / Qwen3.8-Max / Llama 4 / DeepSeek V4.', model:'PDCA bridge'},
+  hina:         {ico:'&#9993;', desc:'Daily research watch. Reads the publication pages of Nachum and Idan Dershowitz, Lutz Edzard, Masoretica, Etnachta and Corpus Masoreticum, plus Crossref, and lists what is new.', model:'none: sources only'},
+  juri:         {ico:'★', desc:'Research lead. Aligns Sassoon with Leningrad word for word, tracks what the advisors asked for, and prepares the next review sheet every six hours.', model:'deterministic; chat uses the Gateway model'},
 };
 let _agentsCache = [];
 
@@ -465,11 +488,11 @@ async function loadAgents(){
   try{
     const r = await fetch('http://localhost:8000/api/v1/agents/list',{signal:AbortSignal.timeout(5000)});
     const d = await r.json();
-    _agentsCache = d.agents;
+    _agentsCache = d.agents.filter(a=>!a.alias_of);
     document.getElementById('ksState').textContent = 'kill switch: ' + (d.kill_switch?'ON':'OFF');
     document.getElementById('killBtn').classList.toggle('armed', d.kill_switch);
     document.getElementById('killBtn').textContent = d.kill_switch ? '⏻ Kill Switch: RESUME' : '⏻ Kill Switch';
-    renderAgents(d.agents);
+    renderAgents(_agentsCache);
   }catch(e){
     document.getElementById('agentGrid').innerHTML = '<div style="padding:20px;color:var(--err)">⚠ Corpus API unreachable — run Launch_Masorah.bat, then reopen this tab.</div>';
   }
@@ -500,7 +523,8 @@ function renderAgents(agents){
         </div>
         <div class="agent-sched">
           <span>Every</span><input type="number" min="0" placeholder="off" id="sched-${a.id}" value="${a.interval_minutes||''}">
-          <span>min</span><button class="btn" style="padding:3px 8px;font-size:11px" onclick="setSchedule('${a.id}')">Set</button>
+          <span>min, or daily at</span><input type="number" min="0" max="23" placeholder="hr" id="daily-${a.id}" value="${a.daily_at_hour!=null?a.daily_at_hour:''}" title="Local hour 0-23 to run once a day, e.g. 12 = noon. Takes priority over 'Every ___ min' when both are set.">
+          <span>:00</span><button class="btn" style="padding:3px 8px;font-size:11px" onclick="setSchedule('${a.id}')">Set</button>
         </div>
       `}
     </div>`;
@@ -515,9 +539,11 @@ async function toggleAgent(id, enabled){
 }
 async function setSchedule(id){
   const v = document.getElementById('sched-'+id).value;
+  const dv = document.getElementById('daily-'+id).value;
   const interval_minutes = v ? parseInt(v,10) : null;
+  const daily_at_hour = dv!=='' ? parseInt(dv,10) : null;
   try{
-    await fetch(`http://localhost:8000/api/v1/agents/${id}/schedule`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({interval_minutes})});
+    await fetch(`http://localhost:8000/api/v1/agents/${id}/schedule`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({interval_minutes,daily_at_hour})});
   }catch(e){ alert('API unreachable — run Launch_Masorah.bat.'); return; }
   loadAgents();
 }
@@ -566,11 +592,14 @@ function renderRunLog(runs){
       <td><span class="agent-status-badge ${r.status}">${r.status.replace(/_/g,' ')}</span></td>
       <td style="font-family:'JetBrains Mono',monospace;font-size:10.5px">${r.triggered_by}</td>
       <td style="font-family:'JetBrains Mono',monospace;font-size:10.5px">${(r.ts||'').replace('T',' ').replace('Z','')}</td>
-      <td class="runlog-note">${r.summary || r.note || ''}</td>
+      <td class="runlog-note">${r.summary || r.note || ''}${r.review ? `<br><span style="color:var(--gold-dk);font-size:10.5px">↳ reviewed: ${r.review.decision}</span>` : ''}</td>
       <td class="runlog-acts">
         ${r.status==='pending_approval' ? `
           <button class="ok" onclick="approveRun(${r.run_id})">✓ Approve</button>
           <button class="no" onclick="rejectRun(${r.run_id})">✕ Reject</button>
+        ` : ''}
+        ${(r.status==='completed'||r.status==='error') && !r.review ? `
+          <button class="btn" style="padding:3px 8px;font-size:10.5px" onclick="reviewRun(${r.run_id})">📝 Review</button>
         ` : ''}
       </td>
     </tr>`).join('');
@@ -586,6 +615,44 @@ async function rejectRun(id){
   try{ await fetch(`http://localhost:8000/api/v1/agents/runs/${id}/reject`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason})}); }
   catch(e){ alert('API unreachable.'); return; }
   loadRuns();
+}
+async function reviewRun(id){
+  const decision = prompt('Your decision on this run (e.g. "good — cite as-is" or "needs more tuning on X"):','');
+  if(!decision) return;
+  try{ await fetch(`http://localhost:8000/api/v1/agents/runs/${id}/review`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision})}); }
+  catch(e){ alert('API unreachable.'); return; }
+  loadRuns();
+}
+let _agentWS=null;
+function agentLogLine(msg){
+  const con = document.getElementById('agentConsole');
+  if(!con) return;
+  const ts = new Date().toLocaleTimeString('en-GB');
+  let cls = '';
+  if(/error|blocked|rejected|killed/i.test(msg)) cls='err';
+  else if(/pending_approval|offline/i.test(msg)) cls='warn';
+  else if(/completed|reviewed|approved/i.test(msg)) cls='ok';
+  const d = document.createElement('div');
+  d.className = 'con-line '+cls;
+  d.innerHTML = `<span class="ts">[${ts}]</span> ${msg}`;
+  con.appendChild(d);
+  con.scrollTop = con.scrollHeight;
+  while(con.children.length>200) con.removeChild(con.firstChild);
+}
+function connectAgentLog(){
+  try{
+    if(_agentWS && _agentWS.readyState===WebSocket.OPEN) return;
+    _agentWS = new WebSocket('ws://localhost:8000/ws/log');
+    _agentWS.onopen = ()=>agentLogLine('<span style="color:#8a7a50">connected.</span>');
+    _agentWS.onmessage = (ev)=>{
+      // This socket also carries pipeline.py's log lines (shared channel);
+      // show those too so this is one real console for everything running.
+      agentLogLine(ev.data);
+      if(/^\[agent:/.test(ev.data) && document.getElementById('panel-runlog').classList.contains('active')) loadRuns();
+    };
+    _agentWS.onerror = ()=>{};
+    _agentWS.onclose = ()=>{ _agentWS=null; };
+  }catch(e){}
 }
 
 /* ── Node Manager (editable) ─────────────────────────────── */

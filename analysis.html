@@ -136,6 +136,7 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);di
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a class="active" href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -281,7 +282,7 @@ function masorahLogout(){
 }
 
 const API_BASE='http://localhost:8000';
-/* Real 43-witness corpus (same dataset as archives.html/apparatus.html —
+/* Real 43-witness corpus (same dataset as archives.html/annotate.html —
    the local 01_Computational_Lab/1. Digital Archive tree) — replaces the
    old 17-entry curated demo list with random checkboxes. */
 const WITNESSES=[
@@ -289,28 +290,40 @@ const WITNESSES=[
   {tier:'Tier 01',id:'01b_Wadi_el_Hol',code:'01b',name:'Wadi el-Hol Inscriptions'},
   {tier:'Tier 01',id:'01c_Serabit_el_Khadim',code:'01c',name:'Serabit el-Khadim Inscriptions'},
   {tier:'Tier 01',id:'01d_Proto_Canaanite',code:'01d',name:'Proto-Canaanite Inscriptions'},
-  {tier:'Tier 01',id:'01e_Mesha_Stele',code:'01e',name:'Mesha Stele'},
-  {tier:'Tier 01',id:'01f_Ketef_Hinnom',code:'01f',name:'Ketef Hinnom Silver Scrolls'},
+  {tier:'Tier 01',id:'01e_Gezer_Calendar',code:'01e',name:'Gezer Calendar'},
+  {tier:'Tier 01',id:'01f_Mesha_Stele',code:'01f',name:'Mesha Stele'},
+  {tier:'Tier 01',id:'01g_Ketef_Hinnom',code:'01g',name:'Ketef Hinnom Silver Scrolls'},
   {tier:'Tier 02',id:'02a_DSS_General',code:'02a',name:'Dead Sea Scrolls (General)'},
   {tier:'Tier 02',id:'02b_Great_Isaiah_Scroll',code:'02b',name:'Great Isaiah Scroll (1QIsaa)'},
   {tier:'Tier 02',id:'02c_Nash_Papyrus',code:'02c',name:'Nash Papyrus'},
   {tier:'Tier 02',id:'02d_Job_Targum',code:'02d',name:'Targum of Job (11QtgJob)'},
-  {tier:'Tier 02',id:'02e_En_Gedi_Scroll',code:'02e',name:'En-Gedi Leviticus Scroll'},
-  {tier:'Tier 02',id:'02f_Severus_Rubrics',code:'02f',name:'Severus Rubrics'},
-  {tier:'Tier 02',id:'02g_Samaritan_Pentateuch',code:'02g',name:'Samaritan Pentateuch'},
-  {tier:'Tier 02',id:'02h_Cairo_Genizah',code:'02h',name:'Cairo Genizah Fragments'},
-  {tier:'Tier 02',id:'02i_Syriac_Peshitta',code:'02i',name:'Syriac Peshitta'},
+  {tier:'Tier 02',id:'02e_Wadi_Murabbaat_Fragments',code:'02e',name:"Wadi Murabba'at Fragments"},
+  {tier:'Tier 02',id:'02f_En_Gedi_Scroll',code:'02f',name:'En-Gedi Leviticus Scroll'},
+  {tier:'Tier 02',id:'02g_Severus_Rubrics',code:'02g',name:'Severus Rubrics'},
+  {tier:'Tier 02',id:'02h_Samaritan_Pentateuch',code:'02h',name:'Samaritan Pentateuch'},
+  {tier:'Tier 02',id:'02i_Nahal_Hever_Fragments',code:'02i',name:'Nahal Hever Fragments'},
+  {tier:'Tier 02',id:'02j_Cairo_Genizah',code:'02j',name:'Cairo Genizah Fragments'},
+  {tier:'Tier 02',id:'02k_Syriac_Peshitta',code:'02k',name:'Syriac Peshitta'},
   {tier:'Tier 03',id:'03a_Aleppo_Codex',code:'03a',name:'Aleppo Codex'},
   {tier:'Tier 03',id:'03b_Leningrad_Codex',code:'03b',name:'Leningrad Codex'},
   {tier:'Tier 03',id:'03c_Sassoon_1053',code:'03c',name:'Tanakh (MS Sassoon 1053)'},
-  {tier:'Tier 03',id:'03d_MS_Or_4445',code:'03d',name:'London Pentateuch (BL Or 4445)'},
-  {tier:'Tier 03',id:'03e_MS_Cairensis',code:'03e',name:'MS Cairensis'},
-  {tier:'Tier 03',id:'03f_Reuchlin_Prophets',code:'03f',name:'Reuchlin Codex of the Prophets'},
-  {tier:'Tier 03',id:'03g_Valmadonna_I',code:'03g',name:'Valmadonna I Pentateuch'},
-  {tier:'Tier 03',id:'03h_Codex_Madrid_M1',code:'03h',name:'Codex Madrid M1'},
-  {tier:'Tier 03',id:'03i_Erfurt_Codex_1',code:'03i',name:'Erfurt Codex 1'},
-  {tier:'Tier 03',id:'03j_MS_Babylonicus',code:'03j',name:'Codex Babylonicus Petropolitanus'},
-  {tier:'Tier 03',id:'03k_Yemenite_Taj',code:'03k',name:'Yemenite Taj'},
+  {tier:'Tier 03',id:'03d_Codex_Muggeh',code:'03d',name:'Codex Muggeh'},
+  {tier:'Tier 03',id:'03e_Codex_Hilleli',code:'03e',name:'Codex Hilleli'},
+  {tier:'Tier 03',id:'03f_Codex_Sanbuki',code:'03f',name:'Codex Sanbuki'},
+  {tier:'Tier 03',id:'03g_Codex_Yerushalmi',code:'03g',name:'Codex Yerushalmi'},
+  {tier:'Tier 03',id:'03h_Codex_Jericho',code:'03h',name:'Codex Jericho (Jericho Pentateuch)'},
+  {tier:'Tier 03',id:'03i_Codex_Sinai',code:'03i',name:'Codex Sinai'},
+  {tier:'Tier 03',id:'03j_Codex_Great_Mahzor',code:'03j',name:'Codex Great Mahzor'},
+  {tier:'Tier 03',id:'03k_Codex_Ezra',code:'03k',name:'Codex Ezra'},
+  {tier:'Tier 03',id:'03l_Codex_Babylon',code:'03l',name:'Codex Babylon (Eastern recension)'},
+  {tier:'Tier 03',id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445)'},
+  {tier:'Tier 03',id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis'},
+  {tier:'Tier 03',id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets'},
+  {tier:'Tier 03',id:'03p_Valmadonna_I',code:'03p',name:'Valmadonna I Pentateuch'},
+  {tier:'Tier 03',id:'03q_Codex_Madrid_M1',code:'03q',name:'Codex Madrid M1'},
+  {tier:'Tier 03',id:'03r_Erfurt_Codex_1',code:'03r',name:'Erfurt Codex 1'},
+  {tier:'Tier 03',id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus'},
+  {tier:'Tier 03',id:'03t_Yemenite_Taj',code:'03t',name:'Yemenite Taj'},
   {tier:'Tier 04',id:'04a_Huntington_148',code:'04a',name:'Huntington 148 Targum'},
   {tier:'Tier 04',id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum'},
   {tier:'Tier 04',id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum'},
@@ -319,15 +332,15 @@ const WITNESSES=[
   {tier:'Tier 05',id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot'},
   {tier:'Tier 05',id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (1517)'},
   {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525)'},
-  {tier:'Tier 05',id:'05c_Second_Rabbinic_1548',code:'05c',name:'Second Rabbinic Bible (1548)'},
+  {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Second Rabbinic Bible (1548)'},
   {tier:'Tier 05',id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)'},
-  {tier:'Tier 05',id:'05e_Western_Targums_1591',code:'05e',name:'Western Targums (Antwerp) 1591'},
-  {tier:'Tier 05',id:'05f_Letteris_1852',code:'05f',name:'Letteris Edition'},
-  {tier:'Tier 05',id:'05g_Lagarde_Jonathan_1872',code:'05g',name:'Lagarde Edition of Targum Jonathan'},
-  {tier:'Tier 05',id:'05h_Sperber_Targum_1959',code:'05h',name:'Sperber Targum Edition'},
-  {tier:'Tier 05',id:'05i_Ginsburg_1894',code:'05i',name:'Ginsburg Edition'},
-  {tier:'Tier 05',id:'05j_BHS_1977',code:'05j',name:'Biblia Hebraica Stuttgartensia'},
-  {tier:'Tier 05',id:'05k_BHQ_Quinta',code:'05k',name:'Biblia Hebraica Quinta'},
+  {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591'},
+  {tier:'Tier 05',id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition'},
+  {tier:'Tier 05',id:'05h_Lagarde_Jonathan_1872',code:'05h',name:'Lagarde Edition of Targum Jonathan'},
+  {tier:'Tier 05',id:'05i_Sperber_Targum_1959',code:'05i',name:'Sperber Targum Edition'},
+  {tier:'Tier 05',id:'05j_Ginsburg_1894',code:'05j',name:'Ginsburg Edition'},
+  {tier:'Tier 05',id:'05k_BHS_1977',code:'05k',name:'Biblia Hebraica Stuttgartensia'},
+  {tier:'Tier 05',id:'05l_BHQ_Quinta',code:'05l',name:'Biblia Hebraica Quinta'},
 ];
 const CORPUS_BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
 

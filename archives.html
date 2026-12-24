@@ -126,6 +126,47 @@ footer p{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace
 .expl-actions button:hover{border-color:var(--gold-lt);color:var(--gold-lt)}
 @media (max-width:900px){.expl-body{grid-template-columns:1fr}}
 
+/* ── Manuscript Search v2: mode tabs, mapped scope, page/zoom nav, compare, word search ── */
+.expl-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.expl-tab{font-size:12px;padding:7px 14px;border-radius:var(--r);border:1px solid #3a3a3a;background:#161616;color:#c9b878;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:.04em}
+.expl-tab.active{background:var(--gold);color:#1a1208;border-color:var(--gold-dk);font-weight:700}
+.expl-panel{display:none}
+.expl-panel.active{display:block}
+.expl-layout{display:grid;grid-template-columns:210px 1.05fr 1fr;gap:16px;align-items:start}
+.expl-scope{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:12px;max-height:480px;overflow-y:auto}
+.expl-scope-hd{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-lt);margin-bottom:8px;font-weight:700}
+.scope-book{margin-bottom:8px}
+.scope-book-name{font-size:11.5px;color:#f3e8c8;font-weight:600;margin-bottom:3px}
+.scope-ch-row{display:flex;flex-wrap:wrap;gap:3px}
+.scope-ch{font-size:9.5px;font-family:'JetBrains Mono',monospace;padding:2px 5px;border-radius:4px;background:#1e1e1e;color:#c9b878;cursor:pointer;border:1px solid #333}
+.scope-ch:hover{border-color:var(--gold-lt);color:var(--gold-lt)}
+.scope-empty{font-size:11px;color:#887;font-style:italic;padding:4px 0}
+.nav-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.nav-row button{font-size:11px;padding:5px 10px;border-radius:var(--r);border:1px solid #3a3a3a;background:#161616;color:#f3e8c8;cursor:pointer;font-family:inherit}
+.nav-row button:hover{border-color:var(--gold-lt);color:var(--gold-lt)}
+.nav-row button:disabled{opacity:.35;cursor:default}
+.nav-row .pageind{font-size:10.5px;color:#a89860;font-family:'JetBrains Mono',monospace}
+.zoom-row{display:flex;gap:6px;align-items:center;margin-top:8px}
+.zoom-row button{font-size:13px;width:26px;height:26px;border-radius:var(--r);border:1px solid #3a3a3a;background:#161616;color:#f3e8c8;cursor:pointer}
+.zoom-row span{font-size:10.5px;color:#a89860;font-family:'JetBrains Mono',monospace;min-width:38px;text-align:center}
+.expl-img-scroll{overflow:auto;max-height:420px}
+.expl-img-scroll img{transform-origin:top left;transition:transform .1s}
+.cmp-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp-col-hd{font-size:11px;color:var(--gold-lt);font-family:'JetBrains Mono',monospace;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cmp-verse{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:'Frank Ruhl Libre',serif;direction:rtl;text-align:right;font-size:16px}
+.cmp-verse .vn{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a89860;direction:ltr;text-align:left;display:block;margin-bottom:2px}
+.cmp-verse.diff{background:rgba(184,134,11,.14)}
+.cmp-note{font-size:11px;color:#a89860;font-style:italic;margin-top:10px}
+.wp-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.wp-fields input[type=text]{min-width:240px;padding:7px 9px;border-radius:6px;border:1px solid #3a3a3a;background:#161616;color:#f3e8c8;font-family:'Frank Ruhl Libre',serif;direction:rtl}
+.wp-results{max-height:440px;overflow-y:auto}
+.wp-row{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.wp-row:hover{background:rgba(255,255,255,.05)}
+.wp-ref{font-size:10.5px;color:var(--gold-lt);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.wp-snip{font-family:'Frank Ruhl Libre',serif;direction:rtl;text-align:right;font-size:14px;flex:1}
+@media (max-width:1150px){.expl-layout{grid-template-columns:1fr}}
+
 /* ── Sources & Method ── */
 .sam{max-width:1700px;margin:40px auto 0;padding:34px 28px;border-top:1px solid var(--bdr);background:var(--gold-bg)}
 .sam h2{font-family:'Cinzel',serif;font-size:26px;color:var(--ink);font-weight:700;margin-bottom:14px}
@@ -166,37 +207,88 @@ footer p{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace
 <section class="explorer">
   <div class="expl-card">
     <div class="expl-hd">
-      <div><h2>⌕ Manuscript Search</h2><p>Jump straight to one Book/Chapter/Verse in one witness — text, apparatus fields, and the real manuscript page, side by side. Modeled after masoretica.org's reference/manuscript navigator, wired to this corpus's own live API.</p></div>
-      <div class="expl-actions">
+      <div><h2>⌕ Manuscript Search</h2><p>Reference lookup, manuscript-to-manuscript comparison, and word/phrase search across the real per-verse corpus — modeled on masoretica.org's navigator, wired to this project's own live API and its own dark-gold design (not masoretica's).</p></div>
+      <div class="expl-actions" id="explCiteActs">
         <button onclick="explCite()">❝ Cite this page</button>
+        <button onclick="explBibtex()">{ } BibTeX</button>
         <button onclick="explPermalink()"># Permalink</button>
       </div>
     </div>
-    <div class="expl-form">
-      <div class="expl-field"><label>Manuscript</label><select id="exWitness"></select></div>
-      <div class="expl-field"><label>Book</label><select id="exBook"></select></div>
-      <div class="expl-field"><label>Chapter</label><input type="number" id="exChapter" value="1" min="1"></div>
-      <div class="expl-field"><label>Verse</label><input type="number" id="exVerse" value="1" min="1"></div>
-      <button class="expl-go" onclick="findPage()">Find the page →</button>
+
+    <div class="expl-tabs">
+      <button class="expl-tab active" id="tabRef" onclick="switchMode('ref')">One manuscript</button>
+      <button class="expl-tab" id="tabCmp" onclick="switchMode('cmp')">Compare manuscripts</button>
+      <button class="expl-tab" id="tabWp" onclick="switchMode('wp')">Word / phrase search</button>
     </div>
-    <div class="expl-body">
-      <div class="expl-text">
-        <div class="expl-ref" id="exRef">Pick a manuscript, book, chapter, and verse, then click "Find the page".</div>
-        <div class="expl-hebrew" id="exHebrew"></div>
-        <div class="expl-meta-row" id="exMeta"></div>
-        <div class="expl-note" id="exNote"></div>
+
+    <!-- ── ONE MANUSCRIPT (reference lookup) ── -->
+    <div class="expl-panel active" id="panelRef">
+      <div class="expl-form">
+        <div class="expl-field"><label>Manuscript</label><select id="exWitness" onchange="onWitnessChange()"></select></div>
+        <div class="expl-field"><label>Book</label><select id="exBook"></select></div>
+        <div class="expl-field"><label>Chapter</label><input type="number" id="exChapter" value="1" min="1"></div>
+        <div class="expl-field"><label>Verse</label><input type="number" id="exVerse" value="1" min="1"></div>
+        <button class="expl-go" onclick="findPage()">Find the page →</button>
       </div>
-      <div>
-        <div class="expl-img-wrap" id="exImgWrap"><span style="color:#665;font-size:12px">Manuscript page will appear here</span></div>
-        <div class="expl-img-cap" id="exImgCap"></div>
+      <div class="expl-layout">
+        <aside class="expl-scope">
+          <div class="expl-scope-hd">Mapped biblical scope</div>
+          <div id="scopeBody"><div class="scope-empty">Loading…</div></div>
+        </aside>
+        <div class="expl-text">
+          <div class="expl-ref" id="exRef">Pick a manuscript, book, chapter, and verse, then click "Find the page".</div>
+          <div class="expl-hebrew" id="exHebrew"></div>
+          <div class="expl-meta-row" id="exMeta"></div>
+          <div class="expl-note" id="exNote"></div>
+          <div class="nav-row">
+            <button onclick="stepVerse(-1)">‹ Prev verse</button>
+            <button onclick="stepVerse(1)">Next verse ›</button>
+          </div>
+        </div>
+        <div>
+          <div class="expl-img-scroll expl-img-wrap" id="exImgWrap"><span style="color:#665;font-size:12px">Manuscript page will appear here</span></div>
+          <div class="expl-img-cap" id="exImgCap"></div>
+          <div class="zoom-row">
+            <button onclick="zoomStep(-1)">−</button><span id="zoomLbl">100%</span><button onclick="zoomStep(1)">+</button>
+            <button onclick="zoomReset()" style="width:auto;padding:0 8px;font-size:10px">reset</button>
+          </div>
+          <div class="nav-row">
+            <button id="prevPageBtn" onclick="stepPage(-1)">‹ Prev page</button>
+            <span class="pageind" id="pageInd">page —</span>
+            <button id="nextPageBtn" onclick="stepPage(1)">Next page ›</button>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- ── COMPARE MANUSCRIPTS ── -->
+    <div class="expl-panel" id="panelCmp">
+      <div class="cmp-fields">
+        <div class="expl-field"><label>Manuscript A</label><select id="cmpA"></select></div>
+        <div class="expl-field"><label>Manuscript B</label><select id="cmpB"></select></div>
+        <div class="expl-field"><label>Book</label><select id="cmpBook"></select></div>
+        <div class="expl-field"><label>Chapter</label><input type="number" id="cmpChapter" value="1" min="1"></div>
+        <button class="expl-go" onclick="runCompareChapter()">Compare →</button>
+      </div>
+      <div id="cmpResults"><div class="scope-empty">Pick two manuscripts, a book and chapter, then Compare — renders the real transcribed text of both, verse by verse, from this corpus's own API.</div></div>
+    </div>
+
+    <!-- ── WORD / PHRASE SEARCH ── -->
+    <div class="expl-panel" id="panelWp">
+      <div class="wp-fields">
+        <div class="expl-field"><label>Manuscript</label><select id="wpWitness"></select></div>
+        <div class="expl-field"><label>Word or phrase</label><input type="text" id="wpQuery" placeholder="e.g. בראשית"></div>
+        <button class="expl-go" onclick="runWordSearch()">Search →</button>
+      </div>
+      <div id="wpNote" class="expl-note"></div>
+      <div class="wp-results" id="wpResults"></div>
     </div>
   </div>
 </section>
 
 <section class="pagehead">
   <h1>Archives — Masorah Corpus</h1>
-  <p>Every witness node in the corpus — inscriptions, scrolls, codices, and printed editions — spanning c. 2400 BCE through the 2004 Biblia Hebraica Quinta. Filter by tier, form, or region, then open a witness directly in Apparatus or Reader. Thumbnails are served live from the Digital Archive via the local API.</p>
+  <p>Every witness node in the corpus — inscriptions, scrolls, codices, and printed editions — spanning c. 2400 BCE through the 2004 Biblia Hebraica Quinta. Filter by tier, form, or region, then open a witness directly in Annotate or Reader. Thumbnails are served live from the Digital Archive via the local API.</p>
 </section>
 
 <div class="wrap">
@@ -286,28 +378,40 @@ const MSS=[
 {id:'01b_Wadi_el_Hol',code:'01b',name:'Wadi el-Hol Inscriptions',date:-1900,era:'c. 1900 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Egypt',color:'#8a6a20'},
 {id:'01c_Serabit_el_Khadim',code:'01c',name:'Serabit el-Khadim Inscriptions',date:-1500,era:'c. 1500 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Sinai',color:'#8a6a20'},
 {id:'01d_Proto_Canaanite',code:'01d',name:'Proto-Canaanite Inscriptions',date:-1200,era:'c. 1200 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Levant',color:'#8a6a20'},
-{id:'01e_Mesha_Stele',code:'01e',name:'Mesha Stele',date:-840,era:'c. 840 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Moab (Jordan)',color:'#8a6a20'},
-{id:'01f_Ketef_Hinnom',code:'01f',name:'Ketef Hinnom Silver Scrolls',date:-650,era:'c. 650 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Jerusalem',color:'#8a6a20'},
+{id:'01e_Gezer_Calendar',code:'01e',name:'Gezer Calendar',date:-925,era:'c. 925 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Israel',color:'#8a6a20'},
+{id:'01f_Mesha_Stele',code:'01f',name:'Mesha Stele',date:-840,era:'c. 840 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Moab (Jordan)',color:'#8a6a20'},
+{id:'01g_Ketef_Hinnom',code:'01g',name:'Ketef Hinnom Silver Scrolls',date:-650,era:'c. 650 BCE',tier:'Tier 01 - Proto-Semitic Roots',form:'Inscription',region:'Jerusalem',color:'#8a6a20'},
 {id:'02a_DSS_General',code:'02a',name:'Dead Sea Scrolls (General Biblical Corpus)',date:-150,era:'c. 250 BCE - 70 CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
 {id:'02b_Great_Isaiah_Scroll',code:'02b',name:'Great Isaiah Scroll (1QIsaa)',date:-150,era:'c. 350-100 BCE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
 {id:'02c_Nash_Papyrus',code:'02c',name:'Nash Papyrus',date:-150,era:'c. 150-100 BCE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Egypt (Fayyum)',color:'#c0394b'},
 {id:'02d_Job_Targum',code:'02d',name:'Targum of Job (11QtgJob)',date:-100,era:'c. 100 BCE - 50 CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
-{id:'02e_En_Gedi_Scroll',code:'02e',name:'En-Gedi Leviticus Scroll',date:300,era:'c. 3rd-4th c. CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
-{id:'02f_Severus_Rubrics',code:'02f',name:'Severus Rubrics (Temple Scroll tradition)',date:200,era:'c. 2nd-3rd c. CE (tradition)',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Jerusalem',color:'#c0394b'},
-{id:'02g_Samaritan_Pentateuch',code:'02g',name:'Samaritan Pentateuch',date:1000,era:'Ancient tradition; extant MSS medieval',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Samaria / Nablus',color:'#c0394b'},
-{id:'02h_Cairo_Genizah',code:'02h',name:'Cairo Genizah Bible Fragments',date:1000,era:'9th-14th c. (composite)',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Egypt',color:'#c0394b'},
-{id:'02i_Syriac_Peshitta',code:'02i',name:'Syriac Peshitta',date:450,era:'c. 5th c. CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Mesopotamia/Syria',color:'#c0394b'},
+{id:'02e_Wadi_Murabbaat_Fragments',code:'02e',name:"Wadi Murabba'at Fragments",date:80,era:'c. 50-135 CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
+{id:'02f_En_Gedi_Scroll',code:'02f',name:'En-Gedi Leviticus Scroll',date:300,era:'c. 3rd-4th c. CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
+{id:'02g_Severus_Rubrics',code:'02g',name:'Severus Rubrics (Temple Scroll tradition)',date:200,era:'c. 2nd-3rd c. CE (tradition)',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Jerusalem',color:'#c0394b'},
+{id:'02h_Samaritan_Pentateuch',code:'02h',name:'Samaritan Pentateuch',date:1000,era:'Ancient tradition; extant MSS medieval',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Samaria / Nablus',color:'#c0394b'},
+{id:'02i_Nahal_Hever_Fragments',code:'02i',name:'Nahal Hever Fragments',date:80,era:'c. 50 BCE-135 CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Judean Desert',color:'#c0394b'},
+{id:'02j_Cairo_Genizah',code:'02j',name:'Cairo Genizah Bible Fragments',date:1000,era:'9th-14th c. (composite)',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Egypt',color:'#c0394b'},
+{id:'02k_Syriac_Peshitta',code:'02k',name:'Syriac Peshitta',date:450,era:'c. 5th c. CE',tier:'Tier 02 - Second Temple Witnesses',form:'Scroll/Fragment',region:'Mesopotamia/Syria',color:'#c0394b'},
 {id:'03a_Aleppo_Codex',code:'03a',name:'Aleppo Codex (Keter Aram Tsova)',date:920,era:'c. 920 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Tiberias / Aleppo',color:'#B8860B'},
 {id:'03b_Leningrad_Codex',code:'03b',name:'Leningrad Codex (RNL Evr. I B 19a)',date:1008,era:'1008/9 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Cairo/Egypt',color:'#B8860B'},
 {id:'03c_Sassoon_1053',code:'03c',name:'Tanakh (MS Sassoon 1053)',date:900,era:'c. 880-960 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Levant',color:'#B8860B'},
-{id:'03d_MS_Or_4445',code:'03d',name:'London Pentateuch (BL Or 4445)',date:925,era:'c. 920-950 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Levant',color:'#B8860B'},
-{id:'03e_MS_Cairensis',code:'03e',name:'MS Cairensis (Cairo Codex of the Prophets)',date:895,era:'895 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Tiberias',color:'#B8860B'},
-{id:'03f_Reuchlin_Prophets',code:'03f',name:'Reuchlin Codex of the Prophets',date:1105,era:'1105 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Karlsruhe (copied Levant)',color:'#B8860B'},
-{id:'03g_Valmadonna_I',code:'03g',name:'Valmadonna I Pentateuch',date:1189,era:'1189 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Italy/Levant',color:'#B8860B'},
-{id:'03h_Codex_Madrid_M1',code:'03h',name:'Codex Madrid M1 (Complutense)',date:1280,era:'c. 1280 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Spain',color:'#B8860B'},
-{id:'03i_Erfurt_Codex_1',code:'03i',name:'Erfurt Codex 1',date:1150,era:'c. 12th-13th c. CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Ashkenaz',color:'#B8860B'},
-{id:'03j_MS_Babylonicus',code:'03j',name:'Codex Babylonicus Petropolitanus (MS Babylonicus)',date:916,era:'916 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Babylonia',color:'#B8860B'},
-{id:'03k_Yemenite_Taj',code:'03k',name:'Yemenite Taj',date:1450,era:'c. 15th-16th c. CE (tradition older)',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Yemen',color:'#B8860B'},
+{id:'03d_Codex_Muggeh',code:'03d',name:'Codex Muggeh',date:700,era:'Not extant (pre-Masoretic reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Unrecorded',color:'#B8860B'},
+{id:'03e_Codex_Hilleli',code:'03e',name:'Codex Hilleli',date:600,era:'c. 600 CE (not extant)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Spain',color:'#B8860B'},
+{id:'03f_Codex_Sanbuki',code:'03f',name:'Codex Sanbuki',date:700,era:'Not extant (pre-12th c. reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Zambuki, Tigris',color:'#B8860B'},
+{id:'03g_Codex_Yerushalmi',code:'03g',name:'Codex Yerushalmi',date:700,era:'Not extant (pre-12th c. reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Jerusalem / Saragossa',color:'#B8860B'},
+{id:'03h_Codex_Jericho',code:'03h',name:'Codex Jericho (Jericho Pentateuch)',date:700,era:'Not extant (pre-16th c. reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Unrecorded',color:'#B8860B'},
+{id:'03i_Codex_Sinai',code:'03i',name:'Codex Sinai',date:700,era:'Not extant (pre-16th c. reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Unrecorded',color:'#B8860B'},
+{id:'03j_Codex_Great_Mahzor',code:'03j',name:'Codex Great Mahzor',date:700,era:'Not extant (pre-Masoretic reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Unrecorded',color:'#B8860B'},
+{id:'03k_Codex_Ezra',code:'03k',name:'Codex Ezra',date:1880,era:'Claimed copy, 19th c. (not authenticated)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Unrecorded',color:'#B8860B'},
+{id:'03l_Codex_Babylon',code:'03l',name:'Codex Babylon (Eastern recension)',date:700,era:'Not extant (pre-Masoretic reference)',tier:'Tier 03 - Masoretic Traditions',form:'Codex (not extant)',region:'Nehardea / Sura, Babylonia',color:'#B8860B'},
+{id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445)',date:925,era:'c. 920-950 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Levant',color:'#B8860B'},
+{id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis (Cairo Codex of the Prophets)',date:895,era:'895 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Tiberias',color:'#B8860B'},
+{id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets',date:1105,era:'1105 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Karlsruhe (copied Levant)',color:'#B8860B'},
+{id:'03p_Valmadonna_I',code:'03p',name:'Valmadonna I Pentateuch',date:1189,era:'1189 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Italy/Levant',color:'#B8860B'},
+{id:'03q_Codex_Madrid_M1',code:'03q',name:'Codex Madrid M1 (Complutense)',date:1280,era:'c. 1280 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Spain',color:'#B8860B'},
+{id:'03r_Erfurt_Codex_1',code:'03r',name:'Erfurt Codex 1',date:1150,era:'c. 12th-13th c. CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Ashkenaz',color:'#B8860B'},
+{id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus (MS Babylonicus)',date:916,era:'916 CE',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Babylonia',color:'#B8860B'},
+{id:'03t_Yemenite_Taj',code:'03t',name:'Yemenite Taj',date:1450,era:'c. 15th-16th c. CE (tradition older)',tier:'Tier 03 - Masoretic Traditions',form:'Codex',region:'Yemen',color:'#B8860B'},
 {id:'04a_Huntington_148',code:'04a',name:'Huntington 148 Targum',date:1250,era:'c. 13th c. CE',tier:'Tier 04 - Sephardic Targum',form:'Codex',region:'Sepharad',color:'#4a148c'},
 {id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum',date:1300,era:'c. 14th c. CE',tier:'Tier 04 - Sephardic Targum',form:'Codex',region:'Sepharad',color:'#4a148c'},
 {id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum',date:1300,era:'c. 14th c. CE',tier:'Tier 04 - Sephardic Targum',form:'Codex',region:'Sepharad',color:'#4a148c'},
@@ -316,15 +420,15 @@ const MSS=[
 {id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot',date:1517,era:'1514-1517 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Alcala, Spain',color:'#3f8ed0'},
 {id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (Bomberg 1517)',date:1517,era:'1517 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Venice',color:'#3f8ed0'},
 {id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (Ben Hayyim 1525)',date:1525,era:'1524/25 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Venice',color:'#3f8ed0'},
-{id:'05c_Second_Rabbinic_1548',code:'05c',name:'Second Rabbinic Bible (Ben Hayyim 1548)',date:1548,era:'1548 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Venice',color:'#3f8ed0'},
+{id:'05e_Second_Rabbinic_1548',code:'05e',name:'Second Rabbinic Bible (Ben Hayyim 1548)',date:1548,era:'1548 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Venice',color:'#3f8ed0'},
 {id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)',date:1545,era:'1545-46 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Venice',color:'#3f8ed0'},
-{id:'05e_Western_Targums_1591',code:'05e',name:'Western Targums (Antwerp Polyglot) 1591',date:1591,era:'1591 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Antwerp',color:'#3f8ed0'},
-{id:'05f_Letteris_1852',code:'05f',name:'Letteris Edition',date:1852,era:'1852 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Vienna',color:'#3f8ed0'},
-{id:'05g_Lagarde_Jonathan_1872',code:'05g',name:'Lagarde Edition of Targum Jonathan',date:1872,era:'1872 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Germany',color:'#3f8ed0'},
-{id:'05h_Sperber_Targum_1959',code:'05h',name:'Sperber Targum Edition',date:1959,era:'1959 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Leiden',color:'#3f8ed0'},
-{id:'05i_Ginsburg_1894',code:'05i',name:'Ginsburg Edition',date:1894,era:'1894 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'London',color:'#3f8ed0'},
-{id:'05j_BHS_1977',code:'05j',name:'Biblia Hebraica Stuttgartensia (BHS)',date:1977,era:'1977 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Stuttgart',color:'#3f8ed0'},
-{id:'05k_BHQ_Quinta',code:'05k',name:'Biblia Hebraica Quinta (BHQ)',date:2004,era:'2004 CE - ongoing',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Stuttgart',color:'#3f8ed0'},
+{id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp Polyglot) 1591',date:1591,era:'1591 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Antwerp',color:'#3f8ed0'},
+{id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition',date:1852,era:'1852 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Vienna',color:'#3f8ed0'},
+{id:'05h_Lagarde_Jonathan_1872',code:'05h',name:'Lagarde Edition of Targum Jonathan',date:1872,era:'1872 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Germany',color:'#3f8ed0'},
+{id:'05i_Sperber_Targum_1959',code:'05i',name:'Sperber Targum Edition',date:1959,era:'1959 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Leiden',color:'#3f8ed0'},
+{id:'05j_Ginsburg_1894',code:'05j',name:'Ginsburg Edition',date:1894,era:'1894 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'London',color:'#3f8ed0'},
+{id:'05k_BHS_1977',code:'05k',name:'Biblia Hebraica Stuttgartensia (BHS)',date:1977,era:'1977 CE',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Stuttgart',color:'#3f8ed0'},
+{id:'05l_BHQ_Quinta',code:'05l',name:'Biblia Hebraica Quinta (BHQ)',date:2004,era:'2004 CE - ongoing',tier:'Tier 05 - Printed and Critical',form:'Print',region:'Stuttgart',color:'#3f8ed0'},
 ];
 /* ── Open-source fallback links ──
    Where this witness has no image on disk yet (see the 2026-07-30 inventory:
@@ -371,13 +475,13 @@ const SOURCE_LINKS={
   '05b_First_Rabbinic_1517':'https://www.nli.org.il/en/books/NNL_ALEPH001224213/NLI',
   '05c_Second_Rabbinic_1525':'https://www.nli.org.il/en/books/NNL_ALEPH001224213/NLI',
   '05d_Third_Rabbinic_1545':'https://www.nli.org.il/en/books/NNL_ALEPH001224217/NLI',
-  '05e_Western_Targums_1591':'https://digi.vatlib.it/',
-  '05f_Letteris_1852':'https://archive.org/details/thehebrewbible00lett',
-  '05g_Lagarde_Jonathan_1872':'https://books.google.com/books?id=PksXAAAAYAAJ',
-  '05h_Sperber_Targum_1959':'https://brill.com/display/title/154',
-  '05i_Ginsburg_1894':'https://archive.org/details/themasoreticothe00gins',
-  '05j_BHS_1977':'https://archive.org/details/the-hebrew-english-interlinear-esv-old-testament-biblia-hebraica-stuttgartensia-',
-  '05k_BHQ_Quinta':'https://www.academic-bible.com/en/home-of-the-biblia-hebraica-quinta/',
+  '05f_Western_Targums_1591':'https://digi.vatlib.it/',
+  '05g_Letteris_1852':'https://archive.org/details/thehebrewbible00lett',
+  '05h_Lagarde_Jonathan_1872':'https://books.google.com/books?id=PksXAAAAYAAJ',
+  '05i_Sperber_Targum_1959':'https://brill.com/display/title/154',
+  '05j_Ginsburg_1894':'https://archive.org/details/themasoreticothe00gins',
+  '05k_BHS_1977':'https://archive.org/details/the-hebrew-english-interlinear-esv-old-testament-biblia-hebraica-stuttgartensia-',
+  '05l_BHQ_Quinta':'https://www.academic-bible.com/en/home-of-the-biblia-hebraica-quinta/',
 };
 const state={search:'',tier:new Set(),region:new Set(),form:new Set(),sort:'date'};
 
@@ -466,29 +570,120 @@ buildFacet('facetForm','form');
 render();
 
 /* ════════════════════════════════════════════════════════════
-   MANUSCRIPT EXPLORER — masoretica.org-style BCV navigation,
-   wired to this corpus's own live API (GET /api/v1/corpus/chapter,
-   GET /api/v1/files/image). Real text + real page image side by
-   side; no fabricated verse content — same "found:false, honest
-   reason" contract main_api.py uses everywhere else.
+   MANUSCRIPT SEARCH v2 — masoretica.org-style navigator (one
+   manuscript / compare manuscripts / word & phrase search), wired
+   to this corpus's own live API:
+     GET /api/v1/corpus/chapter          (real BCV text + apparatus)
+     GET /api/v1/corpus/search           (real substring search)
+     GET /api/v1/manuscripts/coverage    (real mapped scope + page list)
+     GET /api/v1/files/image-by-page     (real page image by Page_Num)
+   Every field renders real corpus data or an honest "found:false /
+   reason" message — nothing here is fabricated, same contract as
+   the rest of this project's API surface.
    ════════════════════════════════════════════════════════════ */
 const EXPL_BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
+const exState={zoom:100,coverage:null,currentPage:null};
+
+// Real linked repository domains (SOURCE_LINKS above) resolved to a
+// plain institution label for dual citation — not new information,
+// just a friendlier name for a link this page already carries.
+function institutionFromUrl(url){
+  if(!url) return null;
+  try{
+    const host=new URL(url).hostname.replace('www.','');
+    const map={
+      'nli.org.il':'National Library of Israel','bl.uk':'British Library',
+      'archive.org':'Internet Archive','digital.bodleian.ox.ac.uk':'Bodleian Library, Oxford',
+      'digi.vatlib.it':'Vatican Library (DigiVatLib)','cudl.lib.cam.ac.uk':'Cambridge University Digital Library',
+      'loc.gov':'Library of Congress','biblioteca.ucm.es':'Universidad Complutense de Madrid',
+      'orient-digital.de':'Staatsbibliothek zu Berlin','digital.blb-karlsruhe.de':'Badische Landesbibliothek Karlsruhe',
+      'brill.com':'Brill','academic-bible.com':'Deutsche Bibelgesellschaft','genizah.org':'Cairo Genizah / Friedberg Genizah Project',
+    };
+    for(const k in map) if(host.includes(k)) return map[k];
+    return host;
+  }catch(e){ return null; }
+}
+
+function switchMode(mode){
+  ['ref','cmp','wp'].forEach(k=>{
+    const cap=k[0].toUpperCase()+k.slice(1);
+    document.getElementById('panel'+cap).classList.toggle('active',k===mode);
+    document.getElementById('tab'+cap).classList.toggle('active',k===mode);
+  });
+  document.getElementById('explCiteActs').style.display=(mode==='ref')?'flex':'none';
+}
 
 function explInit(){
-  document.getElementById('exWitness').innerHTML=MSS.map(m=>`<option value="${m.id}">${m.code} — ${m.name}</option>`).join('');
-  document.getElementById('exBook').innerHTML=EXPL_BOOKS.map(b=>`<option>${b}</option>`).join('');
+  const witOpts=MSS.map(m=>`<option value="${m.id}">${m.code} — ${m.name}</option>`).join('');
+  document.getElementById('exWitness').innerHTML=witOpts;
+  document.getElementById('cmpA').innerHTML=witOpts;
+  document.getElementById('cmpB').innerHTML=witOpts;
+  document.getElementById('wpWitness').innerHTML=witOpts;
+  const bookOpts=EXPL_BOOKS.map(b=>`<option>${b}</option>`).join('');
+  document.getElementById('exBook').innerHTML=bookOpts;
+  document.getElementById('cmpBook').innerHTML=bookOpts;
+
   const p=new URLSearchParams(location.search);
   const manu=p.get('manuscript'), book=p.get('book'), ch=p.get('chapter'), vs=p.get('verse');
+  let witId='03c_Sassoon_1053';
   if(manu){
     const hit=MSS.find(m=>m.code===manu||m.id.toLowerCase().includes(manu.toLowerCase()));
-    if(hit) document.getElementById('exWitness').value=hit.id;
-  } else {
-    document.getElementById('exWitness').value='03c_Sassoon_1053';
+    if(hit) witId=hit.id;
   }
-  if(book && EXPL_BOOKS.includes(book)) document.getElementById('exBook').value=book; else document.getElementById('exBook').value='Nahum';
+  document.getElementById('exWitness').value=witId;
+  document.getElementById('cmpA').value=witId;
+  const other=MSS.find(m=>m.id!==witId); if(other) document.getElementById('cmpB').value=other.id;
+  document.getElementById('wpWitness').value=witId;
+
+  if(book && EXPL_BOOKS.includes(book)){ document.getElementById('exBook').value=book; document.getElementById('cmpBook').value=book; }
+  else { document.getElementById('exBook').value='Nahum'; document.getElementById('cmpBook').value='Nahum'; }
   if(ch) document.getElementById('exChapter').value=ch;
   if(vs) document.getElementById('exVerse').value=vs;
-  if(book||manu||ch||vs) findPage();
+
+  loadScope(witId).then(()=>{ if(book||manu||ch||vs) findPage(); });
+}
+function onWitnessChange(){ loadScope(document.getElementById('exWitness').value); }
+
+async function loadScope(witId){
+  const code=witId.split('_')[0];
+  document.getElementById('scopeBody').innerHTML='<div class="scope-empty">Loading…</div>';
+  exState.coverage=null;
+  try{
+    const r=await fetch(`${API_BASE}/api/v1/manuscripts/coverage?code=${encodeURIComponent(code)}`,{signal:AbortSignal.timeout(10000)});
+    const d=await r.json();
+    exState.coverage=d;
+    if(!d.found){
+      document.getElementById('scopeBody').innerHTML=`<div class="scope-empty">${d.reason||'No mapped scope yet for this witness.'}</div>`;
+      updatePageNavUI();
+      return;
+    }
+    const sorted=[...d.books].sort((a,b)=>{
+      const ia=EXPL_BOOKS.indexOf(a.book), ib=EXPL_BOOKS.indexOf(b.book);
+      return (ia<0?999:ia)-(ib<0?999:ib);
+    });
+    document.getElementById('scopeBody').innerHTML=sorted.map(b=>`
+      <div class="scope-book">
+        <div class="scope-book-name">${b.book}</div>
+        <div class="scope-ch-row">${b.chapters.map(c=>`<span class="scope-ch" title="ch.${c.chapter}: ${c.extant_count}/${c.verse_count} extant, ${c.transcribed_count} transcribed" onclick="jumpTo('${witId}','${b.book.replace(/'/g,"\\'")}',${c.chapter},${c.verse_min})">${c.chapter}</span>`).join('')}</div>
+      </div>`).join('') || '<div class="scope-empty">No chapters recorded.</div>';
+    updatePageNavUI();
+  }catch(e){
+    document.getElementById('scopeBody').innerHTML='<div class="scope-empty">Corpus API unreachable.</div>';
+    updatePageNavUI();
+  }
+}
+function jumpTo(witId,book,chapter,verse){
+  document.getElementById('exWitness').value=witId;
+  document.getElementById('exBook').value=book;
+  document.getElementById('exChapter').value=chapter;
+  document.getElementById('exVerse').value=verse;
+  findPage();
+}
+function updatePageNavUI(){
+  const cov=exState.coverage;
+  const has=!!(cov&&cov.found&&cov.pages&&cov.pages.length>0);
+  document.getElementById('prevPageBtn').disabled=!has;
+  document.getElementById('nextPageBtn').disabled=!has;
 }
 
 async function findPage(){
@@ -504,6 +699,7 @@ async function findPage(){
   document.getElementById('exNote').textContent='';
   document.getElementById('exImgWrap').innerHTML='<span style="color:#665;font-size:12px">Loading…</span>';
   document.getElementById('exImgCap').textContent='';
+  document.getElementById('pageInd').textContent='page —';
   let d;
   try{
     const r=await fetch(`${API_BASE}/api/v1/corpus/chapter?code=${encodeURIComponent(code)}&book=${encodeURIComponent(book)}&chapter=${chapter}`,{signal:AbortSignal.timeout(10000)});
@@ -513,6 +709,7 @@ async function findPage(){
     document.getElementById('exImgWrap').innerHTML='<span style="color:#a55;font-size:12px">API offline</span>';
     return;
   }
+  window._lastChapterData=d;
   if(!d.found){
     document.getElementById('exRef').textContent=`${(m?m.name:witId)} — ${book} ${chapter}:${verse}`;
     document.getElementById('exNote').textContent='⚠ '+(d.reason||'No real data for this witness/book/chapter yet.');
@@ -544,16 +741,90 @@ async function findPage(){
     <span><b>Cantillation</b> ${row.cantillation||'—'}</span>
     <span><b>Confidence</b> ${row.confidence||'—'}</span>`;
   document.getElementById('exNote').textContent=row.notes?('Notes: '+row.notes):'';
-  const folio=row.page_num||'1r';
-  const imgUrl2=`${API_BASE}/api/v1/files/image?witness=${encodeURIComponent(witId)}&folio=${encodeURIComponent(folio)}&convert=jpeg`;
+
+  exState.currentPage=row.page_num||null;
+  const cov=exState.coverage;
+  if(exState.currentPage && cov && cov.found){
+    const i=cov.pages.findIndex(pg=>pg.page===exState.currentPage);
+    document.getElementById('pageInd').textContent=i>=0?`page ${exState.currentPage} (${i+1} of ${cov.pages.length} mapped)`:`page ${exState.currentPage}`;
+  } else {
+    document.getElementById('pageInd').textContent='page not yet mapped for this verse';
+  }
+
   const srcLink=SOURCE_LINKS[witId];
   const fallbackHtml=srcLink
-    ? `<span style="color:#cba;font-size:12px;text-align:center">No page image on disk for this folio.<br><a href="${srcLink}" target="_blank" rel="noopener" style="color:var(--gold-lt)">View at source ↗</a></span>`
-    : `<span style="color:#a95;font-size:12px">No page image on disk for this folio</span>`;
-  document.getElementById('exImgWrap').innerHTML=`<img src="${imgUrl2}" alt="" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/'/g,"\\'")}'">`;
-  document.getElementById('exImgCap').textContent=`${d.source_file||''} · folio/page ${folio}`;
+    ? `<span style="color:#cba;font-size:12px;text-align:center">No page image on disk for this page.<br><a href="${srcLink}" target="_blank" rel="noopener" style="color:var(--gold-lt)">View at source ↗</a></span>`
+    : `<span style="color:#a95;font-size:12px">No page image on disk for this page</span>`;
+
+  let imgUrl2, capTxt;
+  if(row.page_num){
+    // Real Page_Num from this verse's XML record — resolved to the real
+    // scan that carries that page number (see main_api.py resolve_image_by_page),
+    // not the folio-guessing path used when no page number is on record.
+    imgUrl2=`${API_BASE}/api/v1/files/image-by-page?witness=${encodeURIComponent(witId)}&page=${encodeURIComponent(row.page_num)}`;
+    capTxt=`${d.source_file||''} · manuscript page ${row.page_num}`;
+  } else {
+    imgUrl2=`${API_BASE}/api/v1/files/image?witness=${encodeURIComponent(witId)}&folio=1r&convert=jpeg`;
+    capTxt=`${d.source_file||''} · page not yet mapped for this verse — showing witness default page`;
+  }
+  document.getElementById('exImgWrap').innerHTML=`<img id="exImgEl" src="${imgUrl2}" alt="" onerror="this.parentElement.innerHTML='${fallbackHtml.replace(/'/g,"\\'")}'">`;
+  applyZoom();
+  document.getElementById('exImgCap').textContent=capTxt;
   updatePermalinkURL(witId,book,chapter,verse);
 }
+
+async function stepVerse(dir){
+  const chEl=document.getElementById('exChapter'), vEl=document.getElementById('exVerse');
+  const curVerse=parseInt(vEl.value||'1',10);
+  const cur=window._lastChapterData;
+  if(cur && cur.found && !cur.no_bcv){
+    const verses=cur.verses||[];
+    const idx=verses.findIndex(v=>v.n===curVerse);
+    const nextIdx=idx+dir;
+    if(idx>=0 && nextIdx>=0 && nextIdx<verses.length){
+      vEl.value=verses[nextIdx].n;
+      findPage();
+      return;
+    }
+  }
+  // Crossed a chapter boundary — step the chapter and land on a real
+  // verse of the new chapter (first verse going forward; the new
+  // chapter's actual last recorded verse going backward, fetched live
+  // rather than guessed).
+  let ch=parseInt(chEl.value||'1',10)+dir;
+  if(ch<1) return;
+  chEl.value=ch;
+  if(dir>0){ vEl.value=1; await findPage(); return; }
+  const witId=document.getElementById('exWitness').value, code=witId.split('_')[0];
+  const book=document.getElementById('exBook').value;
+  try{
+    const r=await fetch(`${API_BASE}/api/v1/corpus/chapter?code=${encodeURIComponent(code)}&book=${encodeURIComponent(book)}&chapter=${ch}`,{signal:AbortSignal.timeout(10000)});
+    const d=await r.json();
+    vEl.value=(d.found && !d.no_bcv && d.verses && d.verses.length) ? d.verses[d.verses.length-1].n : 1;
+  }catch(e){ vEl.value=1; }
+  findPage();
+}
+
+function stepPage(dir){
+  const cov=exState.coverage;
+  if(!cov || !cov.found || !cov.pages || !cov.pages.length) return;
+  let i=cov.pages.findIndex(p=>p.page===exState.currentPage);
+  i = (i===-1) ? 0 : Math.max(0,Math.min(cov.pages.length-1,i+dir));
+  const target=cov.pages[i];
+  document.getElementById('exBook').value=target.book;
+  document.getElementById('exChapter').value=target.chapter;
+  document.getElementById('exVerse').value=target.verse;
+  findPage();
+}
+
+function applyZoom(){
+  const img=document.getElementById('exImgEl');
+  if(img) img.style.transform=`scale(${exState.zoom/100})`;
+  document.getElementById('zoomLbl').textContent=exState.zoom+'%';
+}
+function zoomStep(dir){ exState.zoom=Math.max(50,Math.min(300,exState.zoom+dir*15)); applyZoom(); }
+function zoomReset(){ exState.zoom=100; applyZoom(); }
+
 function updatePermalinkURL(witId,book,chapter,verse){
   const m=MSS.find(x=>x.id===witId);
   const params=new URLSearchParams({book,chapter,verse,manuscript:m?m.code:witId});
@@ -568,13 +839,107 @@ function explCite(){
   const m=MSS.find(x=>x.id===witId);
   const book=document.getElementById('exBook').value, ch=document.getElementById('exChapter').value, vs=document.getElementById('exVerse').value;
   const today=new Date().toISOString().slice(0,10);
-  const txt=`Corley, Mark. "Masorah: Manuscript Search." ${m?m.name:witId}, ${book} ${ch}:${vs}. Accessed ${today}. ${location.origin}${location.pathname}?book=${encodeURIComponent(book)}&chapter=${ch}&verse=${vs}&manuscript=${m?m.code:witId}`;
+  const url=`${location.origin}${location.pathname}?book=${encodeURIComponent(book)}&chapter=${ch}&verse=${vs}&manuscript=${m?m.code:witId}`;
+  let txt=`Corley, Mark. "Masorah: Manuscript Search." ${m?m.name:witId}, ${book} ${ch}:${vs}. Accessed ${today}. ${url}`;
+  const src=SOURCE_LINKS[witId], inst=institutionFromUrl(src);
+  if(inst) txt+=`\n\nManuscript held at: ${inst}. Source record: ${src}`;
   navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>alert('Citation copied to clipboard:\n\n'+txt)).catch(()=>alert(txt));
+}
+function explBibtex(){
+  const witId=document.getElementById('exWitness').value;
+  const m=MSS.find(x=>x.id===witId);
+  const book=document.getElementById('exBook').value, ch=document.getElementById('exChapter').value, vs=document.getElementById('exVerse').value;
+  const today=new Date(), year=today.getFullYear();
+  const key=`corley${year}masorah${(m?m.code:witId).replace(/[^a-zA-Z0-9]/g,'')}`;
+  const url=`${location.origin}${location.pathname}?book=${encodeURIComponent(book)}&chapter=${ch}&verse=${vs}&manuscript=${m?m.code:witId}`;
+  const bib=`@misc{${key},\n  author = {Corley, Mark A.},\n  title = {Masorah: Manuscript Search --- ${(m?m.name:witId).replace(/[{}]/g,'')}, ${book} ${ch}:${vs}},\n  year = {${year}},\n  howpublished = {\\url{${url}}},\n  note = {Accessed ${today.toISOString().slice(0,10)}}\n}`;
+  navigator.clipboard&&navigator.clipboard.writeText(bib).then(()=>alert('BibTeX copied to clipboard:\n\n'+bib)).catch(()=>alert(bib));
 }
 function copyCite(){
   const txt=document.getElementById('siteCite').textContent;
   navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>alert('Copied.')).catch(()=>{});
 }
+
+/* ── Compare manuscripts ── */
+function normalizeHeb(s){ return (s||'').replace(/[\u0591-\u05C7]/g,''); }
+async function runCompareChapter(){
+  const idA=document.getElementById('cmpA').value, idB=document.getElementById('cmpB').value;
+  const codeA=idA.split('_')[0], codeB=idB.split('_')[0];
+  const book=document.getElementById('cmpBook').value;
+  const chapter=parseInt(document.getElementById('cmpChapter').value||'1',10);
+  const mA=MSS.find(x=>x.id===idA), mB=MSS.find(x=>x.id===idB);
+  document.getElementById('cmpResults').innerHTML='<div class="scope-empty">Loading…</div>';
+  let dA,dB;
+  try{
+    [dA,dB]=await Promise.all([
+      fetch(`${API_BASE}/api/v1/corpus/chapter?code=${encodeURIComponent(codeA)}&book=${encodeURIComponent(book)}&chapter=${chapter}`,{signal:AbortSignal.timeout(10000)}).then(r=>r.json()),
+      fetch(`${API_BASE}/api/v1/corpus/chapter?code=${encodeURIComponent(codeB)}&book=${encodeURIComponent(book)}&chapter=${chapter}`,{signal:AbortSignal.timeout(10000)}).then(r=>r.json()),
+    ]);
+  }catch(e){
+    document.getElementById('cmpResults').innerHTML='<div class="scope-empty">Corpus API unreachable.</div>';
+    return;
+  }
+  if(!dA.found || !dB.found || dA.no_bcv || dB.no_bcv){
+    const reason = !dA.found?dA.reason : (!dB.found?dB.reason:'One or both witnesses have no Book/Chapter/Verse structure (inscription/fragment node).');
+    document.getElementById('cmpResults').innerHTML=`<div class="scope-empty">⚠ ${reason}</div>`;
+    return;
+  }
+  const mapB={}; (dB.verses||[]).forEach(v=>mapB[v.n]=v);
+  let diffCount=0, bothCount=0;
+  const rows=(dA.verses||[]).map(va=>{
+    const vb=mapB[va.n];
+    let cls='cmp-verse';
+    if(va.text && vb && vb.text){
+      bothCount++;
+      if(normalizeHeb(va.text)!==normalizeHeb(vb.text)){ cls+=' diff'; diffCount++; }
+    }
+    return {n:va.n, a:va.text||'', b:vb?(vb.text||''):'', cls};
+  });
+  document.getElementById('cmpResults').innerHTML=`
+    <div class="cmp-grid">
+      <div><div class="cmp-col-hd">${mA?mA.name:idA} (${codeA})</div>${rows.map(r=>`<div class="${r.cls}"><span class="vn">${book} ${chapter}:${r.n}</span>${r.a||'<span style="color:#665">(no text)</span>'}</div>`).join('')}</div>
+      <div><div class="cmp-col-hd">${mB?mB.name:idB} (${codeB})</div>${rows.map(r=>`<div class="${r.cls}"><span class="vn">${book} ${chapter}:${r.n}</span>${r.b||'<span style="color:#665">(no text)</span>'}</div>`).join('')}</div>
+    </div>
+    <div class="cmp-note">${bothCount} verse(s) with real transcribed text in both witnesses; ${diffCount} differ under a plain points-stripped string comparison. This is a raw textual diff for orientation, not a scholarly collation — consonantal and vocalization/cantillation variants both simply count as "differs".</div>`;
+}
+
+/* ── Word / phrase search ── */
+async function runWordSearch(){
+  const witId=document.getElementById('wpWitness').value;
+  const code=witId.split('_')[0];
+  const q=document.getElementById('wpQuery').value.trim();
+  const m=MSS.find(x=>x.id===witId);
+  document.getElementById('wpNote').textContent='';
+  if(!q){ document.getElementById('wpResults').innerHTML='<div class="scope-empty">Enter a word or phrase (with or without vowel points).</div>'; return; }
+  document.getElementById('wpResults').innerHTML='<div class="scope-empty">Searching…</div>';
+  let d;
+  try{
+    const r=await fetch(`${API_BASE}/api/v1/corpus/search?code=${encodeURIComponent(code)}&q=${encodeURIComponent(q)}&limit=150`,{signal:AbortSignal.timeout(10000)});
+    d=await r.json();
+  }catch(e){
+    document.getElementById('wpResults').innerHTML='<div class="scope-empty">Corpus API unreachable.</div>';
+    return;
+  }
+  if(!d.found){
+    document.getElementById('wpResults').innerHTML=`<div class="scope-empty">${d.reason||'No matches found.'}</div>`;
+    return;
+  }
+  document.getElementById('wpNote').textContent=`${d.count} match(es) in ${m?m.name:witId} (matched with or without vowel points/cantillation).`;
+  document.getElementById('wpResults').innerHTML=d.results.map(res=>`
+    <div class="wp-row" onclick="jumpFromSearch('${witId}','${res.book.replace(/'/g,"\\'")}',${res.chapter},${res.verse})">
+      <span class="wp-snip">${res.snippet}</span>
+      <span class="wp-ref">${res.book} ${res.chapter}:${res.verse}</span>
+    </div>`).join('');
+}
+function jumpFromSearch(witId,book,chapter,verse){
+  document.getElementById('exWitness').value=witId;
+  document.getElementById('exBook').value=book;
+  document.getElementById('exChapter').value=chapter;
+  document.getElementById('exVerse').value=verse;
+  switchMode('ref');
+  loadScope(witId).then(findPage);
+}
+
 document.getElementById('citeDate').textContent=new Date().toISOString().slice(0,10);
 explInit();
 

@@ -70,6 +70,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .gedge{stroke:#b8a878;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
 .gedge.strong{stroke:var(--gold);stroke-width:2.6}
 .gedge.weak{stroke:#d8cba8;stroke-dasharray:4 4}
+.gedge.real{stroke:#2e7d32;stroke-width:2.2}
 .elabel{font-family:'JetBrains Mono',monospace;font-size:9px;fill:#8a7a4a}
 .legend{position:absolute;bottom:14px;left:14px;background:rgba(255,255,255,.92);border:1px solid var(--bdr);border-radius:var(--r);padding:9px 13px;font-size:11px;box-shadow:var(--shadow-sm)}
 .legend .lr{display:flex;align-items:center;gap:7px;margin:3px 0;color:var(--ink2)}
@@ -91,6 +92,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a href="chat.html">◍ Chat</a>
       <a class="active" href="graph.html">⌬ Graph</a>
@@ -144,6 +146,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
       <button class="gbtn" onclick="applyLayout()">↻ Re-layout</button>
       <button class="gbtn ghost" onclick="resetView()">⤢ Fit</button>
       <button class="gbtn ghost" onclick="toggleForce()" id="forceBtn">▶ Physics</button>
+      <button class="gbtn" onclick="loadRealCoherence()" id="realCohBtn" title="Fetch live computed coherence from /api/v1/cbgm/stemma-json and apply it to matching edges">⟳ Load real coherence (API)</button>
       <span style="flex:1"></span>
       <button class="gbtn ghost" onclick="exportSVG()">Export SVG</button>
       <button class="gbtn ghost" onclick="exportGEXF()">Export GEXF</button>
@@ -212,13 +215,13 @@ let nodes=[
  {id:'A',label:'03a — Aleppo Codex',tier:'Sub-tradition: Tiberian (Ben Asher)',code:'03a',on:true},
  {id:'L',label:'03b — Leningrad Codex',tier:'Sub-tradition: Tiberian (Ben Asher)',code:'03b',on:true},
  {id:'S1053',label:'03c — Sassoon 1053',tier:'Sub-tradition: Tiberian (Ben Asher)',code:'03c',on:true},
- {id:'C',label:'03e — MS Cairensis',tier:'Sub-tradition: Tiberian (Ben Asher)',code:'03e',on:true},
- {id:'BabEb',label:'03j — MS Babylonicus',tier:'Sub-tradition: Babylonian',code:'03j',on:true},
- {id:'Pal',label:'02h — Cairo Genizah',tier:'Sub-tradition: Palestinian',code:'02h',on:true},
+ {id:'C',label:'03n — MS Cairensis',tier:'Sub-tradition: Tiberian (Ben Asher)',code:'03n',on:true},
+ {id:'BabEb',label:'03s — MS Babylonicus',tier:'Sub-tradition: Babylonian',code:'03s',on:true},
+ {id:'Pal',label:'02j — Cairo Genizah',tier:'Sub-tradition: Palestinian',code:'02j',on:true},
  {id:'1QIsa',label:'02b — Great Isaiah Scroll (1QIsaᵃ)',tier:'Tier 02 · Second Temple Witnesses',code:'02b',on:true},
  {id:'LXX',label:'06d — Septuagint (Rahlfs-Hanhart)',tier:'Tier 06 · Translations',code:'06d',on:true},
- {id:'Sam',label:'02g — Samaritan Pentateuch',tier:'Tier 02 · Second Temple Witnesses',code:'02g',on:true},
- {id:'ARCH',label:'01f — Ketef Hinnom',tier:'Tier 01 · Proto-Semitic Roots',code:'01f',on:true},
+ {id:'Sam',label:'02h — Samaritan Pentateuch',tier:'Tier 02 · Second Temple Witnesses',code:'02h',on:true},
+ {id:'ARCH',label:'01g — Ketef Hinnom',tier:'Tier 01 · Proto-Semitic Roots',code:'01g',on:true},
 ];
 let edges=[
  {s:'ARCH',t:'A',w:.62},{s:'ARCH',t:'BabEb',w:.41},{s:'ARCH',t:'Pal',w:.38},{s:'ARCH',t:'1QIsa',w:.30},
@@ -292,7 +295,7 @@ function render(){
   const act=nodes.filter(n=>n.on);act.forEach(n=>{if(!pos[n.id])pos[n.id]={x:Math.random()*W(),y:Math.random()*H()};});
   const es=visEdges();
   gE.innerHTML=es.map(e=>{const a=pos[e.s],b=pos[e.t];if(!a||!b)return'';
-    const cls=e.w>0.55?'strong':(e.w<0.32?'weak':'');
+    const cls=(e.real?'real ':'')+(e.w>0.55?'strong':(e.w<0.32?'weak':''));
     const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
     return `<path class="gedge ${cls}" d="M${a.x},${a.y} L${b.x},${b.y}"/><text class="elabel" x="${mx}" y="${my-4}">${e.w.toFixed(2)}</text>`;}).join('');
   gN.innerHTML=act.map(n=>{const p=pos[n.id];const deg=edges.filter(e=>(e.s===n.id||e.t===n.id)).length;const r=14+deg*1.6;
@@ -355,6 +358,52 @@ function exportGEXF(){
     <edges>\n${es}\n    </edges>
 </graph></gexf>`;
   dl('cbgm_stemma.gexf',g,'application/xml');toast('GEXF exported');
+}
+
+/* ── LIVE COHERENCE (real data from the API, replacing this editor's
+   manually-entered placeholder edge weights where the live corpus has
+   enough real, computed data to support it — see the stemma-json
+   endpoint's own docstring in main_api.py for exact methodology and its
+   honest real_data:false cases). This does NOT touch nodes/edges the
+   API has no real comparison for; those keep their existing
+   manually-set (clearly placeholder) weight until real data exists. ── */
+const SIGLA_TO_CODE = {'05c':'05c','AC':'03a','WLC':'03b','S1':'03c','05b':'05b','TgOnk':'04e',
+                        'Pesh':'02k','SP':'02h','DSS':'02a','LXXB':'06d'};
+async function loadRealCoherence(){
+  const btn=document.getElementById('realCohBtn');if(btn)btn.disabled=true;
+  try{
+    const token=sessionStorage.getItem('masorah_token')||'';
+    const r=await fetch('http://localhost:8000/api/v1/cbgm/stemma-json',{signal:AbortSignal.timeout(8000),
+      headers:token?{'Authorization':'Bearer '+token}:{}});
+    if(!r.ok){toast(r.status===401?'Sign in required — log in, then retry.':'API unreachable — run Launch_Masorah.bat.');return;}
+    const d=await r.json();
+    const byId={};(d.nodes||[]).forEach(n=>{byId[n.id]=n;});
+    let updated=0;const stillPlaceholder=[];
+    Object.keys(SIGLA_TO_CODE).forEach(sigla=>{
+      if(sigla==='05c')return;
+      const apiNode=byId[sigla];if(!apiNode)return;
+      const code=SIGLA_TO_CODE[sigla];
+      const localNode=nodes.find(n=>n.code===code);if(!localNode)return;
+      if(apiNode.real_data&&apiNode.coh_vs_05c!=null){
+        let e=edges.find(x=>(x.s===localNode.id&&x.t==='05c')||(x.t===localNode.id&&x.s==='05c'));
+        if(!e){e={s:localNode.id,t:'05c',w:apiNode.coh_vs_05c};edges.push(e);}
+        else{e.s=localNode.id;e.t='05c';e.w=apiNode.coh_vs_05c;}
+        e.real=true;updated++;
+      }else{
+        stillPlaceholder.push(localNode.label+' — '+(apiNode.note||apiNode.reason||'no real transcribed text to compare yet'));
+      }
+    });
+    render();
+    toast(`Loaded real coherence for ${updated} witness(es) — ${d.note?'see console for full methodology':''}`);
+    if(d.note)console.log('[graph.html] stemma-json methodology note:\n'+d.note);
+    if(stillPlaceholder.length){
+      console.log('[graph.html] Still placeholder-weight (no real data yet):\n'+stillPlaceholder.join('\n'));
+      alert('Updated '+updated+' edge(s) with real computed coherence (green = real).\n\n'
+        +'Still no real transcribed text to compare for these — their edges keep the old manually-set '
+        +'placeholder weight:\n\n'+stillPlaceholder.join('\n'));
+    }
+  }catch(e){toast('Could not reach API: '+e.message);}
+  finally{if(btn)btn.disabled=false;}
 }
 
 /* ── MISC ── */

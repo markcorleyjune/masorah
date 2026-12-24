@@ -32,6 +32,7 @@
     wireBrandClick();
     injectFontCtrl();
     checkNavConsistency();
+    var s = document.createElement('script'); s.src = 'live-link.js'; document.body.appendChild(s);
   });
 
   // ── 1. Brand click ──────────────────────────────────────────

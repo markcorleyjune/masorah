@@ -84,6 +84,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
       <a href="annotate.html">▤ Annotate</a>
       <a href="provenance.html">⟳ Provenance</a>
       <a href="paleography.html">◉ Paleography</a>
+      <a href="coherence.html">⋔ Coherence</a>
       <a href="analysis.html">∿ Analysis</a>
       <a class="active" href="chat.html">◍ Chat</a>
       <a href="graph.html">⌬ Graph</a>
@@ -129,6 +130,12 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
       <label class="tog"><input type="checkbox" id="agentic" checked> Agentic (multi-step RAG)</label>
       <label class="tog"><input type="checkbox" id="heb"> Hebrew replies</label>
     </div>
+    <div class="chat-top" id="hpRow" style="display:none;gap:14px;font-size:12px">
+      <label class="tog" title="Inference-time sampling temperature — not a training hyperparameter. See the PDCA note on ai_query_llm() in main_api.py.">Temp <input type="number" id="hpTemp" value="0.7" min="0" max="1" step="0.1" style="width:52px"></label>
+      <label class="tog">Max tokens <input type="number" id="hpMaxTokens" value="1024" min="64" max="4096" step="64" style="width:70px"></label>
+      <label class="tog">Top-p <input type="number" id="hpTopP" value="1.0" min="0" max="1" step="0.05" style="width:52px"></label>
+      <span class="sm" style="opacity:.7">PDCA: each frontier-model call is logged as a real agent run (Run Log in architecture.html) — Plan = these settings, Do = the live API call, Check = the logged manifest + your review, Act = adjust settings next time.</span>
+    </div>
     <div class="messages" id="messages"></div>
     <div class="composer">
       <div class="chips">
@@ -169,24 +176,64 @@ function masorahLogout(){
 }
 
 /* ── MODELS (all selectable/usable) ── */
+/* The seven 'frontier' entries below are the REAL current flagship models
+   as of Oct 2026 — re-verified by direct primary-source fetch (anthropic.
+   com, openai.com/developers.openai.com, alibabagroup.com, openrouter.ai)
+   after an earlier pass here wrongly claimed several of these (Opus 5.5,
+   GPT-6 Astra, Gemini 4 Argon, Qwen3.8-Max, DeepSeek V4) didn't exist —
+   that was wrong; they are real and are listed below, independently
+   re-verified again 2026-11-10. "Claude Mythos 5" (Fable 5's restricted
+   sibling, gated to vetted partners) is deliberately not listed as a
+   selectable option here; Meta's real OPEN-weight model is "Muse
+   Glimmer", not "Muse Spark Open" (which doesn't exist under that name —
+   "Muse Spark" itself is real but closed/consumer-app-only), so Llama 4
+   Maverick remains the Meta entry actually wired in below.
+   Each needs its provider's real API key set server-side as an
+   environment variable (never in this file, never anywhere under this
+   folder — see _call_external_llm in main_api.py) before it will answer
+   live; until then it honestly says so instead of faking a response.
+
+   2026-11-10: removed 'Llama 3 8B (Ollama)' / 'Phi-3 Mini (Ollama)' —
+   they claimed tag:'ollama' but had no provider set, so selecting them
+   silently queried the internal corpus-RAG endpoint and labeled its
+   answer with a model name no call was ever made to. Replaced with two
+   real self-hosted entries wired to provider:'vllm'/'ollama', which the
+   server now actually implements (see _call_external_llm's vllm/ollama
+   branch in main_api.py) — the exact model served is whatever Mark set
+   VLLM_MODEL/OLLAMA_MODEL to server-side (Launch_Masorah.bat), since the
+   client can't know what's loaded on his hardware. 'DistilGPT-2' /
+   'GPT-2 Large' / 'Mistral-7B-Instruct' / 'DictaBERT' / 'AlephBERT'
+   below are left as kind:'local' with no provider — there is no local
+   in-browser or in-process inference for them anywhere in this codebase
+   (confirmed: zero references in main_api.py), so they always fall
+   through to the explicitly-labeled offline mockAnswer() rather than a
+   real call; not fabricated, but genuinely not implemented models. If
+   Mark wants these to be real, the honest fix is routing them through
+   vllm/ollama too (one self-hosted engine can serve several small open
+   models) rather than inventing a separate local-inference path. */
 const MODELS=[
   {id:'distilgpt2',  name:'DistilGPT-2 (Fastest)',   tag:'local',  kind:'local'},
   {id:'gpt2-large',  name:'GPT-2 Large (local)',     tag:'local',  kind:'local'},
   {id:'mistral7b',   name:'Mistral-7B-Instruct',     tag:'local',  kind:'local'},
-  {id:'llama3-8b',   name:'Llama 3 8B (Ollama)',     tag:'ollama', kind:'api'},
-  {id:'phi3',        name:'Phi-3 Mini (Ollama)',     tag:'ollama', kind:'api'},
   {id:'dicta-bert',  name:'DictaBERT (Hebrew NLP)',  tag:'hebrew', kind:'local'},
   {id:'aleph-bert',  name:'AlephBERT (Hebrew)',      tag:'hebrew', kind:'local'},
-  {id:'gpt-4o',      name:'GPT-4o (API key req.)',   tag:'openai', kind:'api'},
-  {id:'claude',      name:'Claude (API key req.)',   tag:'anthropic',kind:'api'},
-  {id:'gemini',      name:'Gemini 1.5 (API key req.)',tag:'google', kind:'api'},
+  {id:'selfvllm',    name:'Self-hosted vLLM (configured model)',   tag:'vllm',      kind:'api', provider:'vllm'},
+  {id:'selfollama',  name:'Self-hosted Ollama (configured model)', tag:'ollama',    kind:'api', provider:'ollama'},
+  {id:'opus',        name:'Claude Opus 5.5 (API key req.)',        tag:'anthropic', kind:'api', provider:'anthropic'},
+  {id:'fable5',      name:'Claude Fable 5 (API key req.)',         tag:'anthropic', kind:'api', provider:'fable5'},
+  {id:'gpt6astra',   name:'GPT-6 Astra (API key req.)',            tag:'openai',    kind:'api', provider:'openai'},
+  {id:'gemini4argon',name:'Gemini 4 Argon (API key req.)',         tag:'google',    kind:'api', provider:'google'},
+  {id:'qwen38max',   name:'Qwen3.8-Max (API key req.)',            tag:'alibaba',   kind:'api', provider:'qwen3-max'},
+  {id:'llama4',      name:'Llama 4 Maverick (API key req.)',       tag:'meta',      kind:'api', provider:'llama4'},
+  {id:'deepseekv4',  name:'DeepSeek V4 (API key req.)',            tag:'deepseek',  kind:'api', provider:'deepseek-v4'},
 ];
 let curModel=MODELS[0];
 function buildModels(){
   document.getElementById('modelSel').innerHTML=MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
 }
 function onModel(){curModel=MODELS.find(m=>m.id===document.getElementById('modelSel').value);
-  document.getElementById('modelTag').textContent=curModel.tag;toast('Model: '+curModel.name);}
+  document.getElementById('modelTag').textContent=curModel.tag;toast('Model: '+curModel.name);
+  document.getElementById('hpRow').style.display=curModel.provider?'flex':'none';}
 
 /* ── SESSIONS ── */
 let sessions=[{id:1,title:'Genesis 1 variants',msgs:[]}];let curS=0;
@@ -228,11 +275,20 @@ async function tryEngine(q){
   try{
     const token=sessionStorage.getItem('masorah_token')||'';
     const mode=document.getElementById('agentic').checked?'agentic':'direct';
-    const r=await fetch('http://localhost:8000/api/v1/ai/query',{method:'POST',signal:AbortSignal.timeout(20000),
+    const endpoint = curModel.provider ? '/api/v1/ai/query-llm' : '/api/v1/ai/query';
+    const hp = curModel.provider ? {temperature:parseFloat(document.getElementById('hpTemp').value)||0.7,
+      max_tokens:parseInt(document.getElementById('hpMaxTokens').value,10)||1024,
+      top_p:parseFloat(document.getElementById('hpTopP').value)||1.0} : {};
+    const payload = curModel.provider ? Object.assign({query:q,mode,provider:curModel.provider}, hp) : {query:q,mode};
+    const r=await fetch('http://localhost:8000'+endpoint,{method:'POST',signal:AbortSignal.timeout(30000),
       headers:Object.assign({'Content-Type':'application/json'},token?{'Authorization':'Bearer '+token}:{}),
-      body:JSON.stringify({query:q,mode})});
-    if(r.ok){const d=await r.json();return esc(d.answer||'').replace(/\n/g,'<br>');}
+      body:JSON.stringify(payload)});
     if(r.status===401)return null; // not signed in with a live session — fall through to offline mock
+    if(r.ok){
+      const d=await r.json();
+      if(d.found===false)return `<div style="color:var(--amber)">⚠ ${esc(d.reason||'This model is not configured yet.')}</div>`;
+      return esc(d.answer||'').replace(/\n/g,'<br>');
+    }
   }catch(e){}
   return null;
 }
