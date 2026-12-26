@@ -401,7 +401,7 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
               <th>Witness</th>
               <th style="width:80px">Tier</th>
               <th style="width:120px">Type</th>
-              <th style="width:200px">Coherence</th>
+              <th style="width:200px">On file</th>
               <th style="width:140px">API Route</th>
               <th style="width:110px">Status</th>
               <th style="width:90px">Actions</th>
@@ -657,16 +657,16 @@ function connectAgentLog(){
 
 /* ── Node Manager (editable) ─────────────────────────────── */
 const NODES = [
-  {sigla:'Sassoon 1053', tier:'T03', type:'primary', coh:0.924, api:'GraphRAG', status:'Active'},
-  {sigla:'Leningrad Codex', tier:'T03', type:'primary', coh:0.982, api:'GraphRAG', status:'Active'},
-  {sigla:'Aleppo Codex', tier:'T03', type:'primary', coh:0.971, api:'KG', status:'Active'},
-  {sigla:'DSS General', tier:'T02', type:'secondary', coh:0.841, api:'VectorStore', status:'Active'},
-  {sigla:'LXX Ralphs', tier:'T06', type:'versional', coh:0.763, api:'KG', status:'Active'},
-  {sigla:'Peshitta', tier:'T02', type:'versional', coh:0.812, api:'KG', status:'Active'},
-  {sigla:'Cairo Genizah', tier:'T02', type:'secondary', coh:0.798, api:'VectorStore', status:'Active'},
-  {sigla:'Samaritan Pentateuch', tier:'T02', type:'versional', coh:0.732, api:'KG', status:'Active'},
-  {sigla:'Ben Hayyim 1525', tier:'T05', type:'baseline', coh:1.000, api:'GraphRAG', status:'Active'},
-  {sigla:'BHS 1977', tier:'T05', type:'critical', coh:0.991, api:'GraphRAG', status:'Active'},
+  {sigla:'Sassoon 1053', tier:'T03', type:'primary', api:'GraphRAG', status:'Active'},
+  {sigla:'Leningrad Codex', tier:'T03', type:'primary', api:'GraphRAG', status:'Active'},
+  {sigla:'Aleppo Codex', tier:'T03', type:'primary', api:'KG', status:'Active'},
+  {sigla:'DSS General', tier:'T02', type:'secondary', api:'VectorStore', status:'Active'},
+  {sigla:'LXX Ralphs', tier:'T06', type:'versional', api:'KG', status:'Active'},
+  {sigla:'Peshitta', tier:'T02', type:'versional', api:'KG', status:'Active'},
+  {sigla:'Cairo Genizah', tier:'T02', type:'secondary', api:'VectorStore', status:'Active'},
+  {sigla:'Samaritan Pentateuch', tier:'T02', type:'versional', api:'KG', status:'Active'},
+  {sigla:'Ben Hayyim 1525', tier:'T05', type:'baseline', api:'GraphRAG', status:'Active'},
+  {sigla:'BHS 1977', tier:'T05', type:'critical', api:'GraphRAG', status:'Active'},
 ];
 
 const TIERS = ['T01','T02','T03','T04','T05','T06','T07'];
@@ -674,6 +674,8 @@ const TYPES = ['primary','secondary','versional','baseline','critical','printed'
 const APIS = ['KG','GraphRAG','VectorStore','Agentic'];
 const STATES = ['Active','Idle','Offline'];
 
+const FILED={},NODE_CODE={'Sassoon 1053':'03c','Leningrad Codex':'03b','Aleppo Codex':'03a','DSS General':'02a','LXX Ralphs':'06d','Peshitta':'02k','Cairo Genizah':'02j','Samaritan Pentateuch':'02h','Ben Hayyim 1525':'05c','BHS 1977':'05k'};
+fetch('http://localhost:8000/api/v1/reader/texts',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(d=>{const by={};d.texts.forEach(t=>by[t.code]=t);Object.keys(NODE_CODE).forEach(k=>{const t=by[NODE_CODE[k]];if(t)FILED[k]=t.kind==='empty'?'no text yet':t.kind==='copy'?'copy of a modern edition':t.texts.toLocaleString()+' verses';});renderNodes();}).catch(()=>{});
 function renderNodes(){
   const tbody = document.getElementById('nodeBody');
   tbody.innerHTML = NODES.map((n,i)=>`
@@ -691,7 +693,7 @@ function renderNodes(){
         </select>
       </td>
       <td>
-        <div class="coh-bar"><div class="fill" style="width:${(n.coh*100).toFixed(1)}%"></div><span class="v">${(n.coh*100).toFixed(1)}%</span></div>
+        <span title="What the file of this text really holds">${FILED[n.sigla]||"not on file"}</span>
       </td>
       <td>
         <select onchange="NODES[${i}].api=this.value">
@@ -710,11 +712,11 @@ function renderNodes(){
     </tr>
   `).join('');
   document.getElementById('tMasAI').textContent = NODES.length;
-  document.getElementById('tEdges').textContent = NODES.length * 3;
+  
 }
 
 function addNode(){
-  NODES.push({sigla:'New Witness', tier:'T03', type:'primary', coh:0.5, api:'KG', status:'Idle'});
+  NODES.push({sigla:'New Witness', tier:'T03', type:'primary', api:'KG', status:'Idle'});
   renderNodes();
 }
 function dupNode(i){ NODES.splice(i+1,0,{...NODES[i],sigla:NODES[i].sigla+' (copy)'}); renderNodes(); }
@@ -731,7 +733,7 @@ function saveNodes(){
     else throw 0;
   }).catch(()=>{
     /* Fallback: download CSV */
-    const csv = 'sigla,tier,type,coherence,api,status\n' + NODES.map(n=>`"${n.sigla}",${n.tier},${n.type},${n.coh},${n.api},${n.status}`).join('\n');
+    const csv = 'sigla,tier,type,on_file,api,status\n' + NODES.map(n=>`"${n.sigla}",${n.tier},${n.type},"${FILED[n.sigla]||""}",${n.api},${n.status}`).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
     a.download = 'witnesses.csv'; a.click();

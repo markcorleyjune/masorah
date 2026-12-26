@@ -637,6 +637,8 @@ function renderMSList(){
       <span class="ms-chev">›</span>
     </div>`).join('');
 }
+/* Every button on this page reports through toast(). It was called in 48 places and never written, so each of them stopped at its first line. */
+function toast(t){let d=document.getElementById('toastBox');if(!d){d=document.createElement('div');d.id='toastBox';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:#1a1208;color:#fff;padding:10px 18px;border-radius:8px;font:16px/1.4 "EB Garamond",serif;max-width:min(640px,90vw);box-shadow:0 6px 20px rgba(0,0,0,.3)';document.body.appendChild(d);}d.textContent=t;d.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>{d.style.display='none';},4200);}
 function selectMS(id){
   MSS.forEach(m=>m.active=false);
   const ms=MSS.find(m=>m.id===id);if(!ms)return;
@@ -664,7 +666,7 @@ async function loadArchiveImages(ms){
   toast('Loading '+ms.name+' from Digital Archive (server-converted JPEGs)…');
   let d;
   try{
-    const r=await fetch(`${API_BASE}/api/v1/files/list?witness=${encodeURIComponent(ms.folderId)}`,{signal:AbortSignal.timeout(8000)});
+    const r=await fetch(`${API_BASE}/api/v1/files/list?witness=${encodeURIComponent(ms.folderId)}`,{signal:AbortSignal.timeout(90000)});
     d=await r.json();
   }catch(e){
     toast('Digital Archive API unreachable — run Launch_Masorah.bat, or use Open Folder to load manually.');
@@ -683,6 +685,14 @@ async function loadArchiveImages(ms){
   renderThumbs();renderFolioSublist();
   gotoPage(0);
   toast('Loaded '+pages.length+' folios from Digital Archive — server-converted JPEG, no client-side decode.');
+}
+/* The notes really found on this page of Sassoon. The list shown before a page is open is a sample of how notes look. */
+async function loadPageNotes(name){
+  const m=/color_(\d+)/.exec(name||'');if(!m)return;
+  try{const r=await fetch(`${API_BASE}/api/v1/scriptorium/notes?id=color_${m[1]}`,{signal:AbortSignal.timeout(60000)});const d=await r.json();
+    CONTEXTS.length=0;d.notes.forEach((x,i)=>CONTEXTS.push({ct:i+1,color:/Checked/.test(x.by)?'green':x.text?'gold':'blue',heb:x.text||'…',label:x.kind||'',sub:x.by}));renderContexts();
+    if(!d.notes.length)document.getElementById('rightPanelBody').innerHTML='<p style="padding:16px">No writing has been found in the margins of this page.</p>';
+  }catch(e){}
 }
 /* ── Contexts ── */
 function renderContexts(){
@@ -927,6 +937,7 @@ async function gotoPage(i){
   if(!p.url){ try{p.url=await fileToDisplayURL(p.file);}catch(e){toast('Decode failed: '+p.name);return;} }
   if(!p.url){return;}
   showRealImage(p.url,p.name.replace(/\.[^.]+$/,''));
+  loadPageNotes(p.name);
   /* Perf: toggle only the two affected rows instead of re-querying and
      looping every thumb/sublist element on every page turn — with large
      manuscripts (Sassoon 1053 = 812 folios) that full re-scan on every
@@ -962,7 +973,7 @@ function renderThumbs(){
     const end=Math.min(i+BATCH,pages.length);
     for(;i<end;i++){
       const p=pages[i];const el=rail.children[i];if(!el)continue;
-      if(p.url){el.style.background=`#2a3640 url(${p.url}) center/cover no-repeat`;}
+      if(p.url){el.style.background=`#2a3640 url(${p.url.includes('/files/image')?p.url+'&width=240':p.url}) center/cover no-repeat`;}
       else if(!p.isTiff){const u=URL.createObjectURL(p.file);el.style.background=`#2a3640 url(${u}) center/cover no-repeat`;rail._previewURLs.push(u);}
     }
     if(i<pages.length){(window.requestIdleCallback||window.requestAnimationFrame)(fillBatch);}

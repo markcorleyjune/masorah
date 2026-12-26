@@ -28,7 +28,19 @@
     else fn();
   }
 
+  // One list for every page, so a new page appears everywhere at once. Same order as NAV_CANONICAL in main_api.py.
+  var NAV = [['architecture.html','⧉','Arch'],['transcriber.html','✍','Transcriber'],['pipeline.html','⫯','Pipeline'],['annotate.html','▤','Annotate'],['provenance.html','⟳','Provenance'],['paleography.html','◉','Paleography'],['coherence.html','⋔','Coherence'],['analysis.html','∿','Analysis'],['chat.html','◍','Chat'],['graph.html','⌬','Graph'],['reader.html','▦','Reader'],['scriptorium.html','❦','Scriptorium'],['publish.html','⥤','Publish']];
+  function buildNav() {
+    var nav = document.querySelector('.banner .nav'), here = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (!nav || window.MASORAH_BRAND_TARGET) return;                     // the public pages keep their own short menu
+    nav.innerHTML = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === here ? ' class="active" aria-current="page"' : '') + '><span class="nav-ico">' + n[1] + '</span> ' + n[2] + '</a>'; }).join('') +
+      (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '<a href="http://127.0.0.1:8080/ui" target="masorah-gateway"><span class="nav-ico">⚙</span> Gateway</a>' : '');
+  }
+  function stick() {
+    var css = document.createElement('style'); css.textContent = '@media(min-width:761px){.banner{position:sticky!important;top:0;z-index:100}}.banner .nav{flex-wrap:wrap!important;overflow:visible!important;row-gap:2px}.banner .nav a{padding:5px 8px!important;white-space:nowrap}.banner-row{height:auto!important;min-height:56px}.banner{height:auto!important}'; document.head.appendChild(css);
+  }
   ready(function () {
+    stick(); buildNav();
     wireBrandClick();
     injectFontCtrl();
     checkNavConsistency();
@@ -90,6 +102,7 @@
         var canonical = d.nav.map(function (n) { return n.href; }).filter(function (h) { return h !== here; });
         var missing = canonical.filter(function (h) { return local.indexOf(h) === -1; });
         var extra = local.filter(function (h) { return canonical.indexOf(h) === -1 && h !== here; });
+        extra = extra.filter(function (h) { return !/^http/.test(h || ''); });
         if (missing.length || extra.length) {
           console.warn('[masorah-nav-check] ' + here + ' nav has drifted from /api/v1/system/nav — missing:', missing, 'extra:', extra);
         }

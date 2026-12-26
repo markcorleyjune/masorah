@@ -390,10 +390,10 @@ const PATHS={
   downloads:'(browser Downloads — then move into the tree)'
 };
 const MODELS=[
+  {id:'kraken-general',ico:'⌁',name:'Kraken with the model the agents use',badge:'Best',sub:'Reads the page on this computer. Same engine and model as the Gateway',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
   {id:'tess-heb',ico:'א',name:'Masoretic Eagle (Tesseract heb)',badge:null,sub:'Real OCR · Hebrew trained data',lang:'HEB',engine:'tesseract',tlang:'heb'},
   {id:'tess-heb-eng',ico:'מ',name:'Bilingual Scribe (heb+eng)',badge:null,sub:'Hebrew + Latin marginalia',lang:'HEB ENG',engine:'tesseract',tlang:'heb+eng'},
   {id:'tess-titan',ico:'✦',name:'The Text Titan I bis',badge:'Super',sub:'Best out-of-box · multi-script (heb+eng+ara+grc)',lang:'HEB +7',engine:'tesseract',tlang:'heb+eng'},
-  {id:'kraken-general',ico:'⌁',name:'Kraken (local engine)',badge:null,sub:'Real OCR, general model — not yet fine-tuned for Masoretic script',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
 ];
 let state={
   tool:'select',
@@ -857,20 +857,32 @@ function demoFill(){
   setTimeout(()=>{
     pushUndo();state.boxes=state.boxes.filter(b=>b.type==='region');state.lines=[];
     const top=state.natH*0.1,step=(state.natH*0.8)/demo.length;
-    demo.forEach((t,i)=>{const id='d'+i;state.boxes.push({x:state.natW*0.08,y:top+i*step,w:state.natW*0.84,h:step*0.7,type:'line',text:t,conf:88+Math.random()*8,id});state.lines.push({box:id,text:t,conf:88+Math.random()*8});});
+    demo.forEach((t,i)=>{const id='d'+i;state.boxes.push({x:state.natW*0.08,y:top+i*step,w:state.natW*0.84,h:step*0.7,type:'line',text:t,conf:null,id});state.lines.push({box:id,text:t,conf:null});});
     renderAll();stopScan();bump();toast('Filled '+demo.length+' demo lines');
   },1500);
 }
+async function pictureFor(p){
+  if(!p)return {};
+  if(p.sc)return {image_data:await asData(p.url)};
+  if(p.rel&&/[\\/]/.test(p.rel)&&!p.file)return {image_path:p.rel};
+  return {image_data:await asData(p.url)};
+}
+function asData(url){return new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{const k=Math.min(1,3600/i.naturalHeight);const c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.92));};i.onerror=()=>no(new Error('image'));i.src=url;});}
 async function runBackendHTR(md){
   startScan('Running Kraken (local engine)…');
   const p=state.pages[state.curPage];
-  const r=await tryBackend('/htr/kraken/run',{method:'POST',body:JSON.stringify({image_path:(p&&(p.rel||p.name))||''}),timeout:130000});
+  const r=await tryBackend('/htr/kraken/run',{method:'POST',body:JSON.stringify(await pictureFor(p)),timeout:400000});
   stopScan();
-  if(!r){toast('Masorah API offline (Launch_Masorah.bat not running) — using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
+  if(!r){toast('Kraken needs the API and a sign-in. Using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
   const d=await r.json();
   if(!d.found){toast('Kraken: '+(d.reason||'not available')+' — using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
   pushUndo();
   state.boxes=state.boxes.filter(b=>b.type==='region');state.lines=[];
+  if(d.lines&&d.lines.length&&d.size){
+    const fx=state.natW/d.size[0],fy=state.natH/d.size[1];
+    d.lines.forEach((l,i)=>{const id='kr'+i,b=l.box;state.boxes.push({x:b[0]*fx,y:b[1]*fy,w:(b[2]-b[0])*fx,h:(b[3]-b[1])*fy,type:'line',text:l.text,id});state.lines.push({box:id,text:l.text,conf:null});});
+    renderAll();bump();toast('Kraken ('+d.model+') read '+d.lines.length+' lines in '+(d.seconds||'?')+' seconds. Machine reading, please check');return;
+  }
   const rawLines=(d.text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
   if(!rawLines.length){toast('Kraken ran but returned no text for this image.');renderAll();bump();return;}
   const top=state.natH*0.1,step=(state.natH*0.8)/rawLines.length;
@@ -1098,5 +1110,10 @@ buildAIMenu();renderAll();probe();setInterval(probe,9000);
 $('saveStem')&&$('saveStem').addEventListener('input',updateSaveHint);
 trySilentRecall(state.savePath).then(h=>{if(h){state.fsDirHandle=h;updateSaveHint();}});
 </script>
+<script>
+/* a page sent from the Scriptorium: transcriber.html?w=Sassoon&id=color_0383 */
+(async function(){const q=new URLSearchParams(location.search),w=q.get('w'),id=q.get('id');if(!w||!id)return;const url='http://localhost:8000/api/v1/scriptorium/image?width=2800&w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id);state.pages.push({name:w+' '+id,rel:w+' '+id,url,sc:true,boxes:[],lines:[],kvp:[]});$('pageTotal').textContent=state.pages.length;$('pageCount').textContent='('+state.pages.length+')';renderThumbs();await gotoPage(state.pages.length);})();
+</script>
+<script src="shared-banner.js"></script>
 </body>
 </html>

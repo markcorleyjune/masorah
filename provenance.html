@@ -277,26 +277,16 @@ const RECORDS=[
 {ms:"Emanuel Tov, Textual Criticism of the Hebrew Bible",sigla:"07b",tier:"T07",xrf:"N/A (printed book)",c14:"N/A (1st ed. 1992; 3rd/4th rev. eds. through 2022)",ink:"Printer's ink",material:"Paper (printed, multiple editions)",origin:"Jerusalem / Minneapolis (Fortress Press)",location:"Standard graduate-level reference in academic libraries worldwide",owners:"Emanuel Tov's standard modern handbook on the textual history and criticism of the Hebrew Bible, repeatedly revised since 1992.",refs:"Tov, Textual Criticism of the Hebrew Bible, Fortress Press",ts:'2026-07-31T00:00:00.000Z'},
 {ms:"Greenspahn commentary/reference",sigla:"07c",tier:"T07",xrf:"N/A (printed book)",c14:"N/A",ink:"Printer's ink",material:"Paper (printed)",origin:"USA",location:"Academic library holdings",owners:"Frederick E. Greenspahn, Hebrew Bible / Jewish studies scholar; reference work cited in this project's commentary layer. (Placeholder record -- confirm exact title/edition before publishing citation.)",refs:"Greenspahn (exact title TBD)",ts:'2026-07-31T00:00:00.000Z'},
 ];
-const AI_RESPONSES={
-  'sassoon 1053':`<strong>Sassoon 1053 — Provenance Summary</strong><br><br>The Sassoon Codex (c. 900 CE) is the oldest dated Hebrew Bible manuscript. XRF analysis at the Weizmann Institute (2023) confirmed carbon-black ink on sheep parchment. C14 dating: 880–960 CE (95% CI). Colophon names Shlomo ben Buya'a and Efraim ben Buya'a as scribes, with vocalization by Shmuel ben Ya'akov. Provenance: Makiseh, Syria → Fustat, Egypt → unknown owners, Ottoman period → David Solomon Sassoon, London, 1929 → Auction: Sotheby's, May 2023 → purchased by ANU Museum, Jerusalem for $38.1M.<br><div class="ai-src">Sources: Sotheby's 2023 catalog · Weizmann Institute XRF report · Ginsburg 1897 · Sharon 2023 JSTOR</div>`,
-  'aleppo codex':`<strong>Aleppo Codex — C14 Dating</strong><br><br>Radiocarbon dating of the Aleppo Codex (Ben-Zvi Institute sample, 2006) placed the parchment at 900–980 CE (95% CI), consistent with the attribution to Aaron ben Moses ben Asher, Tiberias. XRF confirmed iron-gall ink with trace manganese. Codex was held in the Aleppo synagogue until 1947 riots; approximately 196 pages were lost. Currently held by Ben-Zvi Institute, Jerusalem.<br><div class="ai-src">Sources: Ben-Zvi 2006 · Friedman 2012 · BL MSS database</div>`,
-  'leningrad':`<strong>Leningrad Codex XRF Analysis</strong><br><br>The Leningrad Codex (St. Petersburg, RNL Ms. B 19A, 1008/9 CE) was XRF-analyzed by NBS/Fribourg team (1994–1996). Ink: iron-gall, consistent with Egyptian production. Parchment: uterine vellum, c. 0.18mm. Colophon: vocalized in Egypt 1009 CE by Samuel ben Jacob. Acquired by Firkovich for Imperial Library, 1863.<br><div class="ai-src">Sources: NBS-Fribourg 1996 · Dotan 2001 · Freedman 1998 Biblica 79(1)</div>`,
-};
 function aiQuery(q){document.getElementById('aiInput').value=q;sendAI();}
 function sendAI(){
   const q=document.getElementById('aiInput').value.trim();if(!q)return;
   const msgs=document.getElementById('aiMessages');
-  msgs.innerHTML+=`<div class="ai-msg user">${q}</div>`;
-  msgs.innerHTML+=`<div class="ai-msg ai"><em>Searching Google Scholar, JSTOR, Brill…</em></div>`;
+  const h=t=>String(t||'').replace(/[<>&]/g,c=>'&#'+c.charCodeAt(0)+';');
+  msgs.innerHTML+=`<div class="ai-msg user">${h(q)}</div>`;document.getElementById('aiInput').value='';
+  // Answers come from the records on this page. The three ready-made answers that stood here gave measurements without a source, so they are gone.
+  const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2),hit=RECORDS.map(r=>[w.filter(x=>(r.ms+' '+r.sigla).toLowerCase().includes(x)).length,r]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  msgs.innerHTML+=`<div class="ai-msg ai">${hit.length?hit.map(r=>`<strong>${h(r.ms)}</strong> (${h(r.sigla)})<br>${h([r.origin,r.location].filter(Boolean).join('. '))}<br>${h(r.owners)}<br>Dating: ${h(r.c14)||'not recorded'}<div class="ai-src">Source given in the record: ${h(r.refs)||'none'}</div>`).join('<br>'):'No record on this page matches. Try the name of a manuscript, or search the web.'}</div>`;
   msgs.scrollTop=msgs.scrollHeight;
-  document.getElementById('aiInput').value='';
-  const key=Object.keys(AI_RESPONSES).find(k=>q.toLowerCase().includes(k));
-  setTimeout(()=>{
-    const all=msgs.querySelectorAll('.ai-msg.ai');
-    const last=all[all.length-1];
-    last.innerHTML=(key?AI_RESPONSES[key]:`<strong>Search Results</strong><br><br>Searching for: <em>${q}</em><br><br>No cached results. Connect MCP to Google Scholar API for live search. Suggested sources: JSTOR (doi:10.xxxx), Google Scholar "site:scholar.google.com ${q}", Taylor-Schechter Genizah database.<br><div class="ai-src">Sources: MCP Google Scholar · JSTOR · Brill · RNL MSS database</div>`);
-    msgs.scrollTop=msgs.scrollHeight;
-  },1200);
 }
 /* ── Persisted folder handle (File System Access API) ──
    "Save to Path" used to be a hardcoded absolute string that neither

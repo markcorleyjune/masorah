@@ -237,30 +237,22 @@ footer .heb{font-family:'Frank Ruhl Libre',serif;font-size:18px;color:var(--gold
       <div class="hero-meta">
         <div class="hero-meta-card"><div class="v">2029</div><div class="k">FAU</div><div class="x">Dr. Edzard</div></div>
         <div class="hero-meta-card"><div class="v">05c</div><div class="k">Baseline</div><div class="x">1525/1548</div></div>
-        <div class="hero-meta-card"><div class="v">v42.1</div><div class="k">eCBGM</div><div class="x">Engine</div></div>
-      </div>
+              </div>
     </div>
   </div>
 </section>
 
 <!-- ═══ PIPELINE ═══════════════════════════════ -->
-<section class="pipe-bar">
-  <div class="pipe-card">
-    <span class="pipe-tag">⚙ pipeline.py v42.1</span>
-    <div class="pipe-track"><div class="pipe-fill" id="pipeFill"></div></div>
-    <span class="pipe-stat" id="pipeStat">EM iter 4/4 · 60,000 pairs · θ=0.246 · Trigram rising ✓</span>
-    <a class="pipe-link" href="pipeline.html">View Pipeline →</a>
-  </div>
-</section>
-
-<!-- ═══ STATS ═══════════════════════════════ -->
-<section class="stats">
-  <div class="stat"><div class="num">55</div><div class="lbl">Manuscript Nodes</div><div class="sub">7 tiers · T01–T07</div></div>
-  <div class="stat"><div class="num">23,213</div><div class="lbl">Aligned Verses</div><div class="sub">Extant: 22,978 · Lacuna: 235</div></div>
-  <div class="stat"><div class="num">−0.483</div><div class="lbl">ECM Coherence</div><div class="sub">Full corpus vs 05c baseline</div></div>
-  <div class="stat"><div class="num">0.246</div><div class="lbl">θ Spread v42.1</div><div class="sub">Iter 4 best · 8 features</div></div>
-  <div class="stat"><div class="num">v42.1</div><div class="lbl">EM Engine</div><div class="sub">pipeline.py → pipeline.html</div></div>
-</section>
+<section class="pipe-bar"><div class="pipe-card"><span class="pipe-tag">⚙ Agents</span><div class="pipe-track"><div class="pipe-fill" id="pipeFill" style="width:0;animation:none"></div></div><span class="pipe-stat" id="pipeStat">Asking the Gateway…</span><a class="pipe-link" href="pipeline.html">View Pipeline →</a></div></section>
+<!-- ═══ STATS, live from the project files ═══ -->
+<section class="stats" id="liveStats"></section>
+<script>
+(function(){const A='http://localhost:8000/api/v1',n=x=>Number(x||0).toLocaleString(),T=['num','lbl','sub'];
+Promise.all([fetch(A+'/loop',{signal:AbortSignal.timeout(20000)}).then(r=>r.json()),fetch(A+'/reader/texts',{signal:AbortSignal.timeout(20000)}).then(r=>r.json())]).then(([d,t])=>{if(!d.found)throw 0;const w=d.witnesses,rd=w.reduce((a,x)=>a+(x.read||0),0),al=w.reduce((a,x)=>a+(x.pages||0),0),run=d.steps.filter(x=>x.state==='RUNNING'),q=d.standard||{},own=t.texts.filter(x=>x.texts>1&&x.kind!=='copy');
+document.getElementById('pipeFill').style.width=(al?100*rd/al:0)+'%';document.getElementById('pipeStat').textContent=(run.length?run.map(x=>x.agent+' is working').join(', '):'No agent is working now')+'. '+n(rd)+' of '+n(al)+' codex pages read';
+document.getElementById('liveStats').innerHTML=[[n(own.length),'Texts to read','besides '+t.texts.filter(x=>x.kind==='copy').length+' files that copy a modern edition'],[n(d.sassoon_words),'Sassoon words aligned','machine reading'],[n((q.rule||0)+(q.supported||0)+(q.presumed||0)),'Words agreed','with the Aleppo standard, by Juri'],[n(q.ask),'Words for you','in Word review'],[n(q.mark),'Words checked','by you, on the image']].map(x=>'<div class="stat">'+x.map((v,i)=>'<div class="'+T[i]+'">'+v+'</div>').join('')+'</div>').join('');
+}).catch(()=>{document.getElementById('pipeStat').textContent='The live figures need the project computer';});})();
+</script>
 
 <!-- ═══ COHERENCE LOGIC ═══════════════════════════════ -->
 <section class="section">
@@ -293,14 +285,15 @@ footer .heb{font-family:'Frank Ruhl Libre',serif;font-size:18px;color:var(--gold
     <a class="mod" href="architecture.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">⧉</div><div class="nm">Architecture</div><div class="ds">Corpus topology · 55+ nodes</div></a>
     <a class="mod" href="archives.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">📚</div><div class="nm">Archives</div><div class="ds">Faceted manuscript search &amp; BCV explorer</div></a>
     <a class="mod" href="map.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">🗺</div><div class="nm">Map</div><div class="ds">Geographic witness distribution</div></a>
-    <a class="mod" href="pipeline.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">⫯</div><div class="nm">Pipeline</div><div class="ds">pipeline.py v42 · aud.py IDE</div></a>
-    <a class="mod" href="provenance.html"><span class="dot ok"></span><span class="lvl">L2</span><div class="ico">⟳</div><div class="nm">Provenance</div><div class="ds">XRF · C14 · material history</div></a>
-    <a class="mod" href="paleography.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">◉</div><div class="nm">Paleography</div><div class="ds">Ink density · scribal hand ML</div></a>
+    <a class="mod" href="pipeline.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">⫯</div><div class="nm">Pipeline</div><div class="ds">Kraken, Passim and Ketos in one loop</div></a>
+    <a class="mod" href="provenance.html"><span class="dot ok"></span><span class="lvl">L2</span><div class="ico">⟳</div><div class="nm">Provenance</div><div class="ds">Origins · owners · published datings</div></a>
+    <a class="mod" href="paleography.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">◉</div><div class="nm">Paleography</div><div class="ds">Scribal hands</div></a>
     <a class="mod" href="coherence.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">⋔</div><div class="nm">Coherence</div><div class="ds">CBGM apparatus · find relatives</div></a>
     <a class="mod" href="analysis.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">∿</div><div class="nm">Analysis</div><div class="ds">±3σ · ECC · bright nodes</div></a>
     <a class="mod" href="chat.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">◍</div><div class="nm">Chat</div><div class="ds">Agentic RAG · Dicta NLP</div></a>
     <a class="mod" href="graph.html"><span class="dot ok"></span><span class="lvl">L3</span><div class="ico">⌬</div><div class="nm">Graph</div><div class="ds">CBGM stemma · 05c baseline</div></a>
-    <a class="mod" href="reader.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">▦</div><div class="nm">Reader</div><div class="ds">Interlinear · Masorah notes</div></a>
+    <a class="mod" href="reader.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">▦</div><div class="nm">Reader</div><div class="ds">Hebrew, parsing, dictionaries, seven codices</div></a>
+    <a class="mod" href="scriptorium.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">❦</div><div class="nm">Scriptorium</div><div class="ds">Seven codices · image and transcription</div></a>
     <a class="mod" href="publish.html" style="grid-column:span 1"><span class="dot warn"></span><span class="lvl">L4</span><div class="ico">⥤</div><div class="nm">Publish</div><div class="ds">XeLaTeX · ECM apparatus</div></a>
   </div>
 </section>
@@ -370,5 +363,6 @@ function scale(dir){
 applyScale();
 </script>
 <script src="live-link.js"></script>
+<script src="shared-banner.js"></script>
 </body>
 </html>
