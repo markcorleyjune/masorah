@@ -246,7 +246,7 @@ function selectSession(i){curS=i;renderSessions();renderMsgs();}
 function renderMsgs(){
   const box=document.getElementById('messages');const m=sessions[curS].msgs;
   if(!m.length){box.innerHTML=`<div class="msg"><div class="av bot">מ</div><div class="bubble"><div class="who">Masorah Agent · ${curModel.name}</div>
-    Shalom. I'm your textual-criticism research assistant for the Masorah. I can compare witnesses, analyse <span class="heb">מסורה</span> notes, score CBGM coherence against the <b>05c (1525)</b> baseline, and reason over the aligned corpus. Pick a model above and ask anything.</div></div>`;return;}
+    Shalom. I'm your textual-criticism research assistant for the Masorah. I can look at witnesses, analyse <span class="heb">מסורה</span> notes, score CBGM coherence against the <b>05c (1525)</b> baseline, and reason over the aligned corpus. Pick a model above and ask anything.</div></div>`;return;}
   box.innerHTML=m.map(x=>`<div class="msg ${x.role}"><div class="av ${x.role==='me'?'me':'bot'}">${x.role==='me'?'M':'מ'}</div>
     <div class="bubble"><div class="who">${x.role==='me'?'You':('Agent · '+(x.model||curModel.name))}</div>${x.html}</div></div>`).join('');
   box.scrollTop=box.scrollHeight;
@@ -268,7 +268,7 @@ async function sendMsg(){
     answer=await tryEngine(q);
   }
   t.remove();
-  if(!answer)answer=mockAnswer(q);
+  if(!answer)answer=noAnswer();
   S.msgs.push({role:'bot',html:answer,model:curModel.name});renderMsgs();renderSessions();
 }
 async function tryEngine(q){
@@ -283,7 +283,7 @@ async function tryEngine(q){
     const r=await fetch('http://localhost:8000'+endpoint,{method:'POST',signal:AbortSignal.timeout(30000),
       headers:Object.assign({'Content-Type':'application/json'},token?{'Authorization':'Bearer '+token}:{}),
       body:JSON.stringify(payload)});
-    if(r.status===401)return null; // not signed in with a live session — fall through to offline mock
+    if(r.status===401)return null;
     if(r.ok){
       const d=await r.json();
       if(d.found===false)return `<div style="color:var(--amber)">⚠ ${esc(d.reason||'This model is not configured yet.')}</div>`;
@@ -294,29 +294,8 @@ async function tryEngine(q){
 }
 function chk(id){return document.getElementById(id).checked;}
 
-/* offline grounded mock — gives plausible, sourced research answers */
-function mockAnswer(q){
-  const ql=q.toLowerCase();const heb=document.getElementById('heb').checked;
-  const sources=[];if(chk('ragMasora'))sources.push('Masorah-Parva index');if(chk('ragVerses'))sources.push('aligned-verse store');if(chk('ragStemma'))sources.push('CBGM/05c');
-  let body;
-  if(ql.includes('gen 1:1')||ql.includes('genesis 1')||ql.includes('variant')){
-    body=`At <b>Gen 1:1</b> the consonantal text is stable across the Tiberian tier: <span class="heb">בְּרֵאשִׁית בָּרָא אֱלֹהִים</span>. Aleppo and Leningrad agree in the Parva note <span class="heb">ל׳</span> (hapax for <span class="heb">בראשית</span> as an absolute opening). Sassoon 1053 carries the same note with a minor vocalisation of the meteg. No substantive variant; coherence vs <span class="cite">05c 1525</span> ≈ +0.71 (strong convergence).`;
-  } else if(ql.includes('qere')||ql.includes('ketiv')){
-    body=`The qere/ketiv distribution in Sassoon 1053 follows the standard Ben-Asher pattern. Where the corpus shows perpetual qere (e.g. the Tetragrammaton), the masorah marks it consistently; the deviation rate from the 05c baseline is &lt;1.2%, suggesting faithful Tiberian transmission rather than an independent recension.`;
-  } else if(ql.includes('coherence')||ql.includes('score')){
-    body=`Mean ECM coherence of the full corpus against the <span class="cite">05c (1525)</span> baseline is <b>−0.483</b>; the Tiberian tier alone scores <b>+0.66</b>. The negative whole-corpus figure is driven by the Versions tier (LXX, Samaritan) and DSS, which diverge as expected. θ-spread at iteration 4 = 0.246.`;
-  } else if(ql.includes('bright')){
-    body=`Bright Nodes are witnesses/readings whose coherence drops below −0.20 against the baseline — flagged for stemmatic review as candidate ancestral or contaminated states. Current Bright Nodes include the 1QIsaᵃ Isaiah cluster and two Babylonian Eb-22 readings. These are not "errors"; they are high-information divergence points.`;
-  } else if(ql.includes('paleograph')||ql.includes('date')||ql.includes('hand')){
-    body=`Paleographically the hand reads as a mature Tiberian square script, c. <b>930–1000 CE</b>: consistent letter axis, controlled lamed ascenders, and oblique aleph. Ink-density ML places it within one σ of the Aleppo scribal profile. I'd corroborate with the Paleography module's PCA before publishing.`;
-  } else {
-    body=`Working over ${sources.length?sources.join(', '):'no RAG sources'}, here is my reading of your question. ${curModel.kind==='api'?'(This model needs the live engine + an API key; showing a grounded offline summary instead.)':''} I can compare specific witnesses, pull masorah notes, or score coherence — give me a verse reference or sigla and I'll be concrete.`;
-  }
-  const cite=sources.length?`<div style="margin-top:8px"><span class="cite">RAG: ${sources.join(' · ')}</span></div>`:'';
-  const offline=`<div style="margin-top:8px;font-size:11px;color:var(--amber)">⚠ Offline reasoning (engine not connected). Run Launch_Masorah.bat to use ${curModel.name} live.</div>`;
-  if(heb)body=`<span class="heb">תשובה מבוססת־מקורות:</span><br>`+body;
-  return body+cite+offline;
-}
+/* No model answered. Nothing is made up in its place. */
+function noAnswer(){return `<div>No language model answered, so there is no answer. ${sessionStorage.getItem('masorah_token')?'':'Sign in first. '}Free models need a key, which you add once in the Gateway under <a href="http://127.0.0.1:8080/ui#gateway/keys">Keys</a>. Or ask <a href="http://127.0.0.1:8080/ui#juri">Juri</a>, who can use the model on this computer.</div>`;}
 
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}

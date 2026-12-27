@@ -40,9 +40,19 @@
   ready(function () {
     stick(); buildNav();
     wireBrandClick();
-    injectFontCtrl(); feedback();
+    injectFontCtrl(); feedback(); chips();
     var s = document.createElement('script'); s.src = 'live-link.js'; document.body.appendChild(s);
   });
+
+  // ── The same line of chips on every page: services, graphics card, AI models, Juri. Each one opens the page behind it.
+  function chips() {
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; var ban = document.querySelector('.banner'); if (!ban) return;
+    var css = document.createElement('style'); css.textContent = '.mchips{display:flex;gap:7px;padding:0 2px 6px;overflow-x:auto;scrollbar-width:none;align-items:center}.mchips::-webkit-scrollbar{display:none}.mchips a{flex:none;font:500 12px/1.5 "JetBrains Mono",monospace;padding:2px 10px;border:1px solid #e2d3a6;border-radius:20px;background:#fff;color:#6a5a30;text-decoration:none;white-space:nowrap}.mchips a.on{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20}.mchips a.no{border-color:#c07000;background:#fff3e0;color:#8a4b00}.mchips a:hover{border-color:#B8860B}@media print{.mchips{display:none}}'; document.head.appendChild(css);
+    var d = document.createElement('div'); d.className = 'mchips'; d.setAttribute('aria-label', 'State of the project computer'); ban.appendChild(d); var G = 'http://127.0.0.1:8080/ui#', A = location.port === '8000' ? '' : 'http://localhost:8000';
+    function put(L) { d.innerHTML = ''; L.forEach(function (x) { var a = document.createElement('a'); a.href = x[2]; a.className = x[1]; a.textContent = x[0]; if (x[3]) a.title = x[3]; d.appendChild(a); }); window.dispatchEvent(new Event('resize')); }
+    function ask() { fetch(A + '/api/v1/state', { signal: AbortSignal.timeout(9000) }).then(function (r) { return r.json(); }).then(function (s) { put([['Gateway ' + (s.gateway ? 'active' : 'stopped'), s.gateway ? 'on' : 'no', G + 'gateway/dash'], ['masorah.io active', 'on', G + 'registry'], [s.gpu ? 'GPU: ' + s.gpu.agent : 'GPU free', s.gpu ? 'on' : '', G + 'juri', s.gpu ? s.gpu.what : ''], ['AI models ' + s.models_ready + ' of ' + s.models, s.models_ready > 1 ? 'on' : 'no', G + 'gateway/keys', 'Add free keys here'], ['Juri: ' + s.working + ' at work', s.working ? 'on' : '', G + 'juri'], [s.seven_pct ? 'Seven witnesses ' + s.seven_pct + '%' : 'Sassoon ' + (s.surviving_pct || s.aligned_pct || 0) + '%', '', G + 'align/now', 'Words aligned, of the text on the surviving leaves read so far. Goal 99%']]); }).catch(function () { put([['masorah.io is not answering', 'no', G + 'juri']]); }); }
+    ask(); setInterval(function () { if (!document.hidden) ask(); }, 30000);
+  }
 
   // ── Feedback: on every page. It goes to the project computer, where Juri shows it. The public copy has no such place, so it gives the text back to copy.
   function feedback() {
@@ -121,8 +131,8 @@
     ["Juri", "g:juri"],
     ["Workbench", "s:workbench.html", [
       ["Overview", ""], ["Workbench", "s:workbench.html"], ["Juri and the agents", "g:juri"], ["Chat", "s:chat.html"], ["Archives", "s:archives.html"],
-      ["Transcribe", ""], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Pipeline", "s:pipeline.html"],
-      ["Check", ""], ["Words", "g:words"], ["Characters", "g:chars"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
+      ["Transcribe", ""], ["Scriptorium", "s:scriptorium.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Pipeline", "s:pipeline.html"],
+      ["Check", ""], ["Characters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Damaged letters", "g:damaged"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
       ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Coherence", "s:coherence.html"], ["Graph", "s:graph.html"],
       ["Study", ""], ["Provenance", "s:provenance.html"], ["Paleography", "s:paleography.html"], ["Analysis", "s:analysis.html"],
       ["Run the agents", ""], ["Dashboard", "g:gateway/dash"], ["Approvals and calls", "g:gateway/calls"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["Policies", "g:gateway/policies"], ["AI Registry", "g:registry"], ["Cost control", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"]]],

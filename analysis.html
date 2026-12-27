@@ -332,7 +332,7 @@ const WITNESSES=[
   {tier:'Tier 05',id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot'},
   {tier:'Tier 05',id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (1517)'},
   {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525)'},
-  {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Second Rabbinic Bible (1548)'},
+  {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Rabbinic Bible, Venice 1548'},
   {tier:'Tier 05',id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)'},
   {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591'},
   {tier:'Tier 05',id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition'},
@@ -556,7 +556,7 @@ async function loadCbgmReal(){
         <div class="sg-cell">GCG score ${e.gcg_score??'—'}</div>
       </div>
       <div class="real-note">${c.note_variants||''}</div>
-      <div class="real-note" style="margin-top:6px">This is the one pairwise CBGM run actually completed to date (Sassoon 1053 vs the UXLC baseline, via pipeline.html). A full 43-witness pairwise matrix hasn't been run yet — running it is the natural next step once more witnesses have real HTR transcription.</div>
+      <div class="real-note" style="margin-top:6px">This is the one pairwise CBGM run actually completed to date (Sassoon 1053 compared with the published Leningrad text (an early test, not the project baseline), via pipeline.html). A full 43-witness pairwise matrix hasn't been run yet — running it is the natural next step once more witnesses have real HTR transcription.</div>
     `;
   }catch(e){
     body.innerHTML='<span style="color:var(--err)">⚠ Corpus API unreachable — run Launch_Masorah.bat.</span>';

@@ -264,7 +264,6 @@ input[type=file]{display:none}
         <button class="es-btn" onclick="pickCodex()">Open a manuscript page</button>
         <button class="es-btn ghost" onclick="fileImg.click()">Open an image file</button>
         <button class="es-btn ghost" onclick="fileDir.click()">Open a folder</button>
-        <button class="es-btn ghost" onclick="loadFromPath()">Open by path</button>
         <button class="es-btn ghost" onclick="loadIIIF()">Open an IIIF address</button>
       </div>
     </div>
@@ -1086,17 +1085,17 @@ async function sget(p){const r=await fetch(SC+p);const d=await r.json();if(!r.ok
 async function spost(p,b){const r=await fetch(SC+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Error '+r.status);return d;}
 let CXL=[];
 async function pickCodex(){cxD.showModal();if(CXL.length)return;cxS.textContent='Loading the list';try{CXL=(await sget('/scriptorium/codices')).codices.filter(c=>c.pages||c.group==='open');cxS.textContent='';drawCx();}catch(e){cxS.textContent=e.message;}}
-function drawCx(){const f=cxF.value.trim().toLowerCase();cxW.innerHTML=CXL.filter(c=>!f||(c.name+' '+c.home).toLowerCase().includes(f)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${c.pages?` (${c.read} of ${c.pages} pages read)`:''}</option>`).join('');}
+function drawCx(){const f=cxF.value.trim().toLowerCase();cxW.innerHTML=CXL.filter(c=>!f||(c.code+' '+c.name+' '+c.home).toLowerCase().includes(f)).map(c=>`<option value="${esc(c.id)}">${esc((c.code?c.code+' ':'')+c.name)}${c.pages?` (${c.read} of ${c.pages} pages read)`:''}</option>`).join('');}
 cxF.oninput=drawCx;cxW.onchange=async()=>{cxP.innerHTML='';cxS.textContent='Loading the pages';try{const d=await sget('/scriptorium/pages?w='+encodeURIComponent(cxW.value));cxP.innerHTML=d.pages.map(p=>`<option value="${esc(p.id)}">${esc(p.id.replace(/_/g,' '))}${p.span.length?', '+p.span[0][0].replace(/\./g,' ').replace(/ (\d+)$/,':$1'):p.words?'':', not read yet'}</option>`).join('');cxS.textContent=d.pages.length+' pages';}catch(e){cxS.textContent=e.message;}};
 cxO.onclick=()=>{if(cxW.value&&cxP.value){cxD.close();openSc(cxW.value,cxP.value);}else cxS.textContent='Choose a manuscript and a page first';};
 cxN.onclick=async()=>{if(!cxW.value)return cxS.textContent='Choose a manuscript first';try{cxS.textContent=(await spost('/scriptorium/next',{w:cxW.value})).said;}catch(e){cxS.textContent=e.message;}};
 async function openSc(w,id){
   const url=SC+'/scriptorium/image?width=2800&w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id);
   state.pages.push({name:w.replace(/_/g,' ')+' '+id.replace(/_/g,' '),rel:w+' '+id,url,sc:{w,id},boxes:[],lines:[],kvp:[]});$('pageTotal').textContent=state.pages.length;$('pageCount').textContent='('+state.pages.length+')';renderThumbs();await gotoPage(state.pages.length);
-  history.replaceState(null,'','?w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id));await scLines();
+  history.replaceState(null,'','?w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id));try{localStorage.setItem('masorah.lastpage',JSON.stringify({w,id}));}catch(e){}await scLines();
 }
 async function scLines(){
-  const p=state.pages[state.curPage],d=await sget('/scriptorium/page?w='+encodeURIComponent(p.sc.w)+'&id='+encodeURIComponent(p.sc.id)).catch(e=>{toast(e.message);return null;});if(!d)return false;
+  const p=state.pages[state.curPage],d=await sget('/scriptorium/page?w='+encodeURIComponent(p.sc.w)+'&id='+encodeURIComponent(p.sc.id)).catch(e=>{toast(e.message);return null;});if(!d)return false;p.nav={prev:d.prev,next:d.next};$('docName').textContent=d.name+', '+d.id.split('/').pop().replace(/_/g,' ')+', page '+(d.index+1)+' of '+d.of;
   if(!d.size||!d.lines.length||d.rough){$('regionHd').textContent='Kraken has not read this page yet';return false;}
   for(let i=0;i<60&&!state.natW;i++)await new Promise(r=>setTimeout(r,100));
   const fx=state.natW/d.size[0],fy=state.natH/d.size[1];state.boxes=[];state.lines=[];
@@ -1114,7 +1113,10 @@ async function toJuri(){
 }
 async function juriNow(){try{const d=await sget('/juri');$('juriNow').innerHTML=(d.gpu?'<b>Graphics card:</b> '+esc(d.gpu.agent+', '+d.gpu.what):'<b>Graphics card:</b> free')+(d.problems.length?'<br><b>Needs attention:</b> '+esc(d.problems[0].text):'');}catch(e){$('juriNow').textContent='Juri cannot be reached. You can still correct and export.';}}
 juriNow();setInterval(juriNow,60000);
-(async function(){const q=new URLSearchParams(location.search),w=q.get('w'),id=q.get('id');if(w&&id)openSc(w,id);})();
+/* Previous and next walk through the whole manuscript, not only through the pages opened so far. */
+const stepOld=pageStep;pageStep=function(d){const p=state.pages[state.curPage];if(p&&p.sc&&p.nav){const n=d>0?p.nav.next:p.nav.prev,k=state.pages.findIndex(x=>x.sc&&x.sc.w===p.sc.w&&x.sc.id===n);if(!n)return toast(d>0?'This is the last page':'This is the first page');return k>=0?gotoPage(k+1):openSc(p.sc.w,n);}stepOld(d);};
+async function openFirst(w){try{const d=await sget('/scriptorium/pages?w='+encodeURIComponent(w));if(!d.pages.length)return toast('There are no page images of this witness yet');openSc(w,(d.pages.find(p=>p.words)||d.pages[0]).id);}catch(e){toast(e.message);}}
+(async function(){const q=new URLSearchParams(location.search);let w=q.get('w'),id=q.get('id');if(!w){try{const l=JSON.parse(localStorage.getItem('masorah.lastpage')||'null');if(l){w=l.w;id=l.id;}}catch(e){}}if(w&&id)openSc(w,id);else openFirst(w||'Sassoon');})();
 </script>
 <script src="shared-banner.js"></script>
 </body>
