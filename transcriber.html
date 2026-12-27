@@ -8,7 +8,7 @@
 <!-- Real in-browser OCR (Tesseract.js) + TIFF decoder (UTIF). Loaded over the internet on first use. -->
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/openseadragon@4.1/build/openseadragon/openseadragon.min.js"></script>
+<script src="assets/lib/openseadragon.min.js"></script>
 <style>
 :root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--z-main:#c9a227;--z-parva:#3a9d6e;--z-magna:#3f8ed0;--z-cant:#e08a1e;--z-targ:#9a6cc4;--z-marg:#d05a3a;--z-scribal:#c0394b;--z-bright:#e8c020}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -215,7 +215,7 @@ input[type=file]{display:none}
 </header>
 
 <div class="actionbar">
-  <div class="crumb"><span>Sassoon_1053_Primary</span><span class="sep">/</span><span>Sassoon_1053</span><span class="sep">/</span><b class="crumb-doc" id="docName">Tanakh (MS Sassoon 1053)</b></div>
+  <div class="crumb"><button class="ab-btn" onclick="pickCodex()">Choose a page</button> <b class="crumb-doc" id="docName">No page open</b></div>
   <span class="state-pill" id="statePill" onclick="cycleState()"><span class="sd"></span><span id="stateTxt">In Progress</span> ▾</span>
   <div class="ab-spacer"></div>
   <div class="ai-menu-wrap">
@@ -226,7 +226,6 @@ input[type=file]{display:none}
   <button class="ab-btn icon" title="Redo" onclick="redo()">↷</button>
   <span class="unsaved"><b id="unsavedN">0</b> unsaved changes</span>
   <button class="ab-btn primary" id="saveBtn" onclick="openSaveModal()">⤓ Save</button>
-  <button class="ab-btn icon" title="History" onclick="toast('Version history — connect backend for full revision log')">🕑</button>
 </div>
 
 <div class="workspace">
@@ -260,13 +259,13 @@ input[type=file]{display:none}
     <div class="empty-state" id="emptyState">
       <div class="es-ico">📜</div>
       <h3>Load a manuscript folio to begin</h3>
-      <p style="max-width:380px;font-size:13px">Open a JPEG/TIFF scan, a whole archive folder, or pull from your local engine. Then run <b>Tesseract OCR</b> / HTR to segment lines and transcribe.</p>
+      <p style="max-width:380px;font-size:13px">Choose any page the Scriptorium knows. The lines Kraken has read come with it. Correct them, mark the ones that are right, and save them for Juri.</p>
       <div class="es-btns">
-        <button class="es-btn" onclick="fileImg.click()">📁 Open Image</button>
-        <button class="es-btn ghost" onclick="fileDir.click()">🗂 Open Archive Folder</button>
-        <button class="es-btn ghost" onclick="loadFromPath()">⤵ Load from Path</button>
-        <button class="es-btn ghost" onclick="loadIIIF()">🌐 Open IIIF Manifest…</button>
-        <button class="es-btn ghost" onclick="loadDemo()">✦ Demo Folio</button>
+        <button class="es-btn" onclick="pickCodex()">Open a manuscript page</button>
+        <button class="es-btn ghost" onclick="fileImg.click()">Open an image file</button>
+        <button class="es-btn ghost" onclick="fileDir.click()">Open a folder</button>
+        <button class="es-btn ghost" onclick="loadFromPath()">Open by path</button>
+        <button class="es-btn ghost" onclick="loadIIIF()">Open an IIIF address</button>
       </div>
     </div>
     <div class="viewer-bottom">
@@ -310,9 +309,10 @@ input[type=file]{display:none}
       </div>
     </div>
     <div class="sp-actions">
-      <button class="sa-btn primary" onclick="runOCR()">🔎 Run OCR / HTR</button>
-      <button class="sa-btn" onclick="autoSegment()">⌗ Segment</button>
-      <button class="sa-btn" onclick="openSaveModal()">⤓ Save / Export</button>
+      <button class="sa-btn primary" onclick="runOCR()">Read with Kraken</button>
+      <button class="sa-btn" onclick="toJuri()" title="Your corrected and confirmed lines become lessons for Ketos">Save lines for Juri</button>
+      <button class="sa-btn" onclick="openSaveModal()">Export</button>
+      <div id="juriNow" style="flex-basis:100%;font-size:13px;line-height:1.45;color:var(--ink3);padding-top:6px"></div>
     </div>
   </div>
 
@@ -320,7 +320,6 @@ input[type=file]{display:none}
     <button class="irb active" title="Transcription" onclick="spTab('trans')">≣</button>
     <button class="irb" title="Tags / zones" onclick="openZoneMenu()">🏷</button>
     <button class="irb" title="Key·Value" onclick="spTab('kvp')">▦</button>
-    <button class="irb" title="Comments" onclick="toast('Comments — connect backend collaboration')">💬</button>
     <button class="irb" title="Pages" onclick="spTab('files')" style="margin-top:auto">🗂</button>
     <button class="irb" title="Fullscreen" onclick="toggleFs()">⛶</button>
   </div>
@@ -383,17 +382,16 @@ input[type=file]{display:none}
    ════════════════════════════════════════════════════════════ */
 const $=id=>document.getElementById(id);
 const PATHS={
-  archive:'C:\\Users\\markc\\Masorah\\01_Computational_Lab\\1. Digital Archive',
-  forensic:'C:\\Users\\markc\\Masorah\\02_Forensic_Nodes',
-  interface:'C:\\Users\\markc\\Masorah\\03. Interface and Analysis\\Misc\\csv',
-  pipeline:'C:\\Users\\markc\\Masorah\\01_Computational_Lab\\1. Digital Archive\\03c_Sassoon_1053\\PageXML\\page',
+  archive:'C:\\Users\\markc\\Masora\\01_Computational_Lab\\1. Digital Archive',
+  forensic:'C:\\Users\\markc\\Masora\\02_Forensic_Nodes',
+  interface:'C:\\Users\\markc\\Masora\\03. Interface and Analysis\\Misc\\csv',
+  pipeline:'C:\\Users\\markc\\Masora\\01_Computational_Lab\\1. Digital Archive\\03c_Sassoon_1053\\PageXML\\page',
   downloads:'(browser Downloads — then move into the tree)'
 };
 const MODELS=[
   {id:'kraken-general',ico:'⌁',name:'Kraken with the model the agents use',badge:'Best',sub:'Reads the page on this computer. Same engine and model as the Gateway',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
-  {id:'tess-heb',ico:'א',name:'Masoretic Eagle (Tesseract heb)',badge:null,sub:'Real OCR · Hebrew trained data',lang:'HEB',engine:'tesseract',tlang:'heb'},
-  {id:'tess-heb-eng',ico:'מ',name:'Bilingual Scribe (heb+eng)',badge:null,sub:'Hebrew + Latin marginalia',lang:'HEB ENG',engine:'tesseract',tlang:'heb+eng'},
-  {id:'tess-titan',ico:'✦',name:'The Text Titan I bis',badge:'Super',sub:'Best out-of-box · multi-script (heb+eng+ara+grc)',lang:'HEB +7',engine:'tesseract',tlang:'heb+eng'},
+  {id:'tess-heb',ico:'א',name:'Tesseract, Hebrew',badge:null,sub:'For printed pages. Runs in the browser',lang:'HEB',engine:'tesseract',tlang:'heb'},
+  {id:'tess-heb-eng',ico:'מ',name:'Tesseract, Hebrew and English',badge:null,sub:'For printed pages with both scripts',lang:'HEB ENG',engine:'tesseract',tlang:'heb+eng'},
 ];
 let state={
   tool:'select',
@@ -451,7 +449,7 @@ async function recallSaveDir(key){
    pixel coordinates, so viewport.imageToViewportRectangle() keeps them
    correctly placed through every pan/zoom/rotate — no manual tx/ty/scale math. */
 const viewer=OpenSeadragon({
-  id:'osd',prefixUrl:'https://cdn.jsdelivr.net/npm/openseadragon@4.1/build/openseadragon/images/',
+  id:'osd',prefixUrl:'assets/lib/osd-images/',
   showNavigationControl:false,gestureSettingsMouse:{clickToZoom:false},
   minZoomImageRatio:0.05,maxZoomPixelRatio:12,visibilityRatio:0.3,
   crossOriginPolicy:'Anonymous',springStiffness:9
@@ -646,22 +644,6 @@ async function tryBackend(path,opts){
   return null;
 }
 
-/* ── demo folio (synthetic, offline) ── */
-function loadDemo(){
-  const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,1200);g.addColorStop(0,'#efe2c4');g.addColorStop(1,'#e3d2ad');x.fillStyle=g;x.fillRect(0,0,900,1200);
-  x.fillStyle='rgba(150,110,60,.10)';for(let i=0;i<400;i++){x.beginPath();x.arc(Math.random()*900,Math.random()*1200,Math.random()*3,0,7);x.fill();}
-  x.fillStyle='#2a2018';x.font='30px "Frank Ruhl Libre", serif';x.textAlign='right';x.direction='rtl';
-  const demo=['בְּרֵאשִׁית בָּרָא אֱלֹהִים','אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ','וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ','וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם','וְרוּחַ אֱלֹהִים מְרַחֶפֶת','עַל־פְּנֵי הַמָּיִם','וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר','וַיְהִי־אוֹר'];
-  demo.forEach((t,i)=>x.fillText(t,840,150+i*70));
-  x.font='15px "Frank Ruhl Libre", serif';x.fillStyle='#7a3010';x.fillText('קמ״ח · ל׳ ה׳ פסוקין',840,150+demo.length*70+40);
-  const url=c.toDataURL('image/jpeg',.9);
-  state.pages.push({name:'DEMO_Sassoon_folio.jpg',rel:'demo',url,boxes:[],lines:[],kvp:[],_demoLines:demo});
-  $('pageTotal').textContent=state.pages.length;$('pageCount').textContent='('+state.pages.length+')';
-  gotoPage(state.pages.length);
-  toast('Demo folio loaded — try Run OCR / Segment');
-}
-
 /* ── zoom / pan / fit — delegated to OpenSeadragon's viewport ── */
 function fitImage(){if(viewer.world.getItemCount())viewer.viewport.goHome(true);}
 function zoomBy(f){if(!viewer.world.getItemCount())return;viewer.viewport.zoomBy(f);viewer.viewport.applyConstraints();}
@@ -735,7 +717,7 @@ function renderBoxes(){
     const id='ov_'+b.id;
     const d=document.createElement('div');
     d.id=id;
-    d.className='box '+(b.type==='line'?'line':(b.type==='word'?'word':'region'))+(b.zone&&b.type==='region'?' zone-'+b.zone:'');
+    d.dataset.id=b.id;d.className='box '+(b.type==='line'?'line':(b.type==='word'?'word':'region'))+(b.zone&&b.type==='region'?' zone-'+b.zone:'');
     if(!state.overlayOn)d.style.display='none';
     if(b.type!=='word'){const l=document.createElement('div');l.className='box-lbl';l.textContent=(b.type==='line'?'L'+(state.lines.findIndex(x=>x.box===b.id)+1):(b.zone||'region'));d.appendChild(l);}
     d.onclick=ev=>{ev.stopPropagation();selectBox(b.id);};
@@ -751,11 +733,13 @@ function renderLines(){
   ll.innerHTML=state.lines.map((l,i)=>`
     <div class="tline" data-i="${i}">
       <div class="tline-n">${i+1}</div>
-      <div class="tline-txt" contenteditable="true" dir="rtl" data-ph="line ${i+1}…" oninput="editLine(${i},this.textContent)">${l.text||''}</div>
-      <div class="tline-conf">${l.conf!=null?Math.round(l.conf)+'%':''}</div>
+      <div class="tline-txt" contenteditable="true" dir="rtl" lang="he" data-ph="line ${i+1}…" onfocus="seeLine(${i})" oninput="editLine(${i},this.textContent)">${l.text||''}</div>
+      <div class="tline-conf">${l.n!=null?`<button title="This line is right as it stands" aria-pressed="${!!l.ok}" style="border:1px solid var(--bdr);border-radius:5px;padding:1px 6px;cursor:pointer;background:${l.ok?'#d9efdc':'#fff'}" onclick="okLine(${i})">✓</button>`:l.conf!=null?Math.round(l.conf)+'%':''}</div>
     </div>`).join('')||'<div style="color:var(--ink4);font-size:12px;text-align:center;padding:20px">Run OCR/HTR or draw lines to populate the transcription.</div>';
 }
-function editLine(i,txt){state.lines[i].text=txt.trim();const b=state.boxes.find(x=>x.id===state.lines[i].box);if(b)b.text=txt.trim();bump();}
+function okLine(i){const l=state.lines[i];l.ok=!l.ok;bump();renderLines();}
+function seeLine(i){const b=state.boxes.find(x=>x.id===state.lines[i].box);document.querySelectorAll('.box.sel').forEach(x=>x.classList.remove('sel'));const e=b&&document.querySelector('.box[data-id="'+b.id+'"]');if(e)e.classList.add('sel');if(b&&viewer.viewport&&viewer.world.getItemCount()){const h=Math.max(b.h*7,state.natH*.12);viewer.viewport.fitBounds(viewer.viewport.imageToViewportRectangle(b.x-b.w*.05,b.y-h/2+b.h/2,b.w*1.1,h));}}
+function editLine(i,txt){state.lines[i].text=txt.trim();if(state.lines[i].n!=null)state.lines[i].ok=true;const b=state.boxes.find(x=>x.id===state.lines[i].box);if(b)b.text=txt.trim();bump();}
 
 /* ── KVP ── */
 function renderKVP(){
@@ -778,13 +762,9 @@ function autoKVP(){
 function importKVP(){const src=$('kvpImport').value;if(src==='Previous page'&&state.curPage>0){const prev=state.pages[state.curPage-1];if(prev&&prev.kvp){state.kvp=JSON.parse(JSON.stringify(prev.kvp));renderKVP();bump();toast('Imported KVP from previous page');return;}}toast('Import from '+src+' — connect engine for live import');}
 
 /* ── auto-segment (offline heuristic line bands) ── */
-function autoSegment(){
-  if(!state.natW){toast('Load an image first');return;}
-  pushUndo();
-  state.boxes=state.boxes.filter(b=>b.type==='region');
-  const lines=[];const n=12,top=state.natH*0.10,bot=state.natH*0.90,step=(bot-top)/n;
-  for(let i=0;i<n;i++){const b={x:state.natW*0.08,y:top+i*step,w:state.natW*0.84,h:step*0.74,type:'line',text:'',conf:null,id:'seg'+Date.now()+i};state.boxes.push(b);lines.push({box:b.id,text:'',conf:null});}
-  state.lines=lines;renderAll();bump();toast('Segmented into '+n+' text lines (heuristic). Run OCR to fill text.');
+async function autoSegment(){                     // Kraken finds the real lines. Nothing is drawn by guesswork.
+  if(state.curPage<0){toast('Open a page first');return;}
+  state.selModel=MODELS.find(m=>m.engine==='backend')||state.selModel;return runOCR();
 }
 function clearBoxes(){pushUndo();state.boxes=[];state.lines=[];renderAll();bump();}
 
@@ -793,7 +773,7 @@ async function runOCR(){
   if(state.curPage<0){toast('Load an image first');return;}
   const md=state.selModel;
   if(md.engine==='backend'){return runBackendHTR(md);}
-  if(typeof Tesseract==='undefined'){toast('Tesseract.js not loaded — needs internet on first run. Falling back to demo segmentation.');demoFill();return;}
+  if(typeof Tesseract==='undefined'){toast('Tesseract.js not loaded — needs internet on first run. Choose Kraken instead');return;}
   startScan('Loading model ('+md.tlang+')…');
   try{
     if(!worker||worker.__lang!==md.tlang){
@@ -810,8 +790,7 @@ async function runOCR(){
   }catch(err){
     console.error(err);stopScan();
     $('ocrStatus').textContent='OCR engine: error';
-    toast('OCR failed ('+(err.message||err)+'). Using heuristic segmentation.');
-    demoFill();
+    toast('OCR failed ('+(err.message||err)+'). The page was left as it is');
   }
 }
 function collectWords(data){
@@ -850,17 +829,6 @@ function ingestOCR(data){
   }
   renderAll();bump();
 }
-function demoFill(){
-  const p=state.pages[state.curPage];
-  const demo=(p&&p._demoLines)||['בְּרֵאשִׁית בָּרָא אֱלֹהִים','אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ','וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ','וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם','וְרוּחַ אֱלֹהִים מְרַחֶפֶת'];
-  startScan('Heuristic recognition…');
-  setTimeout(()=>{
-    pushUndo();state.boxes=state.boxes.filter(b=>b.type==='region');state.lines=[];
-    const top=state.natH*0.1,step=(state.natH*0.8)/demo.length;
-    demo.forEach((t,i)=>{const id='d'+i;state.boxes.push({x:state.natW*0.08,y:top+i*step,w:state.natW*0.84,h:step*0.7,type:'line',text:t,conf:null,id});state.lines.push({box:id,text:t,conf:null});});
-    renderAll();stopScan();bump();toast('Filled '+demo.length+' demo lines');
-  },1500);
-}
 async function pictureFor(p){
   if(!p)return {};
   if(p.sc)return {image_data:await asData(p.url)};
@@ -873,9 +841,9 @@ async function runBackendHTR(md){
   const p=state.pages[state.curPage];
   const r=await tryBackend('/htr/kraken/run',{method:'POST',body:JSON.stringify(await pictureFor(p)),timeout:400000});
   stopScan();
-  if(!r){toast('Kraken needs the API and a sign-in. Using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
+  if(!r){toast('Kraken did not answer. Sign in, and see that Masorah is running. The page was left as it is');return;}
   const d=await r.json();
-  if(!d.found){toast('Kraken: '+(d.reason||'not available')+' — using Tesseract instead.');state.selModel=MODELS[0];runOCR();return;}
+  if(!d.found){toast('Kraken: '+(d.reason||'not available'));return;}
   pushUndo();
   state.boxes=state.boxes.filter(b=>b.type==='region');state.lines=[];
   if(d.lines&&d.lines.length&&d.size){
@@ -1110,9 +1078,43 @@ buildAIMenu();renderAll();probe();setInterval(probe,9000);
 $('saveStem')&&$('saveStem').addEventListener('input',updateSaveHint);
 trySilentRecall(state.savePath).then(h=>{if(h){state.fsDirHandle=h;updateSaveHint();}});
 </script>
+<dialog id="cxD" style="border:1px solid var(--gold);border-radius:10px;padding:18px 20px;width:min(620px,94vw);margin:auto;font:1.05rem/1.5 'EB Garamond',serif"><h3 style="margin-bottom:10px">Choose a page</h3><input type="search" id="cxF" placeholder="Name or shelfmark" aria-label="Name or shelfmark" style="width:100%;padding:8px 10px;font:inherit;border:1px solid var(--bdr);border-radius:7px"><select id="cxW" size="9" aria-label="Manuscript" style="width:100%;margin:9px 0;font:inherit"></select><select id="cxP" aria-label="Page" style="width:100%;font:inherit;padding:6px"></select><p id="cxS" role="status" style="min-height:1.5em;margin:8px 0;color:var(--ink3)"></p><p style="display:flex;gap:9px"><button class="ab-btn primary" id="cxO">Open this page</button><button class="ab-btn" id="cxN">Ask Juri to read this manuscript next</button><button class="ab-btn" onclick="cxD.close()">Close</button></p></dialog>
 <script>
-/* a page sent from the Scriptorium: transcriber.html?w=Sassoon&id=color_0383 */
-(async function(){const q=new URLSearchParams(location.search),w=q.get('w'),id=q.get('id');if(!w||!id)return;const url='http://localhost:8000/api/v1/scriptorium/image?width=2800&w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id);state.pages.push({name:w+' '+id,rel:w+' '+id,url,sc:true,boxes:[],lines:[],kvp:[]});$('pageTotal').textContent=state.pages.length;$('pageCount').textContent='('+state.pages.length+')';renderThumbs();await gotoPage(state.pages.length);})();
+/* Pages come from the Scriptorium with the lines Kraken has read. transcriber.html?w=Sassoon&id=color_0383 opens one directly. */
+const SC=(LOCAL_HOST()?'':'http://localhost:8000')+'/api/v1';function LOCAL_HOST(){return location.port==='8000';}
+async function sget(p){const r=await fetch(SC+p);const d=await r.json();if(!r.ok)throw new Error(d.detail||'Error '+r.status);return d;}
+async function spost(p,b){const r=await fetch(SC+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Error '+r.status);return d;}
+let CXL=[];
+async function pickCodex(){cxD.showModal();if(CXL.length)return;cxS.textContent='Loading the list';try{CXL=(await sget('/scriptorium/codices')).codices.filter(c=>c.pages||c.group==='open');cxS.textContent='';drawCx();}catch(e){cxS.textContent=e.message;}}
+function drawCx(){const f=cxF.value.trim().toLowerCase();cxW.innerHTML=CXL.filter(c=>!f||(c.name+' '+c.home).toLowerCase().includes(f)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${c.pages?` (${c.read} of ${c.pages} pages read)`:''}</option>`).join('');}
+cxF.oninput=drawCx;cxW.onchange=async()=>{cxP.innerHTML='';cxS.textContent='Loading the pages';try{const d=await sget('/scriptorium/pages?w='+encodeURIComponent(cxW.value));cxP.innerHTML=d.pages.map(p=>`<option value="${esc(p.id)}">${esc(p.id.replace(/_/g,' '))}${p.span.length?', '+p.span[0][0].replace(/\./g,' ').replace(/ (\d+)$/,':$1'):p.words?'':', not read yet'}</option>`).join('');cxS.textContent=d.pages.length+' pages';}catch(e){cxS.textContent=e.message;}};
+cxO.onclick=()=>{if(cxW.value&&cxP.value){cxD.close();openSc(cxW.value,cxP.value);}else cxS.textContent='Choose a manuscript and a page first';};
+cxN.onclick=async()=>{if(!cxW.value)return cxS.textContent='Choose a manuscript first';try{cxS.textContent=(await spost('/scriptorium/next',{w:cxW.value})).said;}catch(e){cxS.textContent=e.message;}};
+async function openSc(w,id){
+  const url=SC+'/scriptorium/image?width=2800&w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id);
+  state.pages.push({name:w.replace(/_/g,' ')+' '+id.replace(/_/g,' '),rel:w+' '+id,url,sc:{w,id},boxes:[],lines:[],kvp:[]});$('pageTotal').textContent=state.pages.length;$('pageCount').textContent='('+state.pages.length+')';renderThumbs();await gotoPage(state.pages.length);
+  history.replaceState(null,'','?w='+encodeURIComponent(w)+'&id='+encodeURIComponent(id));await scLines();
+}
+async function scLines(){
+  const p=state.pages[state.curPage],d=await sget('/scriptorium/page?w='+encodeURIComponent(p.sc.w)+'&id='+encodeURIComponent(p.sc.id)).catch(e=>{toast(e.message);return null;});if(!d)return false;
+  if(!d.size||!d.lines.length||d.rough){$('regionHd').textContent='Kraken has not read this page yet';return false;}
+  for(let i=0;i<60&&!state.natW;i++)await new Promise(r=>setTimeout(r,100));
+  const fx=state.natW/d.size[0],fy=state.natH/d.size[1];state.boxes=[];state.lines=[];
+  d.lines.forEach((l,i)=>{const id='sc'+i,b=l.box,c=(d.corrected||{})[i];state.boxes.push({x:b[0]*fx,y:b[1]*fy,w:(b[2]-b[0])*fx,h:(b[3]-b[1])*fy,type:'line',text:c||l.text,id});state.lines.push({box:id,text:c||l.text,conf:null,n:i,ok:false,done:!!c});});
+  renderAll();const k=Object.keys(d.corrected||{}).length;$('regionHd').textContent=d.lines.length+' lines read by Kraken'+(k?', '+k+' of them corrected by you':'')+'. Please check them against the image';return true;
+}
+const runFile=runOCR;runOCR=async function(){                      // a page from the Scriptorium is read by the same Kraken as everything else, on the graphics card when it is free
+  const p=state.pages[state.curPage];if(!p||!p.sc)return runFile();if(await scLines()){toast('These are the lines Kraken has already read');return;}
+  startScan('Kraken is reading this page');try{const r=await spost('/scriptorium/read',p.sc);stopScan();await scLines();toast('Kraken read '+r.lines+' lines in '+Math.round(r.seconds)+' seconds');}catch(e){stopScan();toast(e.message);}
+};
+async function toJuri(){
+  const p=state.pages[state.curPage];if(!p||!p.sc)return toast('Open the page with Choose a page, so that Juri knows which manuscript it is');const L=state.lines.filter(l=>l.n!=null&&l.ok&&l.text);
+  if(!L.length)return toast('Correct a line, or press the tick beside a line that is right');
+  try{const r=await spost('/scriptorium/correct',{...p.sc,lines:L.map(l=>({n:l.n,text:l.text}))});L.forEach(l=>{l.ok=false;l.done=true;});state.unsaved=0;$('unsavedN').textContent=0;renderLines();toast(r.saved+' lines saved. '+(r.teach?r.teach+' of them go into the next Ketos lesson':''));}catch(e){toast(e.message);}
+}
+async function juriNow(){try{const d=await sget('/juri');$('juriNow').innerHTML=(d.gpu?'<b>Graphics card:</b> '+esc(d.gpu.agent+', '+d.gpu.what):'<b>Graphics card:</b> free')+(d.problems.length?'<br><b>Needs attention:</b> '+esc(d.problems[0].text):'');}catch(e){$('juriNow').textContent='Juri cannot be reached. You can still correct and export.';}}
+juriNow();setInterval(juriNow,60000);
+(async function(){const q=new URLSearchParams(location.search),w=q.get('w'),id=q.get('id');if(w&&id)openSc(w,id);})();
 </script>
 <script src="shared-banner.js"></script>
 </body>

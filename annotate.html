@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <!-- UTIF.js for decoding TIFF manuscript scans in-browser (loads from CDN when online) -->
 <script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/openseadragon@4.1/build/openseadragon/openseadragon.min.js"></script>
+<script src="assets/lib/openseadragon.min.js"></script>
 <style>
 :root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--side-bg:#1a2530;--side2:#243240;--side3:#2e3c4e;--z-main:#f4d020;--z-parva:#90c8c8;--z-magna:#7ab8a8;--z-cant:#d8e090;--z-targ:#e8a0d0;--z-marg:#f0c8a0;--z-mark:#e8c080;--z-bright:#fff080}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -828,7 +828,7 @@ let _ovIds=[];
 let _activeThumbEl=null,_activeSubEl=null;  /* perf: avoid re-querying every thumb/sublist row on each page turn */
 
 const viewer=OpenSeadragon({
-  id:'osdReal',prefixUrl:'https://cdn.jsdelivr.net/npm/openseadragon@4.1/build/openseadragon/images/',
+  id:'osdReal',prefixUrl:'assets/lib/osd-images/',
   showNavigationControl:false,minZoomImageRatio:0.05,maxZoomPixelRatio:12,
   visibilityRatio:0.3,crossOriginPolicy:'Anonymous',springStiffness:9
 });

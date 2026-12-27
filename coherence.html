@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Masorah — Coherence (CBGM for the Tanakh)</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="assets/lib/xlsx.full.min.js"></script>
 <style>
 :root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -166,6 +166,7 @@ tbody tr:hover td{background:#fbf5e2}
 </div>
 
 <!-- ══════════════ TAB 1 — COHERENCE & TEXTUAL FLOW ══════════════ -->
+<div style="margin:12px 20px 0;padding:10px 16px;border:1px solid #e6a35a;border-radius:8px;background:#fff8ec;font:1.02rem/1.45 'EB Garamond',serif">These tables compare the text files in the witness folders. Eight of the files are copies of a modern edition and are marked so. A high agreement between them shows the edition, not the manuscripts, so do not quote it as coherence. The readings of the manuscripts themselves are in <a href="graph.html" style="color:#7a5c14">Graph</a> and in <a href="http://127.0.0.1:8080/ui#align/cbgm" style="color:#7a5c14">CBGM, step by step</a>.</div>
 <div class="wrap" id="tab-flow">
   <aside class="panel l">
     <div class="sec">
@@ -377,25 +378,25 @@ const WITNESSES=[
   {tier:'Tier 03',id:'03j_Codex_Great_Mahzor',code:'03j',name:'Codex Great Mahzor'},
   {tier:'Tier 03',id:'03k_Codex_Ezra',code:'03k',name:'Codex Ezra'},
   {tier:'Tier 03',id:'03l_Codex_Babylon',code:'03l',name:'Codex Babylon (Eastern recension)'},
-  {tier:'Tier 03',id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445)'},
-  {tier:'Tier 03',id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis'},
-  {tier:'Tier 03',id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets'},
+  {tier:'Tier 03',id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445) (copy of an edition)'},
+  {tier:'Tier 03',id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis (copy of an edition)'},
+  {tier:'Tier 03',id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets (copy of an edition)'},
   {tier:'Tier 03',id:'03p_Valmadonna_I',code:'03p',name:'Valmadonna I Pentateuch'},
   {tier:'Tier 03',id:'03q_Codex_Madrid_M1',code:'03q',name:'Codex Madrid M1'},
   {tier:'Tier 03',id:'03r_Erfurt_Codex_1',code:'03r',name:'Erfurt Codex 1'},
-  {tier:'Tier 03',id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus'},
+  {tier:'Tier 03',id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus (copy of an edition)'},
   {tier:'Tier 03',id:'03t_Yemenite_Taj',code:'03t',name:'Yemenite Taj'},
   {tier:'Tier 04',id:'04a_Huntington_148',code:'04a',name:'Huntington 148 Targum'},
-  {tier:'Tier 04',id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum'},
-  {tier:'Tier 04',id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum'},
+  {tier:'Tier 04',id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum (copy of an edition)'},
+  {tier:'Tier 04',id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum (copy of an edition)'},
   {tier:'Tier 04',id:'04d_MS_Madrid_116',code:'04d',name:'MS Madrid 116 Targum'},
   {tier:'Tier 04',id:'04e_Berliners_Onkelos',code:'04e',name:"Berliner's Onkelos Edition"},
   {tier:'Tier 05',id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot'},
   {tier:'Tier 05',id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (1517)'},
-  {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525)'},
+  {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525) (copy of an edition)'},
   {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Second Rabbinic Bible (1548)'},
   {tier:'Tier 05',id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)'},
-  {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591'},
+  {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591 (copy of an edition)'},
   {tier:'Tier 05',id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition'},
   {tier:'Tier 05',id:'05h_Lagarde_Jonathan_1872',code:'05h',name:'Lagarde Edition of Targum Jonathan'},
   {tier:'Tier 05',id:'05i_Sperber_Targum_1959',code:'05i',name:'Sperber Targum Edition'},

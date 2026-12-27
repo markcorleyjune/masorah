@@ -207,7 +207,7 @@ footer p{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace
 <section class="explorer">
   <div class="expl-card">
     <div class="expl-hd">
-      <div><h2>⌕ Manuscript Search</h2><p>Reference lookup, manuscript-to-manuscript comparison, and word/phrase search across the real per-verse corpus — modeled on masoretica.org's navigator, wired to this project's own live API and its own dark-gold design (not masoretica's).</p></div>
+      <div><h2>⌕ Manuscript Search</h2><p>Find the page of a verse, compare two manuscripts, or search for a word in the texts on file.</p></div>
       <div class="expl-actions" id="explCiteActs">
         <button onclick="explCite()">❝ Cite this page</button>
         <button onclick="explBibtex()">{ } BibTeX</button>
@@ -288,7 +288,7 @@ footer p{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace
 
 <section class="pagehead">
   <h1>Archives — Masorah Corpus</h1>
-  <p>Every witness node in the corpus — inscriptions, scrolls, codices, and printed editions — spanning c. 2400 BCE through the 2004 Biblia Hebraica Quinta. Filter by tier, form, or region, then open a witness directly in Annotate or Reader. Thumbnails are served live from the Digital Archive via the local API.</p>
+  <p>Every witness node in the corpus — inscriptions, scrolls, codices, and printed editions — spanning c. 2400 BCE through the 2004 Biblia Hebraica Quinta. Filter by tier, form or region, then open a witness in Annotate or in the Reader.</p>
 </section>
 
 <div class="wrap">
@@ -946,7 +946,7 @@ explInit();
 async function probeAPI(){const pill=document.getElementById('apiPill');if(!pill)return;try{const r=await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(r.ok){pill.className='pill live';pill.innerHTML='<span class="dot"></span> Active';return;}}catch(e){}pill.className='pill warn';pill.innerHTML='<span class="dot"></span> Offline';}
 probeAPI();setInterval(probeAPI,8000);
 </script>
-<script>window.MASORAH_BRAND_TARGET='index.html';</script>
+
 <script src="shared-banner.js"></script>
 </body>
 </html>

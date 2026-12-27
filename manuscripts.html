@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Manuscripts</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
+
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"><span class="pill" id="apiPill">Checking</span></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin-top:14px}.cards .card{margin:0;display:flex;flex-direction:column;gap:5px}.cards h2{font:600 1.16rem/1.25 'EB Garamond',serif}.cards .d{font:700 1.02rem 'EB Garamond',serif;color:var(--gold-dk)}
+.cta{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:9px}.tags{display:flex;flex-wrap:wrap;gap:5px}
+.bar input[type=search]{flex:1 1 260px;max-width:430px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chips .b{font:500 14px 'EB Garamond',serif;padding:4px 11px}
+#line{position:relative;height:74px;margin:18px 0 4px;border-bottom:2px solid var(--gold)}#line i{position:absolute;bottom:0;width:calc(100%/36 - 3px);background:var(--gold);opacity:.55;border-radius:3px 3px 0 0;cursor:pointer;min-height:0}#line i:hover,#line i.on{opacity:1}.yrs{display:flex;justify-content:space-between;font-size:.88rem;color:var(--ink3)}
+</style>
+<div class="bar"><div><input type="search" id="q" placeholder="Name, shelfmark, library or place" aria-label="Search manuscripts"><select id="home" aria-label="Library"><option value="">All libraries</option></select><select id="ord" aria-label="Order"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="name">By name</option></select><label class="lo"><input type="checkbox" id="here"> On this computer</label><b id="cnt"></b></div></div>
+<main class="wide"><h1 class="t">Manuscripts and printed Bibles</h1><p class="lead">Every witness this project can open. Choose one to see its pages in the Scriptorium. Images from other libraries come straight from the library, under its own licence.</p>
+<div id="line" aria-hidden="true"></div><div class="yrs" aria-hidden="true"><span id="y0"></span><span id="y1"></span></div>
+<div class="chips" id="chips"></div><div class="cards" id="cards"></div><p id="more" style="text-align:center;margin-top:18px"></p>
+<section class="sec"><h2>Where this list comes from</h2><p>Dates, places, shelfmarks and licences of the open manuscripts were collected with the help of the catalogue of <a href="https://www.masoretica.org/manuscripts">Masoretica</a> by Idan Dershowitz, and each entry links to the holding library. The witnesses on the project computer come from the project's own archive. A missing date is left empty.</p></section></main>
+<script src="assets/manuscripts.js"></script><script>
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+
+var ALL = window.MSS || [], TAG = {}, SPAN = null, SHOW = 60, ONLINE = false;
+var ORDER = ["Masoretic", "With Masorah", "11th century or earlier", "12th–15th centuries", "16th–18th centuries", "19th century or later", "Genizah fragments", "Babylonian vocalization", "Babylonian cantillation", "Ashkenazic", "Sephardic", "Yemenite", "Targum", "Samaritan", "Greek", "Early find", "Printed", "Version"];
+function year(y) { return y == null ? "" : y < 0 ? -y + " BCE" : y + " CE"; }
+function hit(x) {
+  var q = $("q").value.trim().toLowerCase(), t = [x.name, x.home, x.place, x.date, (x.tags || []).join(" "), x.what].join(" ").toLowerCase();
+  return q.split(/\s+/).every(function (w) { return t.indexOf(w) >= 0; }) && (!$("home").value || x.home === $("home").value) && (!$("here").checked || x.here) && Object.keys(TAG).every(function (k) { return x.tags.indexOf(k) >= 0; }) && (!SPAN || x.year != null && x.year >= SPAN[0] && x.year < SPAN[1]);
+}
+function draw() {
+  var L = ALL.filter(hit), o = $("ord").value;
+  L.sort(function (a, b) { return o === "name" ? a.name.localeCompare(b.name, "en", { numeric: true }) : (a.year == null) - (b.year == null) || (o === "old" ? 1 : -1) * ((a.year || 0) - (b.year || 0)); });
+  $("cnt").textContent = L.length + " of " + ALL.length;
+  $("cards").innerHTML = L.slice(0, SHOW).map(function (x) {
+    var state = !ONLINE ? "" : x.here ? (x.pages ? n(x.read) + " of " + n(x.pages) + " pages read by machine" : "In the archive, no page images yet") : x.open ? "Pages open from the library" : "Catalogue entry only";
+    return '<article class="card">' + (x.date ? '<span class="d">' + esc(x.date) + "</span>" : "") + "<h2>" + esc(x.name) + "</h2><p class=muted>" + esc([x.home, x.place].filter(Boolean).join(". ")) + "</p>" + (x.what ? "<p class=muted>" + esc(x.what) + "</p>" : "") + '<div class="tags">' + x.tags.slice(0, 4).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" + (state ? "<p>" + state + "</p>" : "") + (x.rights ? "<p class=muted>Images: " + esc(x.rights) + "</p>" : "") +
+      '<div class="cta">' + (x.open && ONLINE && !(x.here && !x.pages) ? '<a class="b p" href="scriptorium.html?w=' + encodeURIComponent(x.open) + '">Open pages</a>' : "") + (/^https?:/.test(x.library) ? '<a class="b" target="_blank" rel="noopener" href="' + esc(x.library) + '">Library</a>' : "") + (x.masoretica ? '<a class="b" target="_blank" rel="noopener" href="' + esc(x.masoretica) + '">Masoretica</a>' : "") + "</div></article>"; }).join("") || "<p>No manuscript fits all of these choices. Remove one to see more.</p>";
+  $("more").innerHTML = L.length > SHOW ? '<button class="b">Show ' + (L.length - SHOW) + " more</button>" : ""; if (L.length > SHOW) $("more").firstChild.onclick = function () { SHOW = 9999; draw(); };
+  document.querySelectorAll("#chips .b").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t in TAG); }); document.querySelectorAll("#line i").forEach(function (b) { b.classList.toggle("on", !!SPAN && +b.dataset.y === SPAN[0]); });
+}
+function set(L) {
+  ALL = L; var c = {}, h = {}; L.forEach(function (x) { (x.tags = x.tags || []).forEach(function (t) { c[t] = (c[t] || 0) + 1; }); if (x.home) h[x.home] = (h[x.home] || 0) + 1; });
+  var k = $("home").value; $("home").innerHTML = '<option value="">All libraries</option>' + Object.keys(h).sort().map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + " (" + h[x] + ")</option>"; }).join(""); $("home").value = k;
+  $("chips").innerHTML = ORDER.filter(function (t) { return c[t]; }).map(function (t) { return '<button class="b" data-t="' + t + '">' + t + " " + c[t] + "</button>"; }).join("");
+  $("chips").onclick = function (e) { var t = e.target.dataset.t; if (!t) return; if (t in TAG) delete TAG[t]; else TAG[t] = 1; SHOW = 60; draw(); };
+  var lo = 850, st = 25, N = 36, bins = Array(N).fill(0), early = 0; L.forEach(function (x) { if (x.year == null) return; var i = Math.floor((x.year - lo) / st); if (i < 0) early++; else if (i < N) bins[i]++; }); var m = Math.max.apply(0, bins);
+  $("line").innerHTML = bins.map(function (b, i) { return b ? '<i data-y="' + (lo + i * st) + '" style="left:' + i * 100 / N + "%;height:" + Math.max(6, b / m * 100) + '%" title="' + (lo + i * st) + " to " + (lo + i * st + st - 1) + ": " + b + '"></i>' : ""; }).join(""); $("y0").textContent = lo + " CE" + (early ? " (" + early + " older)" : ""); $("y1").textContent = lo + st * N + " CE";
+  $("line").onclick = function (e) { var y = e.target.dataset.y; if (y === undefined) return; SPAN = SPAN && SPAN[0] === +y ? null : [+y, +y + st]; draw(); }; draw();
+}
+["q", "home", "ord", "here"].forEach(function (i) { $(i).oninput = function () { SHOW = 60; draw(); }; });
+var P = new URLSearchParams(location.search); if (P.get("q")) $("q").value = P.get("q"); if (!LOCAL) document.querySelector(".lo").hidden = true; set(ALL);
+get("/catalog", 60000).then(function (d) { ONLINE = true; pill(true); set(d.manuscripts); }, function () { pill(false); });
+</script><script src="shared-banner.js"></script></body></html>

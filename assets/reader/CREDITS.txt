@@ -1,0 +1,3 @@
+Hebrew text: Miqra according to the Masorah, Hebrew Wikisource, CC BY-SA 4.0, https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94 , through https://github.com/bdenckla/MAM-basics . These files are shared under the same licence.
+Word-by-word English, transliteration and lexicon: STEPBible.org data (Tyndale House, Cambridge), CC BY 4.0, https://github.com/STEPBible/STEPBible-Data .
+Parsing codes and dictionary files: Open Scriptures, CC BY 4.0. Strong's, KJV 1769, JPS 1917 and the Septuagint text: public domain.

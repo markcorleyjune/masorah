@@ -6,8 +6,8 @@
 <title>Masorah — Map · Manuscript Geography</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <!-- Leaflet: real open-source tiled-map renderer (OpenStreetMap tiles) -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<script src="assets/leaflet/leaflet.js"></script>
 <style>
 :root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -36,7 +36,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r)}
 .logout:hover{color:var(--err)}
 
-.toolbar{display:flex;align-items:center;gap:12px;height:52px;padding:0 20px;background:var(--gold-bg);border-bottom:1px solid var(--bdr);flex-shrink:0;flex-wrap:wrap}
+.toolbar{display:flex;align-items:center;gap:7px 12px;min-height:52px;padding:7px 20px;background:var(--gold-bg);border-bottom:1px solid var(--bdr);flex-shrink:0;flex-wrap:wrap}
 .toolbar h2{font-family:'Cinzel',serif;font-size:14px;color:var(--ink2);white-space:nowrap}
 .tb-search{flex:0 0 220px;padding:6px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:12.5px;background:var(--paper)}
 .tb-search:focus{outline:none;border-color:var(--gold)}
@@ -325,7 +325,7 @@ initMap();buildChips();applyFilters();
 async function probeAPI(){const pill=document.getElementById('apiPill');if(!pill)return;try{const r=await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(r.ok){pill.className='pill live';pill.innerHTML='<span class="dot"></span> Active';return;}}catch(e){}pill.className='pill warn';pill.innerHTML='<span class="dot"></span> Offline';}
 probeAPI();setInterval(probeAPI,8000);
 </script>
-<script>window.MASORAH_BRAND_TARGET='index.html';</script>
+
 <script src="shared-banner.js"></script>
 </body>
 </html>

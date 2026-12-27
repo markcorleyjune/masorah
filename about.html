@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — About</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
+
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"><span class="pill" id="apiPill">Checking</span></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+
+.ab{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;align-items:start}.ab nav{position:sticky;top:calc(var(--head) + 18px);display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--gold);padding-left:12px}.ab nav a{padding:4px 0;text-decoration:none}.ab nav a:hover{text-decoration:underline}
+.ab p{max-width:74ch}.ab td:first-child{width:34%;font-weight:600}.ab section{padding:12px 0 20px}@media(max-width:820px){.ab{grid-template-columns:1fr;gap:10px}.ab nav{position:static;flex-flow:row wrap;gap:4px 14px;border:0;padding:0}}
+</style><main class="wrap"><h1 class="t">About Masorah</h1><div class="ab"><nav aria-label="On this page"><a href="#what">The project</a><a href="#people">People</a><a href="#method">How it works</a><a href="#trust">How far to trust it</a><a href="#sources">Sources</a><a href="#thanks">Acknowledgments</a><a href="#cite">How to cite</a><a href="#feedback">Feedback</a></nav><div>
+<section id="what"><p class="lead">Masorah compares witnesses of the Tanakh word by word, with the image of the page always one step away.</p><p>The baseline is the Second Rabbinic Bible, edited by Jacob ben Ḥayyim and printed by Daniel Bomberg in Venice, 1524 to 1525. Seven witnesses are being read and aligned word by word: the 1525 Bible, the Aleppo and Leningrad codices, Codex Sassoon 1053, the Cairo Codex of the Prophets, British Library Or 4445 and Firkovich B 17. Around them stand older and younger texts, from inscriptions and the Dead Sea Scrolls to printed editions.</p><p>The site belongs to a doctoral dissertation on the transmission of the Masoretic Text and the Dead Sea Scroll traditions.</p></section>
+<section id="people"><h2>People</h2><table><tbody><tr><td>Mark A. Corley Jr.</td><td>Principal researcher. PhD candidate, Semitistik, FAU Erlangen-Nürnberg</td></tr><tr><td>Prof. Lutz Edzard</td><td>Supervisor, FAU Erlangen-Nürnberg</td></tr><tr><td>Prof. Nachum Dershowitz</td><td>External supervisor, Tel Aviv University</td></tr></tbody></table></section>
+<section id="method"><h2>How it works</h2><h3>Reading</h3><p>Kraken finds the lines on a page image and reads the consonants. The reading model is trained further on lines from these manuscripts, and a new model is kept only if it reads pages it has never seen better than the old one.</p><h3>Aligning</h3><p>Each line is matched to its place in the Tanakh, then every word to its counterpart in the other witnesses. Letters that look alike, such as dalet and resh, count as a smaller difference than unlike letters.</p><h3>Checking</h3><p>Differences go to a person with the image beside them. A difference counts as a reading of the manuscript only after a person has confirmed it, or when a published edition or a Masoretic note already records it.</p><h3>Relating</h3><p>The comparison of witnesses follows the Coherence-Based Genealogical Method: agreements first, then a local stemma for each place of variation, and only then a direction between witnesses.</p></section>
+<section id="trust"><h2>How far to trust it</h2><p>Three kinds of text appear on this site, and each page names which one you see.</p><table><tbody><tr><td>Published text</td><td>An edition made by scholars, quoted with its source and licence</td></tr><tr><td>Machine reading</td><td>What Kraken read on the page. It contains errors. Do not quote it without looking at the image</td></tr><tr><td>Checked by a person</td><td>Compared with the image and confirmed</td></tr></tbody></table><p style="margin-top:10px">A missing witness stays missing. No text is filled in from another manuscript or from an edition.</p></section>
+<section id="sources"><h2>Sources</h2><table><tbody>
+<tr><td>Miqra according to the Masorah</td><td>Hebrew text with vowels, accents and notes on the codices, edited by Avi Kadish on Hebrew Wikisource, and in the form prepared by Ben Denckla. CC BY-SA</td></tr>
+<tr><td>Unicode/XML Leningrad Codex</td><td>Christopher V. Kimball, <a href="https://tanach.us">tanach.us</a>, from the Westminster Leningrad Codex</td></tr>
+<tr><td>STEPBible data</td><td>Word-by-word English, grammar and Hebrew lexicon. Tyndale House, Cambridge, <a href="https://www.stepbible.org">stepbible.org</a>. CC BY 4.0</td></tr>
+<tr><td>Dead Sea Scrolls</td><td>Transcriptions by Martin Abegg, in the data set of the ETCBC, Amsterdam. CC BY-NC 4.0</td></tr>
+<tr><td>Samaritan Pentateuch</td><td>Data set DT-UCPH/sp, University of Copenhagen. CC BY-NC</td></tr>
+<tr><td>Peshitta</td><td>Data set of the ETCBC, Amsterdam. CC BY-NC 4.0</td></tr>
+<tr><td>C. D. Ginsburg</td><td>Introduction to the Massoretico-Critical Edition of the Hebrew Bible, London 1897. Source of the quotations from the lost codices</td></tr>
+<tr><td>Catalogue of open manuscripts</td><td>Collected with the help of <a href="https://www.masoretica.org">Masoretica</a>, by Idan Dershowitz. Each entry links there and to the holding library</td></tr>
+<tr><td>Page images</td><td>From the holding libraries. Rights stay with them. The licence stands beside each manuscript</td></tr>
+<tr><td>English</td><td>King James Version, Jewish Publication Society 1917, and Webster's dictionary of 1828</td></tr>
+<tr><td>Fonts</td><td>Textia Or 9905 Reconstructed, SIL Open Font License 1.1. Masorah Sassoon, made for this project. <a href="fonts.html">See Fonts</a></td></tr></tbody></table></section>
+<section id="thanks"><h2>Acknowledgments</h2><p>This work stands on tools and data that others made and gave away.</p><table><tbody><tr><td>Kraken</td><td>Benjamin Kiessling and contributors. Line finding and text recognition</td></tr><tr><td>Hebrew reading models</td><td>The teams behind the BiblIA data set and the MiDRASH project</td></tr><tr><td>Passim</td><td>David A. Smith and contributors. Alignment of long texts</td></tr><tr><td>Coherence method</td><td>Gerd Mink and the Institut für Neutestamentliche Textforschung, Münster</td></tr><tr><td>Masoretica</td><td>Idan Dershowitz. Its open catalogue and fonts made several pages here possible</td></tr><tr><td>Libraries</td><td>All libraries that photograph their manuscripts and put the images online</td></tr></tbody></table></section>
+<section id="cite"><h2>How to cite</h2><div class="card"><p id="ct"></p><button class="b" id="cp">Copy</button></div><p>For a manuscript, cite the holding library and shelfmark first, then this site. The Reader and the Scriptorium give a finished citation for each passage and page.</p></section>
+<section id="feedback"><h2>Feedback</h2><p>Found a wrong reading, a broken page, or a better source? <a class="b" href="#" data-feedback>Send feedback</a></p></section></div></div></main>
+<script>
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+
+$("ct").textContent = "Corley, Mark A. Masorah: A Comparative Analysis of Tanakh Textual Variants and Embedded Masorah. masorah.io. Accessed " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".";
+$("cp").onclick = function () { navigator.clipboard.writeText($("ct").textContent).then(function () { $("cp").textContent = "Copied"; }); };
+get("/juri", 2500).then(function () { pill(true); }, function () { pill(false); });
+</script><script src="shared-banner.js"></script></body></html>
