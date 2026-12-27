@@ -1,0 +1,55 @@
+/* One navigation line for the Gateway and every masorah.io page. This file is the only list of pages:
+   shared-banner.js loads it on the site, and the Gateway page carries a copy that build.py puts there. */
+(function () {
+  "use strict";
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), G = "http://127.0.0.1:8080/ui#", S = location.port === "8000" || !LOCAL ? "" : "http://localhost:8000/static/";
+  // [label, address, [[label, address], ...]]   g: Gateway page   s: site page
+  var ITEMS = [
+    ["Juri", "g:juri"],
+    ["Word review", "g:words"], ["Characters", "g:chars"], ["Apparatus", "g:notes"],
+    ["Alignment", "g:align", [["Progress", "g:align/now"], ["Read the seven side by side", "g:align/read"], ["Review sheets", "g:align/sheets"], ["Findings", "g:align/breuer"], ["Family tree and copies", "g:align/more"]]],
+    ["Reader", "s:reader.html"], ["Scriptorium", "s:scriptorium.html"], ["Workbench", "s:workbench.html"],
+    ["Tools", "", [["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Paleography", "s:paleography.html"], ["Provenance", "s:provenance.html"], ["Coherence", "s:coherence.html"], ["Graph", "s:graph.html"], ["Analysis", "s:analysis.html"], ["Pipeline", "s:pipeline.html"], ["Chat", "s:chat.html"], ["Architecture", "s:architecture.html"]]],
+    ["AI Gateway", "g:gateway", [["Dashboard", "g:gateway/dash"], ["HITL and HOTL calls", "g:gateway/calls"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["Policies", "g:gateway/policies"], ["AI Registry", "g:registry"], ["Cost control", "g:cost"], ["Governance", "g:gov"]]],
+    ["Research", "g:hina"], ["Publish", "g:publish"]
+  ];
+  if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x[1].charAt(0) !== "g"; }).concat([["Publish", "s:publish.html"]]);
+  function url(a) { return a.charAt(0) === "g" ? G + a.slice(2) : S + a.slice(2); }
+  var css = '.mnav{display:flex;flex:1 1 0;min-width:0;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.mnav::-webkit-scrollbar{display:none}' +
+    '.mnav a,.mnav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:9px var(--np,10px) 7px;font:500 var(--nf,15.5px)/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:7px 7px 0 0}' +
+    '.mnav a:hover,.mnav button:hover,.mnav [aria-expanded=true]{background:#fff8e8;color:#7a5c14}.mnav .on{color:#7a5c14;border-bottom-color:#B8860B;font-weight:700}' +
+    '.mnav .ch::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}' +
+    '.mmenu{position:fixed;z-index:1000;background:#fff;border:1px solid #e2d3a6;border-top:2px solid #B8860B;border-radius:0 0 9px 9px;box-shadow:0 10px 26px rgba(90,65,10,.2);padding:6px;min-width:210px;max-height:80vh;overflow:auto;display:none}.mmenu.open{display:block}' +
+    '.mmenu a{display:block;padding:8px 12px;font:500 16px/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;border-radius:6px}.mmenu a:hover,.mmenu a:focus{background:#fff8e8;color:#7a5c14}.mmenu a.on{font-weight:700;color:#7a5c14}' +
+    '.banner-row{flex-wrap:nowrap!important}@media(max-width:760px){.banner-row .brand h1,.banner-row .brand p{display:none}}';
+  window.MasorahNav = function (host, here) {
+    if (!document.getElementById("mnav-css")) { var st = document.createElement("style"); st.id = "mnav-css"; st.textContent = css; document.head.appendChild(st); }
+    var bar = document.createElement("nav"); bar.className = "mnav"; bar.setAttribute("aria-label", "All pages"); var menu = document.createElement("div"); menu.className = "mmenu"; menu.id = "mmenu"; document.body.appendChild(menu); var openAt = -1, timer = 0;
+    ITEMS.forEach(function (x, i) {
+      var e = document.createElement(x[2] ? "button" : "a"); e.textContent = x[0]; e.dataset.i = i;
+      if (x[2]) { e.type = "button"; e.className = "ch"; e.setAttribute("aria-haspopup", "true"); e.setAttribute("aria-expanded", "false"); e.setAttribute("aria-controls", "mmenu"); e.onclick = function () { if (openAt === i && Date.now() - e._t > 250) shut(); else drop(i, e, true); }; }
+      else e.href = url(x[1]);
+      e.onmouseenter = function () { clearTimeout(timer); if (x[2] && matchMedia("(hover:hover)").matches) drop(i, e); else shut(); };
+      e.onmouseleave = later; bar.appendChild(e);
+    });
+    menu.onmouseenter = function () { clearTimeout(timer); }; menu.onmouseleave = later; menu.onclick = function () { shut(); };
+    function later() { clearTimeout(timer); timer = setTimeout(shut, 260); }
+    function shut() { openAt = -1; menu.classList.remove("open"); bar.querySelectorAll("[aria-expanded]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
+    function drop(i, e, focus) {
+      if (openAt !== i) { shut(); openAt = i; e._t = Date.now(); menu.innerHTML = ITEMS[i][2].map(function (y) { return '<a href="' + url(y[1]) + '"' + (y[1] === cur ? ' class="on" aria-current="page"' : "") + ">" + y[0] + "</a>"; }).join(""); var r = e.getBoundingClientRect(); menu.classList.add("open"); menu.style.top = r.bottom + "px"; menu.style.left = Math.max(6, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + "px"; e.setAttribute("aria-expanded", "true"); }
+      if (focus && e.matches(":focus-visible")) menu.querySelector("a").focus();
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); }); document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target) && !bar.contains(e.target)) shut(); }); bar.addEventListener("scroll", shut); addEventListener("scroll", shut, { passive: true });
+    host.replaceWith(bar); var cur = "";
+    function mark(a) {
+      cur = a || ""; var top = cur.split("/")[0];
+      bar.querySelectorAll("[data-i]").forEach(function (e) { var x = ITEMS[+e.dataset.i], on = x[1] === cur || x[1] === top || (x[2] || []).some(function (y) { return y[1] === cur; }); e.classList.toggle("on", on); if (on && !x[2]) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = e.offsetLeft - bar.clientWidth / 2 + e.offsetWidth / 2; });
+    }
+    function fit() {      // smaller type and spacing before anything has to scroll; never a second line
+      var sizes = [[15.5, 10], [15, 8], [14.5, 7], [14, 6], [13.5, 5]];
+      for (var i = 0; i < sizes.length; i++) { bar.style.setProperty("--nf", sizes[i][0] + "px"); bar.style.setProperty("--np", sizes[i][1] + "px"); if (bar.scrollWidth <= bar.clientWidth + 1) break; }
+      mark(cur);
+    }
+    addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); mark(here); fit(); setTimeout(fit, 400); return { mark: mark, fit: fit, element: bar };
+  };
+})();
