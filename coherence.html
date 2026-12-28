@@ -1,825 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Coherence (CBGM for the Tanakh)</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="assets/lib/xlsx.full.min.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Coherence</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
-/* ── banner (shared chrome, same as paleography.html/analysis.html) ── */
-.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 20px;flex-shrink:0;box-shadow:var(--shadow);z-index:200}
-.banner-row{display:flex;align-items:center;gap:14px;height:60px}
-.brand{display:flex;align-items:center;gap:11px;padding-right:14px;border-right:1px solid var(--bdr)}
-.brand-glyph{font-family:'Frank Ruhl Libre',serif;font-size:34px;color:var(--gold);line-height:1;text-shadow:1px 1px 0 #fff}
-.brand-text h1{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.1}
-.brand-text p{font-size:10px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
-.nav{display:flex;gap:1px;flex:1;overflow-x:auto}.nav::-webkit-scrollbar{height:0}
-.nav a{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;font-size:13px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:.14s;border:1px solid transparent}
-.nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}
-.nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:18px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600;border:1px solid var(--bdr);background:var(--paper)}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
-.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.user{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
-.user-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:12px}
-.user-n{font-size:12px;color:var(--ink2)}.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
-.logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 7px;border-radius:var(--r);font-family:inherit}.logout:hover{color:var(--err)}
-.status-cluster{display:flex;align-items:center;gap:9px;flex-shrink:0}
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"><span class="pill" id="apiPill">Checking</span></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+.libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
-/* ── sub-tab bar (Coherence & Textual Flow / Comparison of Witnesses / Find Relatives) ── */
-.subtabs{display:flex;gap:2px;background:var(--paper);border-bottom:1px solid var(--bdr);padding:0 20px;flex-shrink:0;overflow-x:auto}
-.subtab{display:flex;align-items:center;gap:8px;padding:12px 18px;font-family:'Cinzel',serif;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.14s;background:none;border-left:none;border-right:none;border-top:none}
-.subtab .ico{font-size:15px;color:var(--gold-dk)}
-.subtab:hover{color:var(--gold-dk);background:var(--gold-bg)}
-.subtab.active{color:var(--gold-dk);border-bottom-color:var(--gold);background:var(--gold-bg)}
-
-/* ── layout ── */
-.wrap{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
-.panel{overflow-y:auto;display:flex;flex-direction:column;background:var(--paper)}
-.panel.l{border-right:1px solid var(--bdr)}
-.center{overflow-y:auto;background:var(--cream);padding:18px}
-.sec{padding:14px 16px;border-bottom:1px solid var(--bdr)}
-.sec-h{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:10px}
-.fld{margin-bottom:11px}
-.fld label{display:block;font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.fld select,.fld input{width:100%;padding:8px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:13px;background:var(--gold-bg);color:var(--ink)}
-.fld select:focus,.fld input:focus{outline:none;border-color:var(--gold);background:#fff}
-.fld-row{display:flex;gap:8px}
-.fld-row .fld{flex:1}
-.btn{width:100%;padding:9px;border:1px solid var(--gold-dk);border-radius:var(--r);background:var(--gold);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--gold-lt)}
-.btn.ghost{background:var(--gold-bg);color:var(--gold-dk);border-color:var(--bdr)}.btn.ghost:hover{background:var(--gold-pale)}
-.navrow{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.navrow button{flex:0 0 auto;width:30px;height:30px;border:1px solid var(--bdr);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font-size:14px;cursor:pointer}
-.navrow button:hover{background:var(--gold-pale)}
-.navrow .navlabel{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink2);background:var(--gold-bg);border:1px solid var(--bdr);border-radius:var(--r);padding:7px 4px}
-.slider-row{display:flex;align-items:center;gap:8px}
-.slider-row input[type=range]{flex:1;accent-color:var(--gold)}
-.slider-row .sv{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-dk);width:26px;text-align:right}
-.chiprow{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.chip{font-size:10.5px;padding:4px 9px;border:1px solid var(--bdr);border-radius:12px;background:var(--gold-bg);color:var(--ink2);cursor:pointer;user-select:none}
-.chip.sel{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
-
-/* ── apparatus source toggle + file loader ── */
-.src-toggle{display:flex;border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
-.src-toggle button{flex:1;padding:7px 4px;border:none;background:var(--paper);color:var(--ink2);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;border-right:1px solid var(--bdr)}
-.src-toggle button:last-child{border-right:none}
-.src-toggle button.sel{background:var(--gold);color:#fff}
-.src-toggle button:not(.sel):hover{background:var(--gold-pale)}
-.filebox{border:1px dashed var(--bdr2);border-radius:var(--r);padding:10px;background:var(--gold-bg)}
-.filebox input[type=file]{width:100%;font-size:11px;margin-bottom:8px}
-.filebox .fstat{font-size:10.5px;color:var(--ink3);margin-top:6px;line-height:1.5}
-.tmpl-cols{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink3);background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r);padding:6px 8px;margin-top:8px;line-height:1.6;word-break:break-all}
-
-/* ── cards ── */
-.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);box-shadow:var(--shadow-sm);margin-bottom:18px;overflow:hidden}
-.card-h{padding:12px 16px;background:linear-gradient(180deg,var(--gold-bg),var(--paper));border-bottom:1px solid var(--bdr);font-family:'Cinzel',serif;font-size:14px;color:var(--gold-dk);font-weight:600;display:flex;align-items:center;gap:8px}
-.card-h .tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--gold);color:#fff;padding:2px 8px;border-radius:9px}
-.card-b{padding:16px}
-.real-note{font-size:11px;color:var(--ink4);font-style:italic;margin-top:8px;line-height:1.5}
-.warn-note{font-size:12.5px;color:var(--warn);padding:6px 0}
-.err-note{font-size:12.5px;color:var(--err);padding:6px 0}
-
-/* ── apparatus / reading groups ── */
-.rg-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bdr)}
-.rg-row:last-child{border-bottom:none}
-.rg-letter{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:13px}
-.rg-letter.b{background:#3f8ed0}.rg-letter.c{background:#3a9d6e}.rg-letter.d{background:#9a6cc4}.rg-letter.e{background:#c0394b}
-.rg-body{flex:1}
-.rg-text{font-family:'Frank Ruhl Libre',serif;font-size:19px;direction:rtl;color:var(--ink);margin-bottom:5px;line-height:1.5}
-.rg-wits{display:flex;flex-wrap:wrap;gap:5px}
-.rg-wit{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--gold-pale);border:1px solid var(--bdr);color:var(--ink2);padding:2px 7px;border-radius:9px;cursor:default}
-.rg-count{font-size:10.5px;color:var(--ink3);margin-left:6px}
-
-/* ── bubble graph (Coherence at Variant Passages) ── */
-#bubbleSvg{width:100%;height:220px;display:block}
-.bubble-lab{font-family:'Cinzel',serif;font-size:12px;fill:#fff;text-anchor:middle;font-weight:700}
-.bubble-sub{font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink3);text-anchor:middle}
-.bedge{stroke:#b8a878;stroke-width:1.6;fill:none}
-.belabel{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:#6a5a30;text-anchor:middle}
-
-/* ── attestations ranked list ── */
-.attest-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--bdr)}
-.attest-row:last-child{border-bottom:none}
-.attest-rank{flex:0 0 22px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);text-align:right}
-.attest-code{flex:0 0 46px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gold-dk)}
-.attest-name{flex:1;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agree-bar{flex:0 0 160px;height:16px;border-radius:8px;background:var(--bdr2);overflow:hidden}
-.agree-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:9px;font-weight:700}
-.attest-n{flex:0 0 90px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);text-align:right}
-
-/* ── comparison table ── */
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{text-align:center;padding:7px 8px;border-bottom:1px solid var(--bdr)}
-th{font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);background:var(--gold-bg);cursor:pointer;user-select:none}
-th:hover{color:var(--gold-dk)}
-th:first-child,td:first-child{text-align:left}
-td.pct{font-family:'JetBrains Mono',monospace;font-weight:600}
-tr.tot td{background:var(--gold-pale);font-weight:700;border-top:2px solid var(--gold)}
-tbody tr:hover td{background:#fbf5e2}
-
-/* ── find-relatives hub/spoke svg ── */
-#relSvg{width:100%;height:auto;display:block}
-.hub-node circle{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 5px rgba(60,40,10,.25))}
-.hub-node text{font-family:'Cinzel',serif;font-size:11px;fill:#1a1208;text-anchor:middle;font-weight:600}
-.hub-edge{stroke:var(--gold);fill:none}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(26,18,8,.92);color:#fff;padding:9px 20px;border-radius:24px;font-size:13px;font-family:'JetBrains Mono',monospace;z-index:9999;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;bottom:36px}
+#g{width:100%;height:620px;display:block;border:1px solid var(--bdr);border-radius:var(--r2);background:var(--gold-bg);touch-action:none}#g line{stroke:#b8860b;cursor:pointer}#g line.on,#g line:hover{stroke:#7a2b12}#g text{font:600 14.5px 'EB Garamond',serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:#fffdf6;stroke-width:4px;pointer-events:none}#g text.pc{font:500 12px 'JetBrains Mono',monospace;fill:var(--ink2)}#g circle{fill:#7a5c14;stroke:#fff;stroke-width:3;cursor:grab}#g circle.p{fill:#1f5fa8}#g circle.s{fill:#8a3b12}#g circle.sel{stroke:#1a1208}#g circle.in{fill:#b9a26a;stroke-width:1.5}#g .yr{font:500 12.5px "EB Garamond",serif;fill:#6a5a30;stroke:none}#g .yl{stroke:#e2d3a6;stroke-dasharray:3 4;cursor:default}#g path.sm{fill:none;stroke:#7a2b12;stroke-width:2.2}#g rect.cb{fill:#d9b65c;cursor:pointer}#g rect.cb:hover,#g rect.cb.on{fill:#7a5c14}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:20px;align-items:start}@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}#g{height:440px}}
+.seg{display:inline-flex;border:1px solid var(--bdr);border-radius:8px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:var(--paper);padding:7px 12px;font:600 .86rem 'Cinzel',serif;color:var(--ink2);cursor:pointer}.seg button[aria-pressed=true]{background:var(--gold-dk);color:#fff}
+.mx{overflow:auto;max-height:640px;border:1px solid var(--bdr);border-radius:var(--r2)}.mx table{border-collapse:separate;border-spacing:2px;width:auto}.mx th{font:600 13px 'EB Garamond',serif;border:0;color:var(--ink);padding:4px 8px;white-space:nowrap;position:sticky;background:var(--paper)}.mx thead th{top:0;z-index:2;max-width:92px;white-space:normal;text-align:center;line-height:1.1}.mx tbody th{left:0;z-index:1;text-align:right}.mx thead th:first-child{left:0;z-index:3}.mx td{border:0;padding:0;text-align:center}.mx td button{border:0;border-radius:4px;width:62px;height:31px;font:500 12.5px 'JetBrains Mono',monospace;cursor:pointer;color:#1a1208}.mx td button:hover,.mx td button.on{outline:2px solid #7a2b12}.mx td.e{color:#c9b98a}
+.lv{display:grid;grid-template-columns:150px 1fr auto;gap:5px 12px;align-items:center;margin:8px 0}.lv i{display:block;height:12px;border-radius:0 4px 4px 0;background:#b8860b}.lv>div{background:#f4ecd6;border-radius:0 4px 4px 0}.lv span{font:500 13px 'JetBrains Mono',monospace}
+#bell{width:100%;height:330px;display:block}#bell rect{fill:#d9b65c}#bell rect:hover{fill:#b8860b}#bell path.n{fill:none;stroke:#1f5fa8;stroke-width:2}#bell .ax{stroke:#d9c998}#bell text{font:500 13px 'EB Garamond',serif;fill:var(--ink2)}#bell .me{stroke:#7a2b12;stroke-width:2}#bell .me+text{fill:#7a2b12;font-weight:700}
+.dk{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:7px 0;border-bottom:1px solid #f0e7cc;cursor:pointer;width:100%;text-align:left;background:none;border-width:0 0 1px;font:inherit;color:inherit}.dk[aria-pressed=true]{background:var(--gold-pale)}.dk .muted{grid-column:2/4}
+.tip{position:fixed;z-index:300;background:#fffdf6;border:1px solid var(--gold);border-radius:7px;padding:7px 11px;box-shadow:0 6px 18px rgba(60,40,5,.25);pointer-events:none;display:none;max-width:320px;font-size:.95rem}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
 </style>
-</head>
-<body>
-<header class="banner">
-  <div class="banner-row">
-    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer"><div class="brand-glyph">מ</div><div class="brand-text"><h1>Masorah</h1><p>Coherence · CBGM for the Tanakh</p></div></div>
-    <nav class="nav">
-      <a href="architecture.html">⧉ Arch</a>
-      <a href="transcriber.html">✍ Transcriber</a>
-      <a href="pipeline.html">⫯ Pipeline</a>
-      <a href="annotate.html">▤ Annotate</a>
-      <a href="provenance.html">⟳ Provenance</a>
-      <a href="paleography.html">◉ Paleography</a>
-      <a class="active" href="coherence.html">⋔ Coherence</a>
-      <a href="analysis.html">∿ Analysis</a>
-      <a href="chat.html">◍ Chat</a>
-      <a href="graph.html">⌬ Graph</a>
-      <a href="reader.html">▦ Reader</a>
-      <a href="publish.html">⥤ Publish</a>
-    </nav>
-    <div class="status-cluster">
-      <span class="pill warn" id="apiPill"><span class="dot"></span> Offline</span>
-      <div class="user"><div class="user-av">M</div><span class="user-n">Mark Corley</span><span class="user-lvl">L4</span></div>
-      <button class="logout" onclick="masorahLogout()">Logout</button>
-    </div>
-  </div>
-</header>
-
-<div class="subtabs">
-  <button class="subtab active" data-tab="flow" onclick="showTab('flow',this)"><span class="ico">⋔</span> Coherence &amp; Textual Flow</button>
-  <button class="subtab" data-tab="cmp" onclick="showTab('cmp',this)"><span class="ico">⇄</span> Comparison of Witnesses</button>
-  <button class="subtab" data-tab="rel" onclick="showTab('rel',this)"><span class="ico">⌖</span> Find Relatives</button>
-</div>
-
-<!-- ══════════════ TAB 1 — COHERENCE & TEXTUAL FLOW ══════════════ -->
-<div style="margin:12px 20px 0;padding:10px 16px;border:1px solid #e6a35a;border-radius:8px;background:#fff8ec;font:1.02rem/1.45 'EB Garamond',serif">These tables compare the text files in the witness folders. Eight of the files are copies of a modern edition and are marked so. A high agreement between them shows the edition, not the manuscripts, so do not quote it as coherence. The readings of the manuscripts themselves are in <a href="graph.html" style="color:#7a5c14">Graph</a> and in <a href="http://127.0.0.1:8080/ui#align/cbgm" style="color:#7a5c14">CBGM, step by step</a>.</div>
-<div class="wrap" id="tab-flow">
-  <aside class="panel l">
-    <div class="sec">
-      <div class="sec-h">Verse Address</div>
-      <div class="fld"><label>Book</label><select id="fBook" onchange="reloadAddress()"></select></div>
-      <div class="fld-row">
-        <div class="fld"><label>Chapter</label><input id="fChapter" type="number" min="1" value="1" onchange="reloadAddress()"></div>
-        <div class="fld"><label>Verse</label><input id="fVerse" type="number" min="1" value="1" onchange="reloadAddress()"></div>
-      </div>
-      <div class="navrow">
-        <button onclick="stepVerse(-1)" title="Previous verse">‹</button>
-        <div class="navlabel" id="fNavLabel">— : —</div>
-        <button onclick="stepVerse(1)" title="Next verse">›</button>
-      </div>
-      <div class="fld"><label>Tiers scanned</label>
-        <div class="chiprow" id="fTiers"></div>
-      </div>
-      <button class="btn" onclick="reloadAddress()">▶ Load Apparatus</button>
-    </div>
-    <div class="sec">
-      <div class="sec-h">Apparatus Source</div>
-      <div class="src-toggle">
-        <button class="sel" id="srcBtnLive" onclick="setApparatusSource('live')">⟲ Live Corpus API</button>
-        <button id="srcBtnFile" onclick="setApparatusSource('file')">⌘ Load File</button>
-      </div>
-      <div class="real-note" id="liveSrcNote" style="margin:0 0 6px">Reads real per-verse XML at runtime from 02_Forensic_Nodes via main_api.py (Launch_Masorah.bat must be running).</div>
-      <div class="filebox" id="fileSrcBox" style="display:none">
-        <input type="file" id="apFileInput" accept=".xlsx,.xls,.csv" onchange="handleApparatusFile(event)">
-        <button class="btn ghost" style="margin-top:2px" onclick="downloadApparatusTemplate()">⤓ Download Blank Template (CSV)</button>
-        <div class="fstat" id="apFileStat">No file loaded yet — download the template above, fill it in (Excel or any spreadsheet app), then load it here.</div>
-        <div class="tmpl-cols">Columns: <b>Book, Chapter, Verse, Witness_Code, Witness_Name, Reading_Text, Group</b><br>· Book/Chapter/Verse select the address (same fields as above).<br>· Group is optional — leave blank to auto-group rows with identical Reading_Text.</div>
-      </div>
-    </div>
-    <div class="sec" style="flex:1">
-      <div class="sec-h">About This Method</div>
-      <p style="font-size:11.5px;color:var(--ink3);line-height:1.6">Live mode groups every real witness with per-verse XML at this address by an exact (sha-256) checksum of its transcribed text — the same real-data method as the BCV Constraint Model in Analysis. File mode groups whatever rows you loaded, the same way. Either way, no editorial priority of readings is asserted; this is a cross-check of the Masoretic apparatus, not a fabricated stemma.</p>
-    </div>
-  </aside>
-  <div class="center">
-    <div class="card">
-      <div class="card-h">⌗ Apparatus <span class="tag" id="fBcvTag">—</span></div>
-      <div class="card-b" id="apparatusBody"><p style="color:var(--ink3);font-size:13px">Choose a Book / Chapter / Verse on the left and press <b>Load Apparatus</b>.</p></div>
-    </div>
-    <div class="card">
-      <div class="card-h">⌬ Coherence at Variant Passages <span class="tag">reading clusters</span></div>
-      <div class="card-b" id="bubbleWrap"><p style="color:var(--ink3);font-size:13px">Load a verse to see how witnesses cluster by reading.</p></div>
-    </div>
-    <div class="card">
-      <div class="card-h">☖ Coherence in Attestations <span class="tag" id="attestTag">—</span></div>
-      <div class="card-b">
-        <div class="chiprow" id="attestGroupPicker" style="margin-bottom:10px"></div>
-        <div id="attestBody"><p style="color:var(--ink3);font-size:13px">Load a verse, then pick a reading group above to rank its supporting witnesses by real whole-corpus textual agreement.</p></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════ TAB 2 — COMPARISON OF WITNESSES ══════════════ -->
-<div class="wrap" id="tab-cmp" style="display:none">
-  <aside class="panel l">
-    <div class="sec">
-      <div class="sec-h">Compare</div>
-      <div class="fld"><label>Witness 1</label><select id="cA"></select></div>
-      <div class="fld"><label>Witness 2</label><select id="cB"></select></div>
-      <div class="fld"><label>Book</label><select id="cBook"></select></div>
-      <button class="btn" onclick="runCompareChapters()">▶ Go</button>
-      <button class="btn ghost" style="margin-top:8px" onclick="exportCompareChaptersCSV()">⤓ Export CSV</button>
-    </div>
-    <div class="sec" style="flex:1">
-      <div class="sec-h">Columns</div>
-      <p style="font-size:11.5px;color:var(--ink3);line-height:1.6">Real, per-chapter counts from the corpus's actual per-verse XML — the Tanakh equivalent of the CBGM's witness-comparison table. <b>Eq</b> = exact match once cantillation/vowel points are stripped; <b>Uncl</b> = neither witness has real "Extant" text for that verse.</p>
-    </div>
-  </aside>
-  <div class="center">
-    <div class="card">
-      <div class="card-h">⇄ Comparison of Witnesses <span class="tag" id="cmpTag">—</span></div>
-      <div class="card-b" style="padding:0;overflow-x:auto" id="cmpTableWrap">
-        <p style="padding:16px;color:var(--ink3);font-size:13px">Pick two witnesses and a book on the left, then press <b>Go</b>.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════ TAB 3 — FIND RELATIVES ══════════════ -->
-<div class="wrap" id="tab-rel" style="display:none">
-  <aside class="panel l">
-    <div class="sec">
-      <div class="sec-h">Find Relatives</div>
-      <div class="fld"><label>Witness</label><select id="rWit"></select></div>
-      <div class="fld"><label>Book</label><select id="rBook"></select></div>
-      <div class="fld"><label>Connectivity (max results)</label>
-        <div class="slider-row"><input type="range" id="rConn" min="3" max="30" value="10" oninput="document.getElementById('rConnV').textContent=this.value"><span class="sv" id="rConnV">10</span></div>
-      </div>
-      <div class="fld"><label>Min. verses in common</label><input id="rMinBoth" type="number" min="1" value="5"></div>
-      <button class="btn" onclick="runFindRelatives()">▶ Search</button>
-      <button class="btn ghost" style="margin-top:8px" onclick="exportRelativesCSV()">⤓ Export CSV</button>
-    </div>
-  </aside>
-  <div class="center">
-    <div class="card">
-      <div class="card-h">⌖ Manuscripts Related to <span class="tag" id="relTag">—</span></div>
-      <div class="card-b">
-        <div id="relSvgWrap"></div>
-        <div id="relListBody"><p style="color:var(--ink3);font-size:13px">Pick a witness and a book on the left, then press <b>Search</b>.</p></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<div class="bar"><div><label>Layer <select id="ly"><option value="">Consonants</option><option value="vowels">Vowels</option><option value="accents">Cantillation</option><option value="parva">Masorah parva</option><option value="magna">Masorah magna</option></select></label><label>Book <select id="bk"></select></label><label>Chapter <select id="ch"></select></label><label>Verse <select id="vs"></select></label><div class="seg" id="lv" role="group" aria-label="Level"></div><label>Show <select id="wh"><option value="m">Codices and prints</option><option value="s">Scrolls beside the great codices</option><option value="a">All witnesses</option></select></label><label>With at least <select id="mn"><option>1</option><option>20</option><option selected>100</option><option>500</option><option>2000</option></select> words in common</label></div></div>
+<main class="wide"><h1 class="t">Coherence</h1><p class="lead" id="lead">How far any two witnesses agree, in letters, words, phrases and verses, in vowels, cantillation and Masorah. Choose a book, a chapter or a single verse.</p><p class="muted" id="st" aria-live="polite">Loading…</p>
+<div class="seg" id="vw" role="group" aria-label="Kind of graph" style="margin:4px 0 12px"><button data-v="net">Network</button><button data-v="tree">Stemma tree</button><button data-v="flow">Flow through time</button><button data-v="line">Along the Bible</button></div>
+<div class="two"><div><svg id="g" role="img" aria-label="Agreement between the witnesses as a moving graph"></svg><p id="gn" class="muted" style="margin-top:8px"></p><p class="key" style="margin-top:9px"><span><i style="background:#7a5c14"></i>Codex</span><span><i style="background:#1f5fa8"></i>Printed Bible</span><span><i style="background:#8a3b12"></i>Scroll, or older than 500 CE</span><span id="kx"><i style="background:#b9a26a"></i>Branching point</span><button class="b" id="mv" aria-pressed="true">Pause</button><button class="b" id="sh">Shake</button></p></div><div class="card" id="side"><h2>Choose a line</h2><p style="margin-top:8px">Each line joins two witnesses. The number is their agreement at the chosen level. Every witness is joined to the three it agrees with most, so the graph stays readable. The table below has all pairs.</p></div></div>
+<section class="sec"><h2>All pairs in percent</h2><p class="muted">Darker means closer. Choose a field to open the pair.</p><div class="mx" id="mx"></div></section>
+<section class="sec" id="bs"><h2>Bell curve</h2><p id="bt">Choose a pair to see how its agreement spreads over the chapters.</p><svg id="bell" role="img" aria-label="Spread of the agreement over the chapters"></svg><p class="muted" id="bn"></p></section>
+<section class="sec" id="ds" hidden><h2 id="dh"></h2><p>The sorts of difference follow the history of Hebrew and Aramaic: spelling grew fuller and shrank again, endings changed, throat sounds fell together, scribes mixed up letters that look alike. Each sort weighs differently when you ask who copied whom.</p><div class="two" style="margin-top:12px"><div style="overflow:auto"><table><thead><tr><th>Place</th><th id="ha"></th><th id="hb"></th><th>Sort</th></tr></thead><tbody id="tb"></tbody></table></div><div class="card" id="kd"></div></div></section>
+<section class="sec"><h2>How the numbers are made</h2><p><b>Words, weighed:</b> like words, but every difference of a codex read by machine counts only as much as it is likely to be real. The program learned that from the Leningrad Codex. The page opens with it. It is an estimate and may be a little too high, because a real reading that stands in one codex alone looks like a misreading. <b>Letters:</b> letters in the same order in both words, out of the longer word. <b>Words:</b> all letters the same. <b>Words without vav and yod:</b> the same after full and short spelling is set aside. <b>Phrases:</b> the words up to a strong accent, compared only where both witnesses have every word. <b>Verses:</b> the same for whole verses.</p><p><b>What is left out.</b> Letters a scholar has reconstructed in a scroll, words the machine probably misread, and words run together. Words of a witness that have no partner in the standard text are left out too, so a text with many additions looks a little closer than it is.</p><p><b>Read by machine or edited?</b> Aleppo, Leningrad, the scrolls and the Samaritan Pentateuch come from published transcriptions. Sassoon, the 1525 Bible, Or 4445, Cairo and Petersburg are read by Kraken. Part of their distance is the machine's error, so on all levels except the weighed one their true agreement is higher than shown. Agreement is not descent. Descent is the next step, the <a href="http://127.0.0.1:8080/ui#align/cbgm">CBGM</a>.</p><p class="muted">Scrolls: Martin Abegg's transcriptions in the ETCBC <a href="https://github.com/ETCBC/dss" target="_blank" rel="noopener">dss</a> data, opened with <a href="https://annotation.github.io/text-fabric/tf/fabric.html" target="_blank" rel="noopener">Text-Fabric</a>, CC BY-NC 4.0. The idea of coherence comes from the <a href="https://ntg.uni-muenster.de/acts/ph4/" target="_blank" rel="noopener">CBGM of the INTF Münster</a>. The earlier page is <a href="coherence-classic.html">here</a>.</p></section></main><div class="tip" id="tip"></div>
 <script>
-/* ── Shared session guard (Masorah unified auth) ── */
-(function(){
-  const raw=sessionStorage.getItem('masorah_user');
-  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
-  if(raw){
-    try{
-      const u=JSON.parse(raw);
-      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
-      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
-      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    }catch(e){}
-  }
-})();
-function masorahLogout(){
-  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
-  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
-  location.href='login.html?logout=true';
-}
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
+};
+Gold.style();
 
-const API_BASE='http://localhost:8000';
-
-/* ── Shared fetch helper with a generous timeout and an honest error kind.
-   Several corpus endpoints (constraint-model, find-relatives especially)
-   parse EVERY real per-witness XML on their first touch after the server
-   starts — some of those files are 15-45MB (Sassoon 1053 alone is ~43MB)
-   — so a cold first request across the whole corpus can genuinely take
-   over a minute even though the API is reachable and working correctly.
-   A short client-side timeout used to misreport that as "unreachable";
-   this distinguishes timeout / HTTP error / real network failure so the
-   message on screen matches what actually happened. Every subsequent
-   request for an already-touched witness is served from main_api.py's
-   in-memory cache and returns in well under a second. ── */
-async function fetchJSON(url, timeoutMs){
-  let r;
-  try{
-    r = await fetch(url, {signal:AbortSignal.timeout(timeoutMs), cache:'no-store'});
-  }catch(e){
-    const err = new Error(e && e.name==='TimeoutError' || e && e.name==='AbortError'
-      ? `Timed out after ${Math.round(timeoutMs/1000)}s waiting for the Corpus API.`
-      : 'Corpus API unreachable (network error).');
-    err.kind = (e && (e.name==='TimeoutError'||e.name==='AbortError')) ? 'timeout' : 'network';
-    throw err;
-  }
-  let body=null;
-  try{ body = await r.json(); }catch(e){ /* non-JSON body, handled below */ }
-  if(!r.ok){
-    const err = new Error((body && (body.detail||body.reason)) ? String(body.detail||body.reason) : `Corpus API returned HTTP ${r.status}.`);
-    err.kind = 'http'; err.status = r.status;
-    throw err;
-  }
-  if(body===null){
-    const err = new Error('Corpus API returned a non-JSON response.');
-    err.kind = 'http';
-    throw err;
-  }
-  return body;
+var D = null, PR = null, Q = new URLSearchParams(location.search), SC = Q.get("scope") || "all", LV = Q.get("level") || "e", LY = Q.get("layer") || "", VW = Q.get("view") || "net", LAY = null, TR = null, FX = null, HOME = {}, SEL = Q.get("a") && Q.get("b") ? [Q.get("a"), Q.get("b")] : null, KIND = "", CHS = {}, WT = {}, svg = $("g"), POS = {}, VEL = {}, L = [], DOT = {}, HEAT = 1, RUN = !matchMedia("(prefers-reduced-motion: reduce)").matches, dr = null, LN = { e: "Words, weighed", c: "Letters", w: "Words", k: "Without vav, yod", p: "Phrases", v: "Verses" };
+var BIG = ["MG1525", "Aleppo", "Leningrad", "Sassoon", "Or4445", "Cairo", "Petersburg", "02h"], SM = { MG1525: "1525 Principia", Or4445: "Or 4445", Sassoon: "Sassoon 1053", Cairo: "Cairo Prophets", Petersburg: "Petersburg 916", Aleppo: "Aleppo", Leningrad: "Leningrad", "02h": "Samaritan", "02c": "Nash", "02f": "En-Gedi" };
+$("lv").innerHTML = Object.keys(LN).map(function (k) { return '<button data-l="' + k + '">' + LN[k] + "</button>"; }).join("");
+function nm(i) { return SM[i] || (WT[i] ? WT[i].name.replace(/^Cave \d+, /, "").replace(/^Great Isaiah Scroll, /, "") : i); }
+function pct(x) { return x[1] ? 100 * x[0] / x[1] : null; } function f1(x) { return x == null ? "–" : x > 99.94 && x < 100 ? x.toFixed(2) : x.toFixed(1); }
+function url() { history.replaceState(null, "", "?scope=" + SC + "&level=" + (LY ? "e" : LV) + (LY ? "&layer=" + LY : "") + (VW !== "net" ? "&view=" + VW : "") + (SEL ? "&a=" + SEL[0] + "&b=" + SEL[1] : "")); }
+function where() { var p = SC.split("."); return SC === "all" ? "the whole Tanakh" : (BN[p[0]] || p[0]) + (p[1] ? " " + p[1] : "") + (p[2] ? ":" + p[2] : ""); }
+function old(w) { return w.sort === "scroll" || w.year < 500; }
+function shown() { if (LY) return D.witnesses; var m = $("wh").value; return D.witnesses.filter(function (w) { return m === "a" || (m === "m" ? !old(w) : old(w) || BIG.indexOf(w.id) >= 0); }); }
+function pairs() { if (LY) return D.pairs; var S = {}, mn = +$("mn").value; shown().forEach(function (w) { S[w.id] = 1; }); return D.pairs.filter(function (p) { return S[p.a] && S[p.b] && p.w[1] >= mn && p[LV][1] >= (LV === "p" || LV === "v" ? 1 : 1) && ($("wh").value !== "s" || BIG.indexOf(p.a) < 0 || BIG.indexOf(p.b) < 0 || BIG.indexOf(p.a) >= 0); }); }
+/* ---- choosing the passage */
+function selects() {
+  var p = SC.split("."); $("bk").value = SC === "all" ? "all" : p[0]; var n0 = CHS[p[0]] || 0; $("ch").innerHTML = '<option value="">All</option>' + Array.from({ length: n0 }, function (_, i) { return "<option>" + (i + 1) + "</option>"; }).join(""); $("ch").disabled = !n0; $("ch").value = p[1] || ""; $("vs").disabled = !p[1]; if (!p[1]) $("vs").innerHTML = '<option value="">All</option>'; else { var a = p[0] + "." + p[1], mx = LASTV[a]; $("vs").innerHTML = '<option value="">All</option>' + Array.from({ length: mx || 80 }, function (_, i) { return "<option>" + (i + 1) + "</option>"; }).join(""); $("vs").value = p[2] || ""; if (!mx) get("/reader/chapter?book=" + p[0] + "&ch=" + p[1] + "&texts=std").then(function (d) { LASTV[a] = d.verses.length; if (SC.indexOf(a) === 0) selects(); }).catch(function () {}); }
 }
-function apiErrorMessage(e, hint){
-  if(e && e.kind==='timeout') return `⚠ ${e.message} This usually means the API is warming up (parsing large per-witness XML for the first time since it started) — wait a bit and try again. ${hint||''}`;
-  if(e && e.kind==='http') return `⚠ ${e.message}`;
-  return `⚠ Corpus API unreachable — run Launch_Masorah.bat (reads real XML from 02_Forensic_Nodes), or switch to <b>Load File</b> above. ${hint||''}`;
+var LASTV = {};
+$("bk").onchange = function () { SC = this.value; load(); }; $("ch").onchange = function () { SC = $("bk").value + (this.value ? "." + this.value : ""); load(); }; $("vs").onchange = function () { SC = $("bk").value + "." + $("ch").value + (this.value ? "." + this.value : ""); load(); };
+$("lv").onclick = function (e) { if (!e.target.dataset.l || LY) return; LV = e.target.dataset.l; TR = null; draw(); if (SEL) open(SEL[0], SEL[1]); }; $("ly").onchange = function () { LY = this.value; SEL = null; POS = {}; VEL = {}; TR = null; LV = LY ? "x" : "e"; load(); }; $("vw").onclick = function (e) { if (!e.target.dataset.v) return; VW = e.target.dataset.v; POS = {}; VEL = {}; HEAT = 1; draw(); }; $("wh").onchange = $("mn").onchange = function () { TR = null; POS = {}; VEL = {}; HEAT = 1; draw(); };
+function load() {
+  url(); selects(); $("st").textContent = "Counting."; var my = SC; if (SC.split(".").length > 1 && +$("mn").value > 20) $("mn").value = SC.split(".").length > 2 ? "1" : "20"; if (SC === "all" && +$("mn").value < 100) $("mn").value = "100";
+  TR = null; $("ly").value = LY; ["bk", "ch", "vs", "wh", "mn"].forEach(function (i) { $(i).disabled = !!LY; }); $("lv").style.opacity = LY ? .35 : 1; if (LY) return layer();
+  return get("/coherence?scope=" + SC + "&level=" + LV, 90000).then(function (d) { if (my !== SC) return; D = d; WT = {}; d.witnesses.forEach(function (w) { WT[w.id] = w; }); HEAT = 1; draw(); if (SEL && WT[SEL[0]] && WT[SEL[1]]) open(SEL[0], SEL[1]); }).catch(function (e) { $("st").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; });
 }
-
-/* ── Real 43-witness corpus (same dataset as analysis.html / annotate.html —
-   the local 01_Computational_Lab/1. Digital Archive tree). Kept as an
-   independent copy here (same convention analysis.html already uses)
-   rather than a shared module, so this page has no load-order dependency
-   on any other page. ── */
-const WITNESSES=[
-  {tier:'Tier 01',id:'01a_Umm_el_Marra',code:'01a',name:'Umm el-Marra Cuneiform Tablet'},
-  {tier:'Tier 01',id:'01b_Wadi_el_Hol',code:'01b',name:'Wadi el-Hol Inscriptions'},
-  {tier:'Tier 01',id:'01c_Serabit_el_Khadim',code:'01c',name:'Serabit el-Khadim Inscriptions'},
-  {tier:'Tier 01',id:'01d_Proto_Canaanite',code:'01d',name:'Proto-Canaanite Inscriptions'},
-  {tier:'Tier 01',id:'01e_Gezer_Calendar',code:'01e',name:'Gezer Calendar'},
-  {tier:'Tier 01',id:'01f_Mesha_Stele',code:'01f',name:'Mesha Stele'},
-  {tier:'Tier 01',id:'01g_Ketef_Hinnom',code:'01g',name:'Ketef Hinnom Silver Scrolls'},
-  {tier:'Tier 02',id:'02a_DSS_General',code:'02a',name:'Dead Sea Scrolls (General)'},
-  {tier:'Tier 02',id:'02b_Great_Isaiah_Scroll',code:'02b',name:'Great Isaiah Scroll (1QIsaa)'},
-  {tier:'Tier 02',id:'02c_Nash_Papyrus',code:'02c',name:'Nash Papyrus'},
-  {tier:'Tier 02',id:'02d_Job_Targum',code:'02d',name:'Targum of Job (11QtgJob)'},
-  {tier:'Tier 02',id:'02e_Wadi_Murabbaat_Fragments',code:'02e',name:"Wadi Murabba'at Fragments"},
-  {tier:'Tier 02',id:'02f_En_Gedi_Scroll',code:'02f',name:'En-Gedi Leviticus Scroll'},
-  {tier:'Tier 02',id:'02g_Severus_Rubrics',code:'02g',name:'Severus Rubrics'},
-  {tier:'Tier 02',id:'02h_Samaritan_Pentateuch',code:'02h',name:'Samaritan Pentateuch'},
-  {tier:'Tier 02',id:'02i_Nahal_Hever_Fragments',code:'02i',name:'Nahal Hever Fragments'},
-  {tier:'Tier 02',id:'02j_Cairo_Genizah',code:'02j',name:'Cairo Genizah Fragments'},
-  {tier:'Tier 02',id:'02k_Syriac_Peshitta',code:'02k',name:'Syriac Peshitta'},
-  {tier:'Tier 03',id:'03a_Aleppo_Codex',code:'03a',name:'Aleppo Codex'},
-  {tier:'Tier 03',id:'03b_Leningrad_Codex',code:'03b',name:'Leningrad Codex'},
-  {tier:'Tier 03',id:'03c_Sassoon_1053',code:'03c',name:'Tanakh (MS Sassoon 1053)'},
-  {tier:'Tier 03',id:'03d_Codex_Muggeh',code:'03d',name:'Codex Muggeh'},
-  {tier:'Tier 03',id:'03e_Codex_Hilleli',code:'03e',name:'Codex Hilleli'},
-  {tier:'Tier 03',id:'03f_Codex_Sanbuki',code:'03f',name:'Codex Sanbuki'},
-  {tier:'Tier 03',id:'03g_Codex_Yerushalmi',code:'03g',name:'Codex Yerushalmi'},
-  {tier:'Tier 03',id:'03h_Codex_Jericho',code:'03h',name:'Codex Jericho (Jericho Pentateuch)'},
-  {tier:'Tier 03',id:'03i_Codex_Sinai',code:'03i',name:'Codex Sinai'},
-  {tier:'Tier 03',id:'03j_Codex_Great_Mahzor',code:'03j',name:'Codex Great Mahzor'},
-  {tier:'Tier 03',id:'03k_Codex_Ezra',code:'03k',name:'Codex Ezra'},
-  {tier:'Tier 03',id:'03l_Codex_Babylon',code:'03l',name:'Codex Babylon (Eastern recension)'},
-  {tier:'Tier 03',id:'03m_MS_Or_4445',code:'03m',name:'London Pentateuch (BL Or 4445) (copy of an edition)'},
-  {tier:'Tier 03',id:'03n_MS_Cairensis',code:'03n',name:'MS Cairensis (copy of an edition)'},
-  {tier:'Tier 03',id:'03o_Reuchlin_Prophets',code:'03o',name:'Reuchlin Codex of the Prophets (copy of an edition)'},
-  {tier:'Tier 03',id:'03p_Valmadonna_I',code:'03p',name:'Valmadonna I Pentateuch'},
-  {tier:'Tier 03',id:'03q_Codex_Madrid_M1',code:'03q',name:'Codex Madrid M1'},
-  {tier:'Tier 03',id:'03r_Erfurt_Codex_1',code:'03r',name:'Erfurt Codex 1'},
-  {tier:'Tier 03',id:'03s_MS_Babylonicus',code:'03s',name:'Codex Babylonicus Petropolitanus (copy of an edition)'},
-  {tier:'Tier 03',id:'03t_Yemenite_Taj',code:'03t',name:'Yemenite Taj'},
-  {tier:'Tier 04',id:'04a_Huntington_148',code:'04a',name:'Huntington 148 Targum'},
-  {tier:'Tier 04',id:'04b_MS_Or_2363_2365',code:'04b',name:'MS Or 2363-2365 Targum (copy of an edition)'},
-  {tier:'Tier 04',id:'04c_MS_Or_2210',code:'04c',name:'MS Or 2210 Targum (copy of an edition)'},
-  {tier:'Tier 04',id:'04d_MS_Madrid_116',code:'04d',name:'MS Madrid 116 Targum'},
-  {tier:'Tier 04',id:'04e_Berliners_Onkelos',code:'04e',name:"Berliner's Onkelos Edition"},
-  {tier:'Tier 05',id:'05a_Complutensian',code:'05a',name:'Complutensian Polyglot'},
-  {tier:'Tier 05',id:'05b_First_Rabbinic_1517',code:'05b',name:'First Rabbinic Bible (1517)'},
-  {tier:'Tier 05',id:'05c_Second_Rabbinic_1525',code:'05c',name:'Second Rabbinic Bible (1525) (copy of an edition)'},
-  {tier:'Tier 05',id:'05e_Second_Rabbinic_1548',code:'05e',name:'Rabbinic Bible, Venice 1548'},
-  {tier:'Tier 05',id:'05d_Third_Rabbinic_1545',code:'05d',name:'Third Rabbinic Bible (1545/46)'},
-  {tier:'Tier 05',id:'05f_Western_Targums_1591',code:'05f',name:'Western Targums (Antwerp) 1591 (copy of an edition)'},
-  {tier:'Tier 05',id:'05g_Letteris_1852',code:'05g',name:'Letteris Edition'},
-  {tier:'Tier 05',id:'05h_Lagarde_Jonathan_1872',code:'05h',name:'Lagarde Edition of Targum Jonathan'},
-  {tier:'Tier 05',id:'05i_Sperber_Targum_1959',code:'05i',name:'Sperber Targum Edition'},
-  {tier:'Tier 05',id:'05j_Ginsburg_1894',code:'05j',name:'Ginsburg Edition'},
-  {tier:'Tier 05',id:'05k_BHS_1977',code:'05k',name:'Biblia Hebraica Stuttgartensia'},
-  {tier:'Tier 05',id:'05l_BHQ_Quinta',code:'05l',name:'Biblia Hebraica Quinta'},
-];
-const WIT_BY_CODE={}; WITNESSES.forEach(w=>{ if(!WIT_BY_CODE[w.code]) WIT_BY_CODE[w.code]=w; });
-const CORPUS_BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
-const RG_COLORS=['','b','c','d','e']; // css suffix classes rg-letter.b/.c/.d/.e (first group unstyled = gold default)
-
-/* ── tab switching ── */
-function showTab(name,btn){
-  ['flow','cmp','rel'].forEach(t=>{document.getElementById('tab-'+t).style.display=(t===name?'grid':'none');});
-  document.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+/* vowels, accents and Masorah: tables of pairs that stand apart from the consonants */
+var LTX = { vowels: ["Vowels", "Places where scholars' notes report different vowels in the codices."], accents: ["Cantillation", "Places where scholars' notes report different accents in the codices."], parva: ["Masorah parva", "The short notes beside the columns, as Kraken read them. The percentage says how often two codices carry the same counting note on the same word. Many notes are misread, so look at the distance from chance, not at the number alone."], magna: ["Masorah magna", "The long notes above and below the columns. The percentage is the share of runs of five letters found in both codices where their pages hold the same passage. In the 1525 Bible Targum and commentaries stand among these lines."] };
+function layer() {
+  return (LAY ? Promise.resolve(LAY) : get("/coherence/layers", 60000)).then(function (d) {
+    LAY = d; var q = d.layers && d.layers[LY]; if (!q) { $("st").textContent = "This layer has not been worked out yet. Juri starts it by herself."; svg.innerHTML = ""; $("mx").innerHTML = ""; return; } LV = "x"; WT = {}; var NMS = {}; d.witnesses.forEach(function (w) { NMS[w.id] = w; }); var P = q.pairs.map(function (p) { return { a: p.a, b: p.b, w: [p.n, p.n], x: p.same === undefined ? [p.pct, 100] : [p.same, p.n], ch: p.chance_pct, r: p.range, n: p.n }; }), ids = {}; P.forEach(function (p) { ids[p.a] = ids[p.b] = 1; });
+    D = { scope: "all", updated: d.updated, pairs: P, tree: q.tree, witnesses: Object.keys(ids).map(function (i) { var w = NMS[i] || { id: i, name: i }; return { id: i, name: w.name, year: w.year || 1000, sort: "codex", date: w.year ? "about " + w.year : "" }; }) }; D.witnesses.forEach(function (w) { WT[w.id] = w; }); HEAT = 1; draw(); running(d.running);
+    $("side").innerHTML = "<h2>" + LTX[LY][0] + "</h2><p style='margin-top:8px'>" + LTX[LY][1] + "</p><p>" + n(q.units) + (LY === "parva" ? " counting notes" : LY === "magna" ? " pages with long notes" : " places") + ", " + n(P.length) + " pairs of codices.</p><p>Choose a line for its numbers.</p>";
+  }).catch(function (e) { $("st").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; });
 }
-
-/* ── populate selectors ── */
-let selectedTiers=new Set(['01','02','03','04','05']);
-function renderTierChips(){
-  document.getElementById('fTiers').innerHTML=['01','02','03','04','05'].map(t=>
-    `<span class="chip ${selectedTiers.has(t)?'sel':''}" data-t="${t}" onclick="toggleTier(this)">Tier ${t}</span>`).join('');
+function running(r) {
+  $("bs").hidden = true; if (!r || (LY !== "vowels" && LY !== "accents")) { $("ds").hidden = true; return; } $("ds").hidden = false; var a = r.all, k = LY, pl = r.places[k]; $("dh").textContent = "Aleppo and Leningrad in running text: the same " + (k === "vowels" ? "vowels" : "accents") + " in " + (100 * a[k] / a.n).toFixed(2) + "% of " + n(a.n) + " words"; $("ha").textContent = "Aleppo edition"; $("hb").textContent = "Leningrad";
+  $("tb").innerHTML = pl.slice(0, 150).map(function (x) { var p = x[0].split("."); return '<tr><td><a href="reader.html?book=' + p[0] + "&ch=" + p[1] + "&v=" + p[2] + '">' + esc(ref(x[0])) + '</a></td><td class="he" style="font-size:1.35em;text-align:left">' + esc(x[1]) + '</td><td class="he" style="font-size:1.35em;text-align:left">' + esc(x[2]) + '</td><td class="muted">' + (k === "vowels" ? "Vowels" : "Accents") + "</td></tr>"; }).join("");
+  $("kd").innerHTML = "<h2>By book</h2><table><thead><tr><th>Book</th><th>Words</th><th>Same vowels</th><th>Same accents</th></tr></thead><tbody>" + r.books.map(function (b) { return "<tr><td>" + esc(BN[b[0]] || b[0]) + "</td><td>" + n(b[1].n) + "</td><td>" + (100 * b[1].vowels / b[1].n).toFixed(1) + "%</td><td>" + (100 * b[1].accents / b[1].n).toFixed(1) + "%</td></tr>"; }).join("") + "</tbody></table>";
 }
-function toggleTier(el){
-  const t=el.dataset.t; el.classList.toggle('sel');
-  if(selectedTiers.has(t)) selectedTiers.delete(t); else selectedTiers.add(t);
+/* ---- graph and table */
+function draw() {
+  if (!D) return; url(); document.querySelectorAll("#lv button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === LV)); });
+  var P = pairs().filter(function (p) { return p[LV][1]; }), use = {}, W0 = shown(); P.forEach(function (p) { use[p.a] = (use[p.a] || 0) + p.w[1]; use[p.b] = (use[p.b] || 0) + p.w[1]; }); var ids = W0.filter(function (w) { return use[w.id]; }).sort(function (a, b) { return (BIG.indexOf(b.id) >= 0) - (BIG.indexOf(a.id) >= 0) || use[b.id] - use[a.id]; }).map(function (w) { return w.id; }), top = ids.slice(0, 26);
+  $("st").textContent = ids.length ? n(ids.length) + " witnesses and " + n(P.length) + " pairs in " + where() + (ids.length > 26 ? ". The graph shows the 26 with the most text" : "") + ". Counted " + D.updated + "." : "No pair of witnesses has that many words in common in " + where() + ". Lower the number of words.";
+  document.querySelectorAll("#vw button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === VW)); }); $("kx").style.display = VW === "tree" ? "" : "none"; $("mv").style.display = $("sh").style.display = VW === "line" ? "none" : ""; FX = null; svg.setAttribute("data-name", { net: "Network", tree: "Stemma tree", flow: "Flow through time", line: "Along the Bible" }[VW] + ", " + (LY ? LTX[LY][0] : LN[LV]) + ", " + where());
+  $("gn").textContent = { net: "Each witness is joined to the three it agrees with most. Drag a point and the others follow.", tree: "", flow: "Left is old, right is young. An arrow comes from the older witness that agrees most. That is nearness, not proof of copying.", line: "" }[VW]; matrixOf(ids, P); if (VW === "tree") return tree(); if (VW === "line") return bible(); if (VW === "flow") return flow(P, top);
+  var near = {}; P.forEach(function (p) { if (top.indexOf(p.a) < 0 || top.indexOf(p.b) < 0) return; (near[p.a] = near[p.a] || []).push(p); (near[p.b] = near[p.b] || []).push(p); }); var keep = []; top.forEach(function (i) { (near[i] || []).sort(function (x, y) { return pct(y[LV]) - pct(x[LV]) || y.w[1] - x.w[1]; }).slice(0, 3).forEach(function (p) { if (keep.indexOf(p) < 0) keep.push(p); }); }); L = keep;
+  top.forEach(function (i, k) { if (!POS[i]) { var a = -Math.PI / 2 + k * 2 * Math.PI / top.length; POS[i] = [.5 + .38 * Math.cos(a), .5 + .37 * Math.sin(a)]; } });
+  svg.innerHTML = L.map(function (p, k) { var on = SEL && SEL[0] === p.a && SEL[1] === p.b; return '<line data-k="' + k + '" class="' + (on ? "on" : "") + '" stroke-width="' + (1.5 + 5 * Math.pow(pct(p[LV]) / 100, 6)) + '" stroke-opacity=".7"/>' + (L.length < 46 ? '<text class="pc" data-t="' + k + '">' + f1(pct(p[LV])) + "</text>" : ""); }).join("") + top.map(function (i) { var w = WT[i]; return '<circle data-w="' + i + '" class="' + (i === "MG1525" || /First_Rabb|print/i.test(i) ? "p" : old(w) ? "s" : "") + (SEL && SEL.indexOf(i) >= 0 ? " sel" : "") + '" r="' + (BIG.indexOf(i) >= 0 ? 12 : 8) + '"/><text data-n="' + i + '">' + esc(nm(i)) + "</text>"; }).join("");
+  DOT = {}; top.forEach(function (i) { DOT[i] = [svg.querySelector('circle[data-w="' + i + '"]'), svg.querySelector('text[data-n="' + i + '"]')]; }); L.forEach(function (p, k) { p.e = svg.querySelector('line[data-k="' + k + '"]'); p.t = svg.querySelector('text[data-t="' + k + '"]'); }); place();
 }
-function populateAll(){
-  const bookOpts=CORPUS_BOOKS.map(b=>`<option>${b}</option>`).join('');
-  document.getElementById('fBook').innerHTML=bookOpts;
-  document.getElementById('cBook').innerHTML=bookOpts;
-  document.getElementById('rBook').innerHTML=bookOpts;
-  document.getElementById('fBook').value='Genesis';
-  document.getElementById('cBook').value='Genesis';
-  document.getElementById('rBook').value='Genesis';
-  const witOpts=WITNESSES.map(w=>`<option value="${w.code}">${w.code} — ${w.name}</option>`).join('');
-  document.getElementById('cA').innerHTML=witOpts;
-  document.getElementById('cB').innerHTML=witOpts;
-  document.getElementById('rWit').innerHTML=witOpts;
-  document.getElementById('cA').value='03c';
-  document.getElementById('cB').value='03a';
-  document.getElementById('rWit').value='03c';
-  renderTierChips();
+function matrixOf(ids, P) {
+  var M = {}, sh = ids.slice(0, 34), all = P.map(function (p) { return pct(p[LV]); }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all); P.forEach(function (p) { M[p.a + "|" + p.b] = M[p.b + "|" + p.a] = p; });
+  $("mx").innerHTML = sh.length ? "<table><thead><tr><th></th>" + sh.map(function (i) { return "<th>" + esc(nm(i)) + "</th>"; }).join("") + "</tr></thead><tbody>" + sh.map(function (a) { return "<tr><th>" + esc(nm(a)) + "</th>" + sh.map(function (b) { var p = M[a + "|" + b]; if (a === b) return '<td class="e">·</td>'; if (!p) return '<td class="e">–</td>'; var v = pct(p[LV]), t = hi > lo ? (v - lo) / (hi - lo) : 1; t = t * t; return '<td><button data-a="' + p.a + '" data-b="' + p.b + '" class="' + (SEL && SEL[0] === p.a && SEL[1] === p.b ? "on" : "") + '" style="background:rgb(' + [253 - 74 * t, 246 - 112 * t, 226 - 160 * t].map(Math.round).join(",") + ')">' + f1(v) + "</button></td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" : '<p style="padding:14px">Nothing to compare.</p>';
 }
-
-/* ══════════════════════ TAB 1 — COHERENCE & TEXTUAL FLOW ══════════════════════ */
-let lastApparatus=null, lastGroups=null;
-function reloadAddress(){
-  if(apparatusSource==='file') applyFileApparatus(); else fetchApparatus();
-}
-function stepVerse(dir){
-  const v=document.getElementById('fVerse');
-  v.value=Math.max(1,(parseInt(v.value)||1)+dir);
-  reloadAddress();
-}
-/* ── Apparatus source toggle (Live Corpus API ⇄ Load File) ── */
-let apparatusSource='live';
-let uploadedRows=[];
-function setApparatusSource(mode){
-  apparatusSource=mode;
-  document.getElementById('srcBtnLive').classList.toggle('sel', mode==='live');
-  document.getElementById('srcBtnFile').classList.toggle('sel', mode==='file');
-  document.getElementById('liveSrcNote').style.display = mode==='live' ? 'block' : 'none';
-  document.getElementById('fileSrcBox').style.display = mode==='file' ? 'block' : 'none';
-  if(mode==='live'){ fetchApparatus(); }
-  else if(uploadedRows.length){ applyFileApparatus(); }
-}
-function normalizeHebrewClient(s){ return (s||'').replace(/[֑-ׇ]/g,'').trim(); }
-function normalizeUploadedRow(r){
-  const keys=Object.keys(r);
-  const get=(...names)=>{
-    for(const name of names){
-      const hit=keys.find(k=>k.trim().toLowerCase().replace(/\s+/g,'_')===name);
-      if(hit && String(r[hit]).trim()!=='') return String(r[hit]).trim();
-    }
-    return '';
+$("mx").onclick = function (e) { var b = e.target.closest("[data-a]"); if (b) open(b.dataset.a, b.dataset.b); };
+function tip(e, h) { var t = $("tip"); if (!h) { t.style.display = "none"; return; } t.innerHTML = h; t.style.display = "block"; t.style.left = Math.min(innerWidth - t.offsetWidth - 12, e.clientX + 14) + "px"; t.style.top = Math.min(innerHeight - t.offsetHeight - 12, e.clientY + 14) + "px"; }
+$("mx").onmousemove = function (e) { var b = e.target.closest("[data-a]"), p = b && D.pairs.find(function (x) { return x.a === b.dataset.a && x.b === b.dataset.b; }); tip(e, p ? "<b>" + esc(nm(p.a)) + " and " + esc(nm(p.b)) + "</b><br>" + (LN[LV] || LTX[LY][0]) + ": " + (LY === "magna" ? p.x[0] + "%" : n(Math.round(p[LV][0])) + " of " + n(p[LV][1])) + (p.ch != null ? "<br>By chance: " + p.ch + "%" : "") + "<br>" + n(p.w[1]) + " words in common" : ""); }; $("mx").onmouseleave = function (e) { tip(e, ""); };
+/* ---- the tree */
+function tree() {
+  var go = function (d) {
+    TR = d; var W_ = d.witnesses || D.witnesses, inn = {}, mx = Math.max.apply(null, d.edges.map(function (e) { return e.len; }).concat([1e-6])); d.edges.forEach(function (e) { [e.a, e.b].forEach(function (x) { if (/^i\d+$/.test(x)) inn[x] = 1; }); }); var leaves = W_.map(function (w) { return w.id; }).filter(function (i) { return d.edges.some(function (e) { return e.a === i || e.b === i; }); }); W_.forEach(function (w) { if (!WT[w.id]) WT[w.id] = w; });
+    var all = leaves.concat(Object.keys(inn)), AD = {}; d.edges.forEach(function (e) { (AD[e.a] = AD[e.a] || []).push(e.b); (AD[e.b] = AD[e.b] || []).push(e.a); }); var ord = [], seen = {}; (function walk(x) { seen[x] = 1; if (!inn[x]) ord.push(x); AD[x].forEach(function (y) { if (!seen[y]) walk(y); }); })(Object.keys(inn)[0] || leaves[0]); /* equal angle: every group of leaves gets a sector of its own, so branches never cross */
+    var root = Object.keys(inn).sort(function (a, b) { return AD[b].length - AD[a].length; })[0] || leaves[0], LEN = {}, cnt = {}; d.edges.forEach(function (e) { LEN[e.a + "|" + e.b] = LEN[e.b + "|" + e.a] = .16 + .84 * Math.sqrt(e.len / mx); }); (function c(x, f) { var k = AD[x].filter(function (y) { return y !== f; }); return cnt[x] = k.length ? k.reduce(function (t, y) { return t + c(y, x); }, 0) : 1; })(root, null);
+    var XY = {}; XY[root] = [0, 0]; (function lay(x, f, a0, a1) { var at = a0, tot = AD[x].filter(function (y) { return y !== f; }).reduce(function (t, y) { return t + cnt[y]; }, 0); AD[x].forEach(function (y) { if (y === f) return; var w = (a1 - a0) * cnt[y] / tot, m = at + w / 2, l = LEN[x + "|" + y]; XY[y] = [XY[x][0] + l * Math.cos(m), XY[x][1] + l * Math.sin(m)]; lay(y, x, at, at + w); at += w; }); })(root, null, 0, 2 * Math.PI);
+    var xs = all.map(function (i) { return XY[i][0]; }), ys = all.map(function (i) { return XY[i][1]; }), xa = Math.min.apply(null, xs), xb = Math.max.apply(null, xs), ya = Math.min.apply(null, ys), yb = Math.max.apply(null, ys); HOME = {}; all.forEach(function (i) { HOME[i] = [.1 + .8 * (XY[i][0] - xa) / (xb - xa || 1), .1 + .76 * (XY[i][1] - ya) / (yb - ya || 1)]; if (!POS[i]) POS[i] = HOME[i].slice(); });
+    L = d.edges.map(function (e) { return { a: e.a, b: e.b, want: .05 + .34 * Math.sqrt(e.len / mx), w: [0, 0], tip: "<b>Branch</b><br>Length " + (100 * e.len).toFixed(2) + "%" + (e.firm != null ? "<br>Comes back in " + e.firm + " of 100 trees" : ""), firm: e.firm }; });
+    svg.innerHTML = L.map(function (p, k) { return '<line data-k="' + k + '" class="nl" stroke-width="' + (p.firm == null ? 2.5 : 1.5 + 4 * p.firm / 100) + '" stroke-opacity=".8"' + (p.firm != null && p.firm < 50 ? ' stroke-dasharray="6 5"' : "") + "/>" + (p.firm != null ? '<text class="pc" data-t="' + k + '">' + p.firm + "</text>" : ""); }).join("") + all.map(function (i) { return inn[i] ? '<circle data-w="' + i + '" class="in" r="5"/>' : '<circle data-w="' + i + '" class="' + dot(i) + '" r="11"/><text data-n="' + i + '">' + esc(nm(i)) + "</text>"; }).join(""); link(all);
+    $("gn").textContent = (d.rounds ? "The number on a branch says in how many of 100 trees it comes back when the chapters are drawn anew. Dashed branches come back in fewer than 50 and should not be trusted. " : "") + "Built by neighbour joining. The tree has no root: it shows nearness. Direction comes with your decisions on older readings." + (function () { if (LY) return ""; var out = BIG.filter(function (i) { return D.witnesses.some(function (w) { return w.id === i; }) && leaves.indexOf(i) < 0; }); return out.length && $("wh").value !== "s" ? " Not in this tree, because they share too little text with one of the others: " + out.map(nm).join(", ") + "." : ""; })();
+    if (!LY) $("side").innerHTML = "<h2>Tree of agreement</h2><p style='margin-top:8px'>" + LN[d.level] + ", " + esc(where()) + ". " + d.witnesses.length + " witnesses, " + n(d.chapters) + " chapters.</p><table data-name='Branches'><thead><tr><th>Witness</th><th>Own branch</th></tr></thead><tbody>" + d.edges.filter(function (e) { return !inn[e.b]; }).sort(function (a, b) { return b.len - a.len; }).map(function (e) { return "<tr><td>" + esc(nm(e.b)) + "</td><td>" + (100 * e.len).toFixed(2) + "%</td></tr>"; }).join("") + "</tbody></table><p class='muted' style='margin-top:8px'>The length of its own branch is what separates a witness from all others.</p>";
   };
-  return {
-    book:get('book'),
-    chapter:parseInt(get('chapter','ch','chap'))||null,
-    verse:parseInt(get('verse','vs','vrs'))||null,
-    code:get('witness_code','code','sigla','sigil'),
-    name:get('witness_name','name','witness'),
-    text:get('reading_text','reading','text'),
-    group:get('group','reading_group','grp'),
-  };
+  if (LY) { if (D.tree) go({ edges: D.tree }); else { svg.innerHTML = ""; $("gn").textContent = "Fewer than four codices can be compared here, so no tree can be built yet."; } return; }
+  if (TR && TR.scope === SC && TR.level === LV) return go(TR); svg.innerHTML = ""; $("gn").textContent = "Building the tree and testing its branches."; var my = SC + LV; get("/coherence/tree?scope=" + SC.split(".").slice(0, 2).join(".") + "&level=" + LV + "&who=" + { m: "codices", s: "scrolls", a: "all" }[$("wh").value], 120000).then(function (d) { if (my === SC + LV && VW === "tree") { d.scope = SC; d.level = LV; go(d); HEAT = 1; } }).catch(function (e) { $("gn").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; });
 }
-function handleApparatusFile(evt){
-  const file=evt.target.files[0]; if(!file) return;
-  const stat=document.getElementById('apFileStat');
-  stat.textContent=`Reading ${file.name}…`;
-  const reader=new FileReader();
-  const isCSV=/\.csv$/i.test(file.name);
-  reader.onload=function(e){
-    try{
-      const wb = isCSV ? XLSX.read(e.target.result,{type:'string'}) : XLSX.read(new Uint8Array(e.target.result),{type:'array'});
-      const sheet=wb.Sheets[wb.SheetNames[0]];
-      const raw=XLSX.utils.sheet_to_json(sheet,{defval:''});
-      uploadedRows=raw.map(normalizeUploadedRow).filter(r=>r.book && r.chapter && r.verse);
-      stat.textContent=`Loaded ${uploadedRows.length} apparatus row(s) from ${file.name}.`;
-      toast(`Loaded ${uploadedRows.length} rows from ${file.name}`);
-      if(apparatusSource==='file') applyFileApparatus();
-    }catch(err){
-      stat.textContent=`⚠ Could not parse ${file.name}: ${err.message||err}`;
-    }
-  };
-  if(isCSV) reader.readAsText(file); else reader.readAsArrayBuffer(file);
+function dot(i) { var w = WT[i] || {}; return (i === "MG1525" || /First_Rabb|print/i.test(i) ? "p" : old(w) ? "s" : "") + (SEL && SEL.indexOf(i) >= 0 ? " sel" : ""); }
+function link(all) { DOT = {}; all.forEach(function (i) { DOT[i] = [svg.querySelector('circle[data-w="' + i + '"]'), svg.querySelector('text[data-n="' + i + '"]')]; }); L.forEach(function (p, k) { p.e = svg.querySelector('line[data-k="' + k + '"]'); p.t = svg.querySelector('text[data-t="' + k + '"]'); }); place(); }
+/* ---- time from left to right */
+function tx(y) { return y < 400 ? .05 + .25 * (y + 250) / 650 : y < 1060 ? .34 + .46 * Math.max(0, y - 880) / 180 : .8 + .15 * (y - 1060) / 490; }
+function flow(P, top) {
+  var N = top.slice(0, 24), best = {}; P.forEach(function (p) { if (N.indexOf(p.a) < 0 || N.indexOf(p.b) < 0) return; var a = WT[p.a], b = WT[p.b]; if (a.year === b.year) return; var o = a.year < b.year ? p.a : p.b, y = o === p.a ? p.b : p.a; if (!best[y] || pct(p[LV]) > pct(best[y].p[LV])) best[y] = { o: o, p: p }; });
+  FX = {}; N.forEach(function (i, k) { FX[i] = Math.max(.05, Math.min(.95, tx(WT[i].year))); if (!POS[i]) POS[i] = [FX[i], .12 + .76 * ((k * 7) % N.length) / N.length]; }); L = Object.keys(best).map(function (y) { return Object.assign({}, best[y].p, { a: best[y].o, b: y, key: [best[y].p.a, best[y].p.b], want: null }); });
+  var W = svg.clientWidth, H = svg.clientHeight; svg.innerHTML = '<defs><marker id="ma" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a5c14"/></marker></defs>' + [[-200, "200 BCE"], [1, "1 CE"], [200, "200"], [900, "900"], [1000, "1000"], [1500, "1500"]].map(function (t) { var x = tx(t[0]) * W; return '<line class="yl" x1="' + x + '" x2="' + x + '" y1="20" y2="' + (H - 26) + '"/><text class="yr" x="' + x + '" y="' + (H - 8) + '">' + t[1] + "</text>"; }).join("") + L.map(function (p, k) { return '<line data-k="' + k + '" marker-end="url(#ma)" stroke-width="' + (1.2 + 4 * Math.pow(pct(p[LV]) / 100, 6)) + '" stroke-opacity=".75"/>' + (L.length < 26 ? '<text class="pc" data-t="' + k + '">' + f1(pct(p[LV])) + "</text>" : ""); }).join("") + N.map(function (i) { return '<circle data-w="' + i + '" class="' + dot(i) + '" r="' + (BIG.indexOf(i) >= 0 ? 12 : 8) + '"/><text data-n="' + i + '">' + esc(nm(i)) + "</text>"; }).join(""); link(N);
 }
-function downloadApparatusTemplate(){
-  const rows=[
-    ['Book','Chapter','Verse','Witness_Code','Witness_Name','Reading_Text','Group'],
-    ['Genesis','1','1','03c','Tanakh (MS Sassoon 1053)','בראשית ברא אלהים','a'],
-    ['Genesis','1','1','03a','Aleppo Codex','בראשית ברא אלהים','a'],
-    ['Genesis','1','1','02h','Samaritan Pentateuch','ברשית ברא אלהים','b'],
-  ];
-  downloadCSV('coherence_apparatus_template.csv', rows);
-  toast('Template downloaded');
+/* ---- one pair, chapter after chapter */
+function bible() {
+  L = []; DOT = {}; if (LY || !PR || !PR.bell) { svg.innerHTML = ""; $("gn").textContent = LY ? "This view exists for the consonants." : "Choose a pair in the table below. It needs at least eight chapters with enough text."; return; }
+  var C = PR.bell.chapters, W = svg.clientWidth, H = svg.clientHeight, x0 = 46, y0 = H - 40, v = C.map(function (c) { return c[1]; }), so = v.slice().sort(function (a, b) { return a - b; }), lo = Math.max(0, Math.floor(so[Math.floor(so.length * .02)] - 2)), hi = 100, bw = (W - x0 - 12) / C.length, sy = function (q) { return y0 - (Math.max(lo, q) - lo) / (hi - lo) * (y0 - 26); }, bk = "", lab = "", path = "";
+  C.forEach(function (c, i) { var b = c[0].split(".")[0], a = v.slice(Math.max(0, i - 5), i + 6); path += (i ? "L" : "M") + (x0 + (i + .5) * bw).toFixed(1) + " " + sy(a.reduce(function (p, q) { return p + q; }, 0) / a.length).toFixed(1); if (b !== bk) { bk = b; var x = x0 + i * bw; lab += '<line class="yl" x1="' + x + '" x2="' + x + '" y1="20" y2="' + y0 + '"/>' + (C.length < 60 || i === 0 || x - (lab.X || -99) > 0 ? "" : ""); } });
+  var lx = -99; bk = ""; C.forEach(function (c, i) { var b = c[0].split(".")[0]; if (b !== bk) { bk = b; var x = x0 + i * bw; if (x - lx > 46) { lab += '<text class="yr" style="text-anchor:start" x="' + (x + 2) + '" y="' + (y0 + 17) + '">' + esc(b) + "</text>"; lx = x; } } });
+  svg.innerHTML = [lo, Math.round((lo + hi) / 2), hi].map(function (q) { return '<text class="yr" x="' + (x0 - 22) + '" y="' + (sy(q) + 4) + '">' + q + "%</text>"; }).join("") + lab + C.map(function (c, i) { return '<rect class="cb' + (SC.indexOf(c[0]) === 0 ? " on" : "") + '" data-c="' + c[0] + '" x="' + (x0 + i * bw) + '" width="' + Math.max(1, bw - (bw > 4 ? 1 : 0)) + '" y="' + sy(c[1]) + '" height="' + Math.max(1, y0 - sy(c[1])) + '"/>'; }).join("") + '<path class="sm" d="' + path + '"/>'; $("gn").textContent = nm(PR.a.id) + " and " + nm(PR.b.id) + ", " + LN[LV].toLowerCase() + ". One bar is one chapter, the line is the mean of eleven chapters. Deep places are where the two part, or where the page is damaged. Choose a bar to open the chapter.";
 }
-function applyFileApparatus(){
-  const book=document.getElementById('fBook').value;
-  const chapter=parseInt(document.getElementById('fChapter').value)||1;
-  const verse=parseInt(document.getElementById('fVerse').value)||1;
-  document.getElementById('fNavLabel').textContent=`${book} ${chapter}:${verse}`;
-  document.getElementById('fBcvTag').textContent=`${book} ${chapter}:${verse} (file)`;
-  document.getElementById('bubbleWrap').innerHTML='';
-  document.getElementById('attestBody').innerHTML='';
-  document.getElementById('attestGroupPicker').innerHTML='';
-  if(!uploadedRows.length){
-    document.getElementById('apparatusBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Load a file above first.</p>';
-    return;
-  }
-  const rows=uploadedRows.filter(r=>r.book.toLowerCase()===book.toLowerCase() && r.chapter===chapter && r.verse===verse);
-  if(!rows.length){
-    document.getElementById('apparatusBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ No rows in the loaded file match ${book} ${chapter}:${verse}.</p>`;
-    return;
-  }
-  const groups={};
-  rows.forEach(r=>{
-    const key = r.group ? ('G:'+r.group) : ('T:'+normalizeHebrewClient(r.text));
-    (groups[key]=groups[key]||{text:r.text,wits:[]}).wits.push(r.code||r.name||'?');
-  });
-  const ordered=Object.values(groups).sort((a,b)=>b.wits.length-a.wits.length);
-  lastGroups=ordered;
-  const letters='abcdefghijklmnopqrstuvwxyz';
-  renderApparatusGroups(ordered, letters, `${rows.length} row(s) loaded from file for this address.`);
-  renderBubbles(ordered, letters, book, chapter, verse);
-  renderAttestPicker(ordered, letters);
+/* ---- one pair */
+function open(a, b) {
+  if (LY) { var q = D.pairs.find(function (p) { return p.a === a && p.b === b; }); SEL = [a, b]; if (q) $("side").innerHTML = "<h2>" + esc(nm(a)) + " and " + esc(nm(b)) + "</h2><p style='margin-top:8px'>" + LTX[LY][0] + ": <b>" + f1(pct(q.x)) + "%</b>" + (LY === "magna" ? " of the runs of letters stand in both, on " + n(q.n) + " pages." : " the same, in " + n(q.n) + " places.") + "</p>" + (q.ch != null ? "<p>By chance it would be <b>" + q.ch + "%</b>.</p>" : "") + (q.r ? "<p class=muted>The true share lies most likely between " + q.r[0] + " and " + q.r[1] + "%.</p>" : "") + "<p class='muted'>" + LTX[LY][1] + "</p>"; return; }
+  SEL = [a, b]; KIND = ""; url(); svg.querySelectorAll("line[data-k]").forEach(function (x) { var p = L[x.dataset.k]; x.classList.toggle("on", p.a === a && p.b === b); }); document.querySelectorAll("#mx button").forEach(function (x) { x.classList.toggle("on", x.dataset.a === a && x.dataset.b === b); }); $("side").innerHTML = "<p>Counting.</p>"; var my = a + b + SC + LV;
+  get("/coherence/pair?a=" + a + "&b=" + b + "&scope=" + SC + "&level=" + LV + "&limit=1000", 60000).then(function (d) { if (my !== a + b + SC + LV || !SEL || SEL[0] !== a) return; PR = d; $("bs").hidden = false; side(); bell(); places(); if (VW === "line") bible(); }).catch(function (e) { $("side").innerHTML = '<p class="err">' + esc(e.message) + "</p>"; });
 }
-
-function renderApparatusGroups(ordered, letters, noteHTML){
-  document.getElementById('apparatusBody').innerHTML=
-    `<div class="real-note" style="margin-bottom:6px">${noteHTML}</div>` +
-    ordered.map((g,i)=>`
-      <div class="rg-row">
-        <div class="rg-letter ${RG_COLORS[i%RG_COLORS.length]}">${letters[i]||'?'}</div>
-        <div class="rg-body">
-          <div class="rg-text">${(g.text||'<span style="color:var(--ink4);font-style:italic;direction:ltr">(no real text)</span>')}</div>
-          <div class="rg-wits">${g.wits.map(c=>`<span class="rg-wit">${c}</span>`).join('')}<span class="rg-count">${g.wits.length} witness${g.wits.length===1?'':'es'}</span></div>
-        </div>
-      </div>`).join('');
+function side() {
+  var d = PR, mach = [d.a, d.b].filter(function (w) { return w.sort === "machine"; });
+  $("side").innerHTML = "<h2>" + esc(nm(d.a.id)) + " and " + esc(nm(d.b.id)) + '</h2><p class="muted">' + esc(d.a.name + ", " + (d.a.date || "date open") + ". " + d.b.name + ", " + (d.b.date || "date open")) + ".</p><p>In " + esc(where()) + ":</p>" + '<div class="lv">' + Object.keys(LN).map(function (k) { var v = d.levels[k]; if (!v || !v[1]) return "<b>" + LN[k] + '</b><div></div><span class="muted">none whole</span>'; var p = 100 * v[0] / v[1]; return "<b>" + LN[k] + '</b><div title="Likely between ' + v[2][0] + " and " + v[2][1] + '%"><i style="width:' + p + '%"></i></div><span>' + f1(p) + "%</span>"; }).join("") + '</div><p class="muted">' + (d.levels[LV] && d.levels[LV][1] ? LN[LV] + ": " + n(Math.round(d.levels[LV][0])) + " of " + n(d.levels[LV][1]) + ". With this many, the true share lies most likely between " + d.levels[LV][2][0] + " and " + d.levels[LV][2][1] + "%." : "") + "</p>" + (mach.length && LV !== "e" ? '<div class="warn" style="background:#fff3e0;border-left:4px solid #c07000;padding:8px 11px;border-radius:0 7px 7px 0">' + mach.map(function (w) { return esc(nm(w.id)); }).join(" and ") + (mach.length > 1 ? " are" : " is") + " read by machine. Part of the difference is misreading, so the true agreement is higher.</div>" : "") + '<p style="margin-top:10px"><button class="b" data-j="ds">See the differences</button> <button class="b" data-j="bs">Bell curve</button> <a class="b" href="' + API + "/coherence/pair.csv?a=" + d.a.id + "&b=" + d.b.id + "&scope=" + SC + '">Download all differences</a></p>';
 }
-
-async function fetchApparatus(){
-  if(apparatusSource!=='live') return; // file mode drives its own render path
-  const book=document.getElementById('fBook').value;
-  const chapter=parseInt(document.getElementById('fChapter').value)||1;
-  const verse=parseInt(document.getElementById('fVerse').value)||1;
-  document.getElementById('fNavLabel').textContent=`${book} ${chapter}:${verse}`;
-  document.getElementById('fBcvTag').textContent=`${book} ${chapter}:${verse}`;
-  const tiers=[...selectedTiers].join(',')||'01,02,03,04,05';
-  document.getElementById('apparatusBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Scanning real per-verse XML across the corpus… <span style="color:var(--ink4)">(first run after starting Launch_Masorah.bat can take up to a minute or two while large witness files are parsed and cached)</span></p>';
-  document.getElementById('bubbleWrap').innerHTML='';
-  document.getElementById('attestBody').innerHTML='';
-  document.getElementById('attestGroupPicker').innerHTML='';
-  let d;
-  try{
-    d = await fetchJSON(`${API_BASE}/api/v1/analysis/constraint-model?book=${encodeURIComponent(book)}&chapter=${chapter}&verse=${verse}&tiers=${tiers}`, 90000);
-  }catch(e){
-    document.getElementById('apparatusBody').innerHTML=`<div class="err-note">${apiErrorMessage(e)}</div>`;
-    return;
-  }
-  lastApparatus=d;
-  if(!d.results||!d.results.length){
-    document.getElementById('apparatusBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.witnesses_scanned} witness(es) scanned in the selected tiers, but none has a real record at this exact address.</p>`;
-    return;
-  }
-  // Group by main_text checksum (byte-identical reading = same "reading group", a/b/c… largest first)
-  const groups={};
-  d.results.forEach(r=>{
-    const c=r.checksums.main_text;
-    if(c===null) return;
-    (groups[c]=groups[c]||{text:r.preview.main_text||'',wits:[]}).wits.push(r.code);
-  });
-  const ordered=Object.values(groups).sort((a,b)=>b.wits.length-a.wits.length);
-  lastGroups=ordered;
-  const letters='abcdefghijklmnopqrstuvwxyz';
-  renderApparatusGroups(ordered, letters,
-    `${d.witnesses_with_bcv_data} of ${d.witnesses_scanned} scanned witnesses have real BCV-structured text at this address (live, from 02_Forensic_Nodes). ${d.note}`);
-  renderBubbles(ordered, letters, book, chapter, verse);
-  renderAttestPicker(ordered, letters);
+$("side").onclick = function (e) { if (e.target.dataset.j) { var t = $(e.target.dataset.j).getBoundingClientRect().top + scrollY - 150; scrollTo({ top: t, behavior: "smooth" }); } };
+function erf(x) { var t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; }
+function bell() {
+  var d = PR, B = d.bell, s = $("bell"), W = s.clientWidth, H = 330; if (!B) { s.innerHTML = ""; $("bt").textContent = "These two share too few chapters with enough text for a curve at this level. At least eight are needed."; $("bn").textContent = ""; return; }
+  var X = B.chapters.map(function (c) { return c[1]; }), lo = Math.max(0, Math.floor(Math.min(Math.min.apply(null, X), B.mean - 3 * B.sd))), hi = Math.min(100, Math.ceil(B.mean + 3 * B.sd)), nb = Math.min(28, Math.max(8, Math.round(Math.sqrt(X.length) * 1.4))), w = (hi - lo) / nb || 1, bins = Array.from({ length: nb }, function () { return []; }); B.chapters.forEach(function (c) { bins[Math.min(nb - 1, Math.max(0, Math.floor((c[1] - lo) / w)))].push(c); });
+  var pdf = function (x) { return X.length * w * Math.exp(-Math.pow((x - B.mean) / B.sd, 2) / 2) / (B.sd * 2.5066); }, top = Math.max(Math.max.apply(null, bins.map(function (b) { return b.length; })), B.sd ? pdf(B.mean) : 0) * 1.12, x0 = 44, x1 = W - 14, y0 = H - 44, sx = function (v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); }, sy = function (v) { return y0 - v / top * (y0 - 26); }, tk = []; for (var i = 0; i <= 5; i++) tk.push(lo + (hi - lo) * i / 5);
+  var cur = SC.split(".").slice(0, 2).join("."), me = SC !== "all" && SC.indexOf(".") > 0 ? B.chapters.find(function (c) { return c[0] === cur; }) : null, bk = SC !== "all" && !me ? d.levels[LV] : null, mv = me ? me[1] : bk && bk[1] ? 100 * bk[0] / bk[1] : null, path = ""; for (i = 0; i <= 90; i++) { var x = lo + (hi - lo) * i / 90; path += (i ? "L" : "M") + sx(x).toFixed(1) + " " + sy(pdf(x)).toFixed(1); }
+  s.setAttribute("viewBox", "0 0 " + W + " " + H); s.innerHTML = '<line class="ax" x1="' + x0 + '" x2="' + x1 + '" y1="' + y0 + '" y2="' + y0 + '"/>' + bins.map(function (b, i) { return b.length ? '<rect data-b="' + i + '" x="' + (sx(lo + i * w) + 1) + '" width="' + Math.max(1, sx(lo + (i + 1) * w) - sx(lo + i * w) - 2) + '" y="' + sy(b.length) + '" height="' + (y0 - sy(b.length)) + '" rx="3"/>' : ""; }).join("") + (B.sd ? '<path class="n" d="' + path + '"/>' : "") + tk.map(function (t) { return '<text x="' + sx(t) + '" y="' + (y0 + 19) + '" text-anchor="middle">' + t.toFixed(hi - lo < 8 ? 1 : 0) + "%</text>"; }).join("") + '<text x="' + (x0 + x1) / 2 + '" y="' + (H - 5) + '" text-anchor="middle">Agreement in one chapter, ' + LN[LV].toLowerCase() + '</text><text x="' + x0 + '" y="15">Number of chapters</text><line class="ax" x1="' + sx(B.mean) + '" x2="' + sx(B.mean) + '" y1="26" y2="' + y0 + '" stroke-dasharray="4 4"/><text x="' + sx(B.mean) + '" y="22" text-anchor="middle">Mean ' + B.mean.toFixed(1) + "%</text>" + (mv != null && mv >= lo ? '<line class="me" x1="' + sx(mv) + '" x2="' + sx(mv) + '" y1="44" y2="' + y0 + '"/><text x="' + sx(mv) + '" y="40" text-anchor="' + (sx(mv) > W - 130 ? "end" : "middle") + '">' + esc(me ? where().split(":")[0] : where()) + "</text>" : ""); s.BINS = bins;
+  var z = mv != null && B.sd ? (mv - B.mean) / B.sd : null, tail = z == null ? 0 : 50 * (1 + erf(z / Math.SQRT2)); $("bt").innerHTML = "<b>" + esc(nm(d.a.id)) + " and " + esc(nm(d.b.id)) + "</b> over " + n(X.length) + " chapters: mean " + B.mean.toFixed(1) + "%, standard deviation " + B.sd.toFixed(1) + "." + (z != null ? " " + esc(me ? where().split(":")[0] : where()) + " has " + f1(mv) + "%, " + Math.abs(z).toFixed(1) + " standard deviations " + (z < 0 ? "below" : "above") + " the mean" + (Math.abs(z) > 2 ? ". That is unusual and worth a look" : "") + "." : " Choose a chapter above to mark it on the curve.");
+  $("bn").textContent = B.fits ? "The blue line is the normal curve with this mean and deviation. It fits the chapters fairly well, so about 95 of 100 chapters should lie within two deviations." : "The blue line is the normal curve with this mean and deviation. It fits badly here: agreement cannot go above 100%, so the chapters pile up on the right with a tail to the left (skewness " + B.skew + "). Trust the bars more than the line.";
 }
-
-function renderBubbles(ordered, letters, book, chapter, verse){
-  const wrap=document.getElementById('bubbleWrap');
-  if(ordered.length<1){ wrap.innerHTML='<p style="color:var(--ink3);font-size:13px">No groups to display.</p>'; return; }
-  const W=Math.max(wrap.clientWidth||700,400), H=220;
-  const n=ordered.length, gap=W/(n+1);
-  const maxN=Math.max(...ordered.map(g=>g.wits.length));
-  let svg=`<svg id="bubbleSvg" viewBox="0 0 ${W} ${H}">`;
-  const cy=H/2;
-  const centers=[];
-  ordered.forEach((g,i)=>{
-    const cx=gap*(i+1);
-    const r=18+Math.sqrt(g.wits.length/maxN)*46;
-    centers.push({cx,cy,r,g});
-  });
-  // star edges from largest group's lead witness to each other group's lead witness (real whole-book agreement %)
-  if(centers.length>1){
-    for(let i=1;i<centers.length;i++){
-      svg+=`<line class="bedge" x1="${centers[0].cx}" y1="${centers[0].cy}" x2="${centers[i].cx}" y2="${centers[i].cy}"/>`;
-    }
-  }
-  centers.forEach((c,i)=>{
-    const color=['#B8860B','#3f8ed0','#3a9d6e','#9a6cc4','#c0394b'][i%5];
-    svg+=`<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${color}" fill-opacity=".88" stroke="#fff" stroke-width="2.5"/>`;
-    svg+=`<text class="bubble-lab" x="${c.cx}" y="${c.cy-2}">${letters[i]}</text>`;
-    svg+=`<text class="bubble-lab" x="${c.cx}" y="${c.cy+14}" style="font-size:9px">${c.g.wits.length}</text>`;
-    svg+=`<text class="bubble-sub" x="${c.cx}" y="${c.cy+c.r+16}">${c.g.wits.slice(0,4).join(', ')}${c.g.wits.length>4?'…':''}</text>`;
-  });
-  svg+='</svg>';
-  wrap.innerHTML=svg+`<div class="real-note">Bubble size ∝ number of real witnesses in the reading group. This is a cross-check snapshot of one verse, not an editorially-asserted local stemma.</div>`;
+$("bell").onmousemove = function (e) { var b = e.target.dataset && e.target.dataset.b; if (b === undefined) return tip(e, ""); var L_ = this.BINS[b]; tip(e, "<b>" + n(L_.length) + " chapters</b><br>" + L_.slice(0, 9).map(function (c) { return esc(ref(c[0] + ".0").replace(":0", "")) + " " + c[1].toFixed(1) + "%"; }).join("<br>") + (L_.length > 9 ? "<br>and more" : "")); }; $("bell").onmouseleave = function (e) { tip(e, ""); };
+$("bell").onclick = function (e) { var b = e.target.dataset && e.target.dataset.b; if (b !== undefined) { SC = this.BINS[b][0][0]; load(); } };
+function places() {
+  var d = PR; $("ds").hidden = false; $("dh").textContent = n(d.total) + " differences between " + nm(d.a.id) + " and " + nm(d.b.id) + " in " + where(); $("ha").textContent = nm(d.a.id); $("hb").textContent = nm(d.b.id);
+  var R = d.places.filter(function (r) { return !KIND || r[3] === KIND; }), KN = {}; d.kinds.forEach(function (k) { KN[k[0]] = k[1]; });
+  $("tb").innerHTML = R.slice(0, 150).map(function (r) { var p = r[0].split("."); return '<tr><td><a href="reader.html?book=' + p[0] + "&ch=" + p[1] + "&v=" + p[2] + '">' + esc(ref(r[0])) + "</a>" + (r[5] ? ' <span class="muted">Aramaic</span>' : "") + '</td><td class="he" style="font-size:1.35em;text-align:left">' + esc(r[1]) + '</td><td class="he" style="font-size:1.35em;text-align:left">' + esc(r[2]) + '</td><td class="muted">' + esc(KN[r[3]]) + "</td></tr>"; }).join("") || '<tr><td colspan="4">None.</td></tr>';
+  $("kd").innerHTML = "<h2>Sorts</h2>" + d.kinds.map(function (k) { return '<button class="dk" data-k="' + k[0] + '" aria-pressed="' + (KIND === k[0]) + '"><span class="num" style="font:600 .95rem JetBrains Mono,monospace;min-width:52px;text-align:right">' + n(k[3]) + "</span><b>" + esc(k[1]) + "</b><span>" + Math.round(100 * k[3] / d.total) + '%</span><span class="muted">' + esc(k[2]) + "</span></button>"; }).join("") + (d.total > d.places.length ? '<p class="muted" style="margin-top:8px">The table holds the first ' + n(d.places.length) + ", the weightiest sorts first. Choose a book or chapter for the rest.</p>" : "");
 }
-
-function renderAttestPicker(ordered, letters){
-  const box=document.getElementById('attestGroupPicker');
-  if(!ordered.length){ box.innerHTML=''; return; }
-  box.innerHTML=ordered.map((g,i)=>`<span class="chip" onclick="loadAttestations(${i},this)">${letters[i]} (${g.wits.length})</span>`).join('');
-  loadAttestations(0, box.firstElementChild);
+$("kd").onclick = function (e) { var b = e.target.closest("[data-k]"); if (b) { KIND = KIND === b.dataset.k ? "" : b.dataset.k; places(); } };
+/* ---- motion: closer agreement pulls harder */
+function step() {
+  if (Object.keys(DOT).some(function (i) { return !POS[i]; }) || L.some(function (p) { return !POS[p.a] || !POS[p.b]; })) return;
+  var I = Object.keys(DOT), W = svg.clientWidth, H = svg.clientHeight, m = Math.min(W, H), v = L.map(function (p) { return p.want && VW === "tree" ? 0 : pct(p[LV]); }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), F = {}; I.forEach(function (i) { F[i] = [0, 0]; VEL[i] = VEL[i] || [0, 0]; }); var rep = VW === "tree" ? 2600 : I.length > 14 ? 4200 : 6400; if (!I.length) return;
+  if (VW === "tree") { I.forEach(function (i) { var h = HOME[i] || POS[i]; F[i] = [(h[0] - POS[i][0]) * W * .03, (h[1] - POS[i][1]) * H * .03]; }); if (dr) L.forEach(function (p) { [[p.a, p.b], [p.b, p.a]].forEach(function (z) { if (z[0] !== dr) return; var h = HOME[dr] || POS[dr]; F[z[1]][0] += (POS[dr][0] - h[0]) * W * .012; F[z[1]][1] += (POS[dr][1] - h[1]) * H * .012; }); }); }
+  else { I.forEach(function (a, x) { I.slice(x + 1).forEach(function (b) { var dx = (POS[a][0] - POS[b][0]) * W, dy = (POS[a][1] - POS[b][1]) * H, d = Math.max(22, Math.hypot(dx, dy)), f = rep / (d * d); F[a][0] += f * dx / d; F[a][1] += f * dy / d; F[b][0] -= f * dx / d; F[b][1] -= f * dy / d; }); F[a][0] += (.5 - POS[a][0]) * W * .003; F[a][1] += (.5 - POS[a][1]) * H * .0046; });
+  L.forEach(function (p, k) { var want = VW === "tree" ? m * p.want : m * (.2 + .5 * (hi - v[k]) / Math.max(.5, hi - lo)), dx = (POS[p.b][0] - POS[p.a][0]) * W, dy = (POS[p.b][1] - POS[p.a][1]) * H, d = Math.max(20, Math.hypot(dx, dy)), f = (d - want) * (VW === "tree" ? .03 : FX ? .0012 : .005); F[p.a][0] += f * dx / d; F[p.a][1] += f * dy / d; F[p.b][0] -= f * dx / d; F[p.b][1] -= f * dy / d; }); }
+  var t = performance.now() / 1000; I.forEach(function (i, k) { if (i === dr) return; if (FX && FX[i] != null) POS[i][0] = FX[i]; var u = VEL[i]; u[0] = (u[0] + F[i][0] * HEAT) * .85; u[1] = (u[1] + F[i][1] * HEAT) * .85; POS[i] = [Math.max(.06, Math.min(.94, POS[i][0] + (u[0] + .08 * Math.sin(t * .7 + k * 1.9)) / W)), Math.max(.07, Math.min(.92, POS[i][1] + (u[1] + .08 * Math.cos(t * .6 + k * 2.3)) / H))]; }); HEAT = Math.max(.1, HEAT * .992);
 }
-async function loadAttestations(idx, chipEl){
-  document.querySelectorAll('#attestGroupPicker .chip').forEach(c=>c.classList.remove('sel'));
-  if(chipEl) chipEl.classList.add('sel');
-  const g=lastGroups[idx]; if(!g) return;
-  const book=document.getElementById('fBook').value;
-  const lead=g.wits[0];
-  document.getElementById('attestTag').textContent=`group of ${g.wits.length}, lead ${lead}`;
-  document.getElementById('attestBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Ranking real whole-book agreement for '+lead+'… <span style="color:var(--ink4)">(first time through this book can take a minute while its witnesses are parsed and cached)</span></p>';
-  let d;
-  try{
-    d = await fetchJSON(`${API_BASE}/api/v1/coherence/find-relatives?code=${lead}&book=${encodeURIComponent(book)}&limit=25&min_both_extant=3`, 120000);
-  }catch(e){
-    document.getElementById('attestBody').innerHTML=`<div class="err-note">${apiErrorMessage(e)}</div>`;
-    return;
-  }
-  if(!d.found){
-    document.getElementById('attestBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.reason}</p>`;
-    return;
-  }
-  const inGroup=new Set(g.wits);
-  const rows=d.relatives.filter(rel=>inGroup.has(rel.code));
-  const rest=d.relatives.filter(rel=>!inGroup.has(rel.code)).slice(0,8);
-  document.getElementById('attestBody').innerHTML=
-    `<div class="real-note" style="margin-bottom:6px">Ranked by real exact-match agreement with <b>${lead}</b> across ${book} (whole book, not just this verse). Rows marked ✓ also attest this verse's reading group.</div>` +
-    [...rows,...rest].map(rel=>{
-      const w=WIT_BY_CODE[rel.code]||{name:rel.witness,tier:''};
-      return `<div class="attest-row">
-        <span class="attest-rank">${inGroup.has(rel.code)?'✓':'—'}</span>
-        <span class="attest-code">${rel.code}</span>
-        <span class="attest-name">${w.name}</span>
-        <span class="agree-bar"><span class="agree-fill" style="width:${rel.agreement_pct}%">${rel.agreement_pct}%</span></span>
-        <span class="attest-n">${rel.exact_match_verses}/${rel.both_extant_verses} vs</span>
-      </div>`;
-    }).join('') || '<p style="color:var(--ink3);font-size:13px">No other witness shares ≥3 real verses with '+lead+' in '+book+' yet.</p>';
-}
-
-/* ══════════════════════ TAB 2 — COMPARISON OF WITNESSES ══════════════════════ */
-let lastCompareChapters=null;
-let cmpSort={col:'chapter',dir:1};
-async function runCompareChapters(){
-  const a=document.getElementById('cA').value, b=document.getElementById('cB').value, book=document.getElementById('cBook').value;
-  if(a===b){ toast('Pick two different witnesses'); return; }
-  document.getElementById('cmpTag').textContent=`${a} vs ${b} — ${book}`;
-  document.getElementById('cmpTableWrap').innerHTML='<p style="padding:16px;color:var(--ink3);font-size:13px">Querying real per-verse XML for both witnesses… <span style="color:var(--ink4)">(first time through either witness can take a minute while it\'s parsed and cached)</span></p>';
-  toast(`Comparing ${a} vs ${b} in ${book} (real XML)…`);
-  let d;
-  try{
-    d = await fetchJSON(`${API_BASE}/api/v1/coherence/compare-chapters?code_a=${a}&code_b=${b}&book=${encodeURIComponent(book)}`, 90000);
-  }catch(e){
-    document.getElementById('cmpTableWrap').innerHTML=`<p style="padding:16px;color:var(--err)">${apiErrorMessage(e)}</p>`;
-    return;
-  }
-  if(!d.found){
-    document.getElementById('cmpTableWrap').innerHTML=`<p style="padding:16px;color:var(--warn)">⚠ ${d.reason}</p>`;
-    return;
-  }
-  lastCompareChapters=d;
-  renderCompareTable();
-}
-function sortCmp(col){
-  cmpSort.dir = (cmpSort.col===col) ? -cmpSort.dir : 1;
-  cmpSort.col=col;
-  renderCompareTable();
-}
-function renderCompareTable(){
-  const d=lastCompareChapters; if(!d) return;
-  const rows=[...d.chapters].sort((x,y)=>{
-    const va=x[cmpSort.col], vb=y[cmpSort.col];
-    const na=(va===null||va===undefined)?-1:va, nb=(vb===null||vb===undefined)?-1:vb;
-    return na<nb?-cmpSort.dir:(na>nb?cmpSort.dir:0);
-  });
-  const t=d.book_total;
-  document.getElementById('cmpTableWrap').innerHTML=`
-    <table>
-      <thead><tr>
-        <th onclick="sortCmp('chapter')">Ch.</th>
-        <th onclick="sortCmp('verses')">Verses</th>
-        <th onclick="sortCmp('both_extant')">Both Extant</th>
-        <th onclick="sortCmp('exact_match')">Eq</th>
-        <th onclick="sortCmp('agreement_pct')">Perc</th>
-        <th onclick="sortCmp('a_only_extant')">${d.code_a} only</th>
-        <th onclick="sortCmp('b_only_extant')">${d.code_b} only</th>
-        <th onclick="sortCmp('neither_extant')">Uncl</th>
-      </tr></thead>
-      <tbody>
-        ${rows.map(r=>`<tr><td>${r.chapter}</td><td>${r.verses}</td><td>${r.both_extant}</td><td>${r.exact_match}</td>
-          <td class="pct">${r.agreement_pct===null?'—':r.agreement_pct+'%'}</td>
-          <td>${r.a_only_extant}</td><td>${r.b_only_extant}</td><td>${r.neither_extant}</td></tr>`).join('')}
-        <tr class="tot"><td>Total</td><td>${t.verses}</td><td>${t.both_extant}</td><td>${t.exact_match}</td>
-          <td class="pct">${t.agreement_pct===null?'—':t.agreement_pct+'%'}</td>
-          <td>${t.a_only_extant}</td><td>${t.b_only_extant}</td><td>${t.neither_extant}</td></tr>
-      </tbody>
-    </table>
-    <div class="real-note" style="padding:10px 16px">Every number is computed live from the real per-verse XML on disk for ${d.code_a} and ${d.code_b} in ${d.book} — click a column header to sort.</div>`;
-}
-function csvCell(v){ const s=(v===undefined||v===null)?'':String(v); return '"'+s.replace(/"/g,'""')+'"'; }
-function downloadCSV(filename,rows){
-  const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-}
-function exportCompareChaptersCSV(){
-  const d=lastCompareChapters; if(!d){ toast('Run Go first.'); return; }
-  const rows=[['chapter','verses','both_extant','exact_match','agreement_pct','a_only_extant','b_only_extant','neither_extant']];
-  d.chapters.forEach(r=>rows.push([r.chapter,r.verses,r.both_extant,r.exact_match,r.agreement_pct,r.a_only_extant,r.b_only_extant,r.neither_extant]));
-  rows.push(['TOTAL',d.book_total.verses,d.book_total.both_extant,d.book_total.exact_match,d.book_total.agreement_pct,d.book_total.a_only_extant,d.book_total.b_only_extant,d.book_total.neither_extant]);
-  downloadCSV(`comparison_${d.code_a}_vs_${d.code_b}_${d.book.replace(/\s+/g,'_')}.csv`,rows);
-  toast('Exported comparison CSV');
-}
-
-/* ══════════════════════ TAB 3 — FIND RELATIVES ══════════════════════ */
-let lastRelatives=null;
-async function runFindRelatives(){
-  const code=document.getElementById('rWit').value, book=document.getElementById('rBook').value;
-  const limit=document.getElementById('rConn').value, minBoth=document.getElementById('rMinBoth').value||3;
-  document.getElementById('relTag').textContent=`${code} — ${book}`;
-  document.getElementById('relListBody').innerHTML='<p style="color:var(--ink3);font-size:13px">Scanning real per-verse XML across the corpus… <span style="color:var(--ink4)">(first time through this book can take a minute or two while its witnesses are parsed and cached — every later search is fast)</span></p>';
-  document.getElementById('relSvgWrap').innerHTML='';
-  toast(`Ranking relatives of ${code} in ${book} (real XML)…`);
-  let d;
-  try{
-    d = await fetchJSON(`${API_BASE}/api/v1/coherence/find-relatives?code=${code}&book=${encodeURIComponent(book)}&limit=${limit}&min_both_extant=${minBoth}`, 120000);
-  }catch(e){
-    document.getElementById('relListBody').innerHTML=`<p style="color:var(--err);font-size:13px">${apiErrorMessage(e)}</p>`;
-    return;
-  }
-  if(!d.found){
-    document.getElementById('relListBody').innerHTML=`<p style="color:var(--warn);font-size:13px">⚠ ${d.reason}</p>`;
-    return;
-  }
-  lastRelatives=d;
-  renderRelSvg(d);
-  document.getElementById('relListBody').innerHTML=
-    `<div class="real-note" style="margin-bottom:8px">${d.count} witness${d.count===1?'':'es'} share ≥${minBoth} real verses with ${d.base_code} in ${d.book}, ranked by exact-match agreement rate. No genealogical priority is asserted — this is measured textual agreement only.</div>`+
-    d.relatives.map((rel,i)=>{
-      const w=WIT_BY_CODE[rel.code]||{name:rel.witness,tier:''};
-      return `<div class="attest-row">
-        <span class="attest-rank">${i+1}</span>
-        <span class="attest-code">${rel.code}</span>
-        <span class="attest-name">${w.name}<span style="color:var(--ink4);font-size:10px"> · ${w.tier||''}</span></span>
-        <span class="agree-bar"><span class="agree-fill" style="width:${rel.agreement_pct}%">${rel.agreement_pct}%</span></span>
-        <span class="attest-n">${rel.exact_match_verses}/${rel.both_extant_verses} vs</span>
-      </div>`;
-    }).join('') || '<p style="color:var(--ink3);font-size:13px">No relatives found at this threshold.</p>';
-}
-function renderRelSvg(d){
-  const wrap=document.getElementById('relSvgWrap');
-  if(!d.relatives.length){ wrap.innerHTML=''; return; }
-  const top=d.relatives.slice(0,10);
-  const W=Math.max(wrap.clientWidth||700,400), H=200, hubX=W/2, hubY=36;
-  const gap=W/(top.length+1);
-  let svg=`<svg id="relSvg" viewBox="0 0 ${W} ${H}">`;
-  top.forEach((rel,i)=>{
-    const x=gap*(i+1), y=H-40;
-    const w=Math.max(1,rel.agreement_pct/100*6);
-    const opac=Math.max(.25,rel.agreement_pct/100);
-    svg+=`<line class="hub-edge" x1="${hubX}" y1="${hubY}" x2="${x}" y2="${y}" stroke-width="${w}" stroke-opacity="${opac}"/>`;
-  });
-  svg+=`<g class="hub-node"><circle cx="${hubX}" cy="${hubY}" r="22" fill="#B8860B"/><text x="${hubX}" y="${hubY+4}">${d.base_code}</text></g>`;
-  top.forEach((rel,i)=>{
-    const x=gap*(i+1), y=H-40;
-    svg+=`<g class="hub-node"><circle cx="${x}" cy="${y}" r="16" fill="#6a5a30" fill-opacity=".85"/><text x="${x}" y="${y+4}" style="font-size:9.5px">${rel.code}</text></g>`;
-    svg+=`<text x="${x}" y="${y+30}" style="font-family:'JetBrains Mono',monospace;font-size:9px;fill:var(--ink3);text-anchor:middle">${rel.agreement_pct}%</text>`;
-  });
-  svg+='</svg>';
-  wrap.innerHTML=svg;
-}
-function exportRelativesCSV(){
-  const d=lastRelatives; if(!d){ toast('Run Search first.'); return; }
-  const rows=[['rank','code','witness','both_extant_verses','exact_match_verses','agreement_pct']];
-  d.relatives.forEach((r,i)=>rows.push([i+1,r.code,r.witness,r.both_extant_verses,r.exact_match_verses,r.agreement_pct]));
-  downloadCSV(`find-relatives_${d.base_code}_${d.book.replace(/\s+/g,'_')}.csv`,rows);
-  toast('Exported relatives CSV');
-}
-
-/* ── misc ── */
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
-async function probeAPI(){const pill=document.getElementById('apiPill');if(!pill)return;try{const r=await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(r.ok){pill.className='pill live';pill.innerHTML='<span class="dot"></span> Active';return;}}catch(e){}pill.className='pill warn';pill.innerHTML='<span class="dot"></span> Offline';}
-
-populateAll();
-probeAPI();setInterval(probeAPI,9000);
-</script>
-<script src="shared-banner.js"></script>
-</body>
-</html>
+function place() { var W = svg.clientWidth, H = svg.clientHeight; L.forEach(function (p) { var a = POS[p.a], b = POS[p.b]; if (!p.e || !a || !b) return; p.e.setAttribute("x1", a[0] * W); p.e.setAttribute("y1", a[1] * H); p.e.setAttribute("x2", b[0] * W); p.e.setAttribute("y2", b[1] * H); if (p.t) { p.t.setAttribute("x", (a[0] + b[0]) / 2 * W); p.t.setAttribute("y", (a[1] + b[1]) / 2 * H - 3); } }); Object.keys(DOT).forEach(function (i) { var d = DOT[i], p = POS[i]; if (!p) return; d[0].setAttribute("cx", p[0] * W); d[0].setAttribute("cy", p[1] * H); if (!d[1]) return; d[1].setAttribute("x", Math.max(8 + (d[2] = d[2] || d[1].getComputedTextLength() / 2), Math.min(W - 8 - d[2], p[0] * W))); d[1].setAttribute("y", p[1] * H + (p[1] > .5 ? 28 : -17)); }); }
+var last = 0; function frame(t) { if (RUN && D && t - last > 15 && !document.hidden) { last = t; step(); place(); } requestAnimationFrame(frame); }
+$("mv").onclick = function () { RUN = !RUN; HEAT = Math.max(.5, HEAT); this.textContent = RUN ? "Pause" : "Move"; this.setAttribute("aria-pressed", String(RUN)); }; if (!RUN) { $("mv").textContent = "Move"; $("mv").setAttribute("aria-pressed", "false"); } $("sh").onclick = function () { Object.keys(DOT).forEach(function (k) { POS[k] = [.1 + .8 * Math.random(), .12 + .74 * Math.random()]; VEL[k] = [0, 0]; }); HEAT = 1; if (!RUN) $("mv").click(); };
+svg.onpointerdown = function (e) { var d = e.target.dataset; if (d.w) { dr = d.w; svg.setPointerCapture(e.pointerId); } else if (d.c) { SC = d.c; load(); } else if (d.k !== undefined && VW !== "tree") { var p = L[d.k]; p.key ? open(p.key[0], p.key[1]) : open(p.a, p.b); } }; svg.onpointermove = function (e) { if (!dr) { var d = e.target.dataset, p = d && d.k !== undefined ? L[d.k] : null; if (d && d.c && PR && PR.bell) { var ch = PR.bell.chapters.find(function (c) { return c[0] === d.c; }); return tip(e, ch ? "<b>" + esc(ref(d.c + ".0").replace(":0", "")) + "</b><br>" + ch[1].toFixed(1) + "% of " + n(ch[2]) : ""); } return tip(e, p ? p.tip || "<b>" + esc(nm(p.a)) + " and " + esc(nm(p.b)) + "</b><br>" + (LN[LV] || LTX[LY][0]) + " " + f1(pct(p[LV])) + "%, " + n(p.w[1]) + (LY ? " places" : " words in common") : ""); } var r = svg.getBoundingClientRect(); POS[dr] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; HEAT = Math.max(HEAT, .7); place(); }; svg.onpointerup = function () { dr = null; }; svg.onpointerleave = function (e) { tip(e, ""); }; addEventListener("resize", function () { place(); if (PR && !LY) { bell(); if (VW === "line") bible(); } }); window.figures = function () { if (!D) return []; var K = LY ? ["x"] : ["e", "c", "w", "k", "p", "v"], H = ["Witness A", "Witness B"].concat(LY ? [LTX[LY][0] + " same", "Places", "Percent", "Chance percent"] : [].concat.apply([], K.map(function (k) { return [LN[k] + " same", "of", LN[k] + " %"]; }))); var o = [{ name: "All pairs, " + (LY ? LTX[LY][0] : where()), rows: [H].concat(D.pairs.map(function (p) { return [nm(p.a), nm(p.b)].concat(LY ? [p.x[0], p.x[1], +(pct(p.x) || 0).toFixed(2), p.ch == null ? "" : p.ch] : [].concat.apply([], K.map(function (k) { return [p[k][0], p[k][1], p[k][1] ? +(100 * p[k][0] / p[k][1]).toFixed(3) : ""]; }))); })) }, { name: "Witnesses", rows: [["Number", "Name", "Date", "Source", "Words", "Note"]].concat(D.witnesses.map(function (w) { return [w.node || "", w.name, w.date, w.sort, w.words || "", w.note || ""]; })) }]; if (PR && !LY && PR.bell) o.push({ name: "Chapters " + nm(PR.a.id) + " " + nm(PR.b.id), rows: [["Chapter", LN[PR.level] + " %", "Compared"]].concat(PR.bell.chapters) }); if (PR && !LY) o.push({ name: "Differences " + nm(PR.a.id) + " " + nm(PR.b.id), rows: [["Place", nm(PR.a.id), nm(PR.b.id), "Sort", "Standard"]].concat(PR.places.map(function (r) { return [r[0], r[1], r[2], r[3], r[4]]; })) }); if (TR) o.push({ name: "Tree branches", rows: [["From", "To", "Length", "Returns in 100"]].concat(TR.edges.map(function (e) { return [e.a, e.b, e.len, e.firm == null ? "" : e.firm]; })) }); return o; };
+get("/scriptorium/codices", 90000).then(function (d) { pill(true); d.books.forEach(function (b) { BN[b.code] = b.name; CHS[b.code] = b.chapters; }); $("bk").innerHTML = '<option value="all">Whole Tanakh</option>' + d.books.map(function (b) { return '<option value="' + b.code + '">' + esc(b.name) + "</option>"; }).join(""); if (!SEL) SEL = ["MG1525", "Leningrad"]; load(); requestAnimationFrame(frame); }).catch(function () { pill(false); $("st").textContent = "These tables are kept on the project computer. Open the live version there."; });
+</script><script src="shared-banner.js"></script></body></html>

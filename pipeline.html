@@ -52,6 +52,16 @@ var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo"
 function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
 addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
 function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
+};
+Gold.style();
 
 var ST = { IDLE: ["", "Idle"], PENDING: ["", "Queued"], RUNNING: ["ok", "Working"], AWAITING_APPROVAL: ["no", "Needs approval"], SUCCESS: ["ok", "Done"], FAILED: ["no", "Failed"], REJECTED: ["", "Rejected"] };
 function tag(s) { var x = ST[s] || ["", s]; return '<span class="tag ' + x[0] + '">' + x[1] + "</span>"; }

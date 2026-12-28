@@ -34,6 +34,7 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 .sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
 .go{margin-top:auto;padding-top:10px}
+.libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
 main{padding-top:0}
 .hero{position:relative;margin:0 calc(50% - 50vw);border-bottom:1px solid var(--bdr);overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,253,248,.96) 45%,rgba(255,253,248,.72)),url(assets/sassoon1053_neh8_bg.jpg) 50% 18%/cover}
@@ -72,8 +73,18 @@ var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo"
 function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
 addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
 function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
+};
+Gold.style();
 
-var TI = [["01", "Proto-Semitic roots", "Umm el-Marra, Wadi el-Hol, Serabit el-Khadim, the Gezer Calendar, the Mesha Stele, Ketef Hinnom"], ["02", "Second Temple witnesses", "Dead Sea Scrolls, the Great Isaiah Scroll, Murabba'at and Nahal Hever, the Samaritan Pentateuch, the Cairo Genizah"], ["03", "Masoretic traditions", "Aleppo, Leningrad, Sassoon 1053, Cairo, the Tiberian, Babylonian and Palestinian traditions, and nine lost codices known from quotations"], ["04", "Sephardic Targum", "Sephardic witnesses with Targum, between the codices and the printed Bibles"], ["05", "Printed and critical editions", "The Rabbinic Bibles, Ginsburg, and the 1525 Second Rabbinic Bible as baseline"], ["06", "Translations", "Septuagint, Peshitta, Vulgate and English versions"], ["07", "Commentaries", "Historical and modern commentary on the variants"]];
+var TI = [["01", "Proto-Semitic roots", "Umm el-Marra, Wadi el-Hol, Serabit el-Khadim, the Gezer Calendar, the Mesha Stele, Ketef Hinnom"], ["02", "Second Temple witnesses", "Dead Sea Scrolls, the Great Isaiah Scroll, Murabba'at and Nahal Hever, the Samaritan Pentateuch, the Cairo Genizah"], ["03", "Masoretic traditions", "Aleppo, Leningrad, Sassoon 1053, Cairo, the Tiberian, Babylonian and Palestinian traditions, and nine lost codices known from quotations"], ["04", "Sephardic Targum", "Sephardic witnesses with Targum, between the codices and the printed Bibles"], ["05", "Printed and critical editions", "The Rabbinic Bibles, Ginsburg, and Principia, the Second Rabbinic Bible of 1525"], ["06", "Translations", "Septuagint, Peshitta, Vulgate and English versions"], ["07", "Commentaries", "Historical and modern commentary on the variants"]];
 $("tiers").innerHTML = TI.map(function (t) { return "<li><b>" + t[1] + "</b><span>" + esc(t[2]) + '</span><a class="b" href="reader.html?nodes=' + t[0] + '">Open</a></li>'; }).join("");
 $("jump").onsubmit = function (e) { e.preventDefault(); location.href = "reader.html?q=" + encodeURIComponent($("q").value.trim() || "Neh 8:5"); };
 if (!LOCAL) document.querySelectorAll(".lo").forEach(function (a) { a.remove(); });

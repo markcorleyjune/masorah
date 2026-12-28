@@ -12,8 +12,8 @@
     ["Workbench", "s:workbench.html", [
       ["Overview", ""], ["Workbench", "s:workbench.html"], ["Juri and the agents", "g:juri"], ["Chat", "s:chat.html"], ["Archives", "s:archives.html"],
       ["Transcribe", ""], ["Scriptorium", "s:scriptorium.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Pipeline", "s:pipeline.html"],
-      ["Check", ""], ["Characters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Damaged letters", "g:damaged"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
-      ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Coherence", "s:coherence.html"], ["Graph", "s:graph.html"],
+      ["Check", ""], ["Quick check", "g:quick"], ["Characters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
+      ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Principia, the proof", "s:principia.html"], ["Coherence", "s:coherence.html"], ["Agreement graph", "s:graph.html"],
       ["Study", ""], ["Provenance", "s:provenance.html"], ["Paleography", "s:paleography.html"], ["Analysis", "s:analysis.html"],
       ["Run the agents", ""], ["Dashboard", "g:gateway/dash"], ["Approvals and calls", "g:gateway/calls"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["Policies", "g:gateway/policies"], ["AI Registry", "g:registry"], ["Cost control", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"]]],
     ["Output", "g:publish", [["Publish to masorah.io", "g:publish"], ["Results to download", "s:output.html"], ["Research findings", "g:hina"]]]
