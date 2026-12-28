@@ -1,0 +1,61 @@
+{
+  "corpus_name": "Masorah Corpus",
+  "corpus_codex": "Sassoon 1053",
+  "schema_ver": "42",
+  "researcher": "Mark Corley, PhD Researcher, FAU Erlangen-Nurnberg (Dr. Lutz Edzard); external supervisor Dr. Nachum Dershowitz, Tel Aviv University",
+  "threshold": 0.18,
+  "pagexml_dir": "C:/Users/markc/Masora/01_Computational_Lab/1. Digital Archive/03c_Sassoon_1053/PageXML/page",
+  "hollow_file": "C:/Users/markc/Masora/01_Computational_Lab/1. Digital Archive/03c_Sassoon_1053/PageXML/hollow_nodes_manifest.txt",
+  "hocr_dir": "C:/Users/markc/Masora/01_Computational_Lab/1. Digital Archive/03c_Sassoon_1053/hocr",
+  "uxlc_dir": "C:/Users/markc/Masora/01_Computational_Lab/2. Computational Core/Standardized_Data/UXLC",
+  "bhs_dir": "",
+  "aleppo_dir": "",
+  "damascus_dir": "",
+  "out_xml": "C:/Users/markc/Masora/03. Interface and Analysis/Reports/Sassoon_1053_Reports/03cSassoon_1053_bak.xml",
+  "out_csv": "C:/Users/markc/Masora/03. Interface and Analysis/Reports/Sassoon_1053_Reports/Sassoon_1053_Tanakh.csv",
+  "out_master_csv": "",
+  "out_html": "C:/Users/markc/Masora/03. Interface and Analysis/Reports/Sassoon_1053_Reports/Sassoon_1053_Tanakh.html",
+  "json_dir": "C:/Users/markc/Masora/03. Interface and Analysis/Reports/Sassoon_1053_Reports",
+  "dashboard_html": "C:/Users/markc/Masora/03. Interface and Analysis/html/index.html",
+  "api_port": 7153,
+  "not_extant_rules": [],
+  "sanity_checks": [
+    [
+      "Gen",
+      10,
+      1
+    ],
+    [
+      "Gen",
+      10,
+      2
+    ],
+    [
+      "Gen",
+      20,
+      17
+    ],
+    [
+      "Dan",
+      6,
+      12
+    ]
+  ],
+  "lacuna_rules": [
+    {
+      "book": "Genesis",
+      "through_chapter": 9
+    }
+  ],
+  "orth_variants": [],
+  "transmission_pruning": {
+    "min_candidates": 3,
+    "max_candidates": 15,
+    "cons_ratio_min": 0.75,
+    "cons_ratio_max": 1.35,
+    "min_positional_locality": 0.4,
+    "min_rare_ngram_overlap": 0.1,
+    "min_line_adjacency": 0.0,
+    "rare_ngram_quantile": 0.2
+  }
+}

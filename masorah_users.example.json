@@ -1,0 +1,26 @@
+{
+  "admin": {
+    "salt": "7c27b21d30d9b243d740164efd7a2e02",
+    "pw_hash": "7aeb11e6d70e2ea16b7013069cc1ad4433e93c9bffcc5415a86d18450c21627a",
+    "level": 4,
+    "name": "Administrator (demo)",
+    "email": "admin@example.org",
+    "inst": "Demo instance"
+  },
+  "researcher": {
+    "salt": "02e355d05ea0626c8bc3dcb6aaa2594f",
+    "pw_hash": "0ac27a33b6313525178bca0509f71bcee64cb7956d26ac66d79adc1b1bd9b0ba",
+    "level": 3,
+    "name": "Researcher (demo)",
+    "email": "researcher@example.org",
+    "inst": "Demo instance"
+  },
+  "student": {
+    "salt": "a88414c85696869867f8943a48f94700",
+    "pw_hash": "b388a14aa4357704852fa84b516513515d6b4ef5455bc53ead262c310ab83939",
+    "level": 1,
+    "name": "Student Reader (demo)",
+    "email": "student@example.org",
+    "inst": "Demo instance"
+  }
+}
