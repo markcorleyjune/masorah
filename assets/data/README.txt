@@ -1,5 +1,5 @@
 Masorah: seven witnesses of the Hebrew Bible, aligned word for word
-Made on 2026-12-29 01:08
+Made on 2026-12-29 10:20
 
 For each codex there are three files with the same columns:
   ..._variants.csv    every reading that differs from the 1525 Bible or from the standard text
@@ -7,13 +7,13 @@ For each codex there are three files with the same columns:
   ..._all_words.zip   every word of the Tanakh, 305,507 lines
 Seven_side_by_side_variants.csv sets all seven beside each other at every word where at least one differs.
 
-05c_Principia_1525: 300,309 of 305,507 words aligned, 5,318 readings that differ from the 1525 reading or from the standard text
-03a_Aleppo: 190,611 of 305,507 words aligned, 17,254 readings that differ from the 1525 reading or from the standard text
-03b_Leningrad: 299,372 of 305,507 words aligned, 28,861 readings that differ from the 1525 reading or from the standard text
-03c_Sassoon_1053: 284,200 of 305,507 words aligned, 24,175 readings that differ from the 1525 reading or from the standard text
-03m_London_Or_4445: 75,496 of 305,507 words aligned, 7,725 readings that differ from the 1525 reading or from the standard text
-03n_Cairo_Prophets: 118,735 of 305,507 words aligned, 27,754 readings that differ from the 1525 reading or from the standard text
-03s_Petersburg_Prophets_916: 71,523 of 305,507 words aligned, 5,669 readings that differ from the 1525 reading or from the standard text
+05c_Principia_1525: 302,884 of 305,507 words aligned, 4,888 readings that differ from the 1525 reading or from the standard text
+03a_Aleppo: 191,055 of 305,507 words aligned, 14,646 readings that differ from the 1525 reading or from the standard text
+03b_Leningrad: 299,417 of 305,507 words aligned, 26,965 readings that differ from the 1525 reading or from the standard text
+03c_Sassoon_1053: 284,247 of 305,507 words aligned, 23,682 readings that differ from the 1525 reading or from the standard text
+03m_London_Or_4445: 75,727 of 305,507 words aligned, 6,959 readings that differ from the 1525 reading or from the standard text
+03n_Cairo_Prophets: 121,656 of 305,507 words aligned, 26,431 readings that differ from the 1525 reading or from the standard text
+03s_Petersburg_Prophets_916: 71,545 of 305,507 words aligned, 4,615 readings that differ from the 1525 reading or from the standard text
 
 How to read the files
   The readings were made by machine (Kraken, for Codex Sassoon also Transkribus) from page images. They have NOT been checked by a person unless the column checked_by_person says so.
