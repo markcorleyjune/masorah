@@ -46,7 +46,7 @@
 
   // ── The same line of chips on every page: services, graphics card, AI models, Juri. Each one opens the page behind it.
   function chips() {
-    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; var ban = document.querySelector('.banner'); if (!ban) return;
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || window.MasorahAdmin === false) return; var ban = document.querySelector('.banner'); if (!ban) return;
     var css = document.createElement('style'); css.textContent = '.mchips{display:flex;gap:7px;padding:0 2px 6px;overflow-x:auto;scrollbar-width:none;align-items:center}.mchips::-webkit-scrollbar{display:none}.mchips a{flex:none;font:500 12px/1.5 "JetBrains Mono",monospace;padding:2px 10px;border:1px solid #e2d3a6;border-radius:20px;background:#fff;color:#6a5a30;text-decoration:none;white-space:nowrap}.mchips a.on{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20}.mchips a.no{border-color:#c07000;background:#fff3e0;color:#8a4b00}.mchips a:hover{border-color:#B8860B}@media print{.mchips{display:none}}'; document.head.appendChild(css);
     var d = document.createElement('div'); d.className = 'mchips'; d.setAttribute('aria-label', 'State of the project computer'); ban.appendChild(d); var G = 'http://127.0.0.1:8080/ui#', A = location.port === '8000' ? '' : 'http://localhost:8000';
     function put(L) { d.innerHTML = ''; L.forEach(function (x) { var a = document.createElement('a'); a.href = x[2]; a.className = x[1]; a.textContent = x[0]; if (x[3]) a.title = x[3]; d.appendChild(a); }); window.dispatchEvent(new Event('resize')); }
@@ -127,17 +127,23 @@
   // Three levels. First: open to every visitor. Second: the workbench with its agents. Third: what comes out of it.
   // An entry without an address is a heading inside a menu.
   var ITEMS = [
-    ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Fonts", "s:fonts.html"], ["About", "s:about.html"], "|",
-    ["Juri", "g:juri"],
+    ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Glyphs", "s:fonts.html"], ["About", "s:about.html"], "|",
+    ["Juri", "g:juri", [
+      ["Juri and the agents", ""], ["Talk with Juri and Hina", "g:juri"], ["Skills and memory", "g:skills"], ["Approvals and calls", "g:gateway/calls"],
+      ["Run the agents", ""], ["Dashboard", "g:gateway/dash"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["AI Registry", "g:registry"],
+      ["Control", ""], ["Policies", "g:gateway/policies"], ["Cost control", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"]], "admin"],
     ["Workbench", "s:workbench.html", [
-      ["Overview", ""], ["Workbench", "s:workbench.html"], ["Juri and the agents", "g:juri"], ["Chat", "s:chat.html"], ["Archives", "s:archives.html"],
+      ["Overview", ""], ["Workbench", "s:workbench.html"], ["Chat", "s:chat.html"], ["Archives", "s:archives.html"],
       ["Transcribe", ""], ["Scriptorium", "s:scriptorium.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Pipeline", "s:pipeline.html"],
       ["Check", ""], ["Quick check", "g:quick"], ["Characters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
-      ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Principia, the proof", "s:principia.html"], ["Coherence", "s:coherence.html"], ["Agreement graph, drill-down", "s:graph.html"], ["Babylonian, Tiberian, print", "s:analysis.html"], ["Every manuscript, progress", "s:progress.html"], ["For Münster", "s:intf.html"],
-      ["Study", ""], ["Provenance", "s:provenance.html"], ["Paleography", "s:paleography.html"],
-      ["Run the agents", ""], ["Dashboard", "g:gateway/dash"], ["Approvals and calls", "g:gateway/calls"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["Policies", "g:gateway/policies"], ["AI Registry", "g:registry"], ["Cost control", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"]]],
+      ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Principia, the proof", "s:principia.html"], ["Coherence", "s:coherence.html"], ["Agreement graph, drill-down", "s:graph.html"], ["Scripts and traditions", "s:analysis.html"], ["Every manuscript, progress", "s:progress.html"], ["For Münster", "s:intf.html"],
+      ["Study", ""], ["Provenance", "s:provenance.html"], ["Paleography", "s:paleography.html"]]],
     ["Output", "g:publish", [["Publish to masorah.io", "g:publish"], ["Results to download", "s:output.html"], ["Research findings", "g:hina"]]]
   ];
+  // Everything under Juri is for the administrator: on the page of the Gateway, which this computer gives only to its owner, and on the site for a user of level 4. The agents have their own token.
+  function admin() { if (location.port === "8080") return true; if (!LOCAL) return false; try { var u = JSON.parse(sessionStorage.getItem("masorah_user") || "null"); return !u || +u.level >= 4; } catch (e) { return false; } }
+  var ADMIN = window.MasorahAdmin = admin(), CLOSED = ["architecture.html"];
+  if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
   if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x === "|" || x[1].charAt(0) !== "g" || x[2]; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g" && y[1] !== "s:intf.html"; }).filter(function (y, i, a) { return y[1] || a[i + 1] && a[i + 1][1]; })]; });
   function url(a) { return a.charAt(0) === "g" ? G + a.slice(2) : S + a.slice(2); }
   var css = '.mnav{display:flex;flex:1 1 0;min-width:0;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.mnav::-webkit-scrollbar{display:none}' +

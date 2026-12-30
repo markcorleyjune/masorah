@@ -140,6 +140,20 @@ window.Voice = (function () {
   }
   return { say: say, stop: stop, listen: listen, hush: function () { if (rec) rec.stop(); }, connect: connect, own: function () { return OWN; }, name: name, has: function (l) { return !!mine(l) || !!pick(l); }, can: !!S, hear: !!R, on: function (f) { on.push(f); }, audio: function () { return AU; } };
 })();
+/* Cuts a text into pieces of one language each, so that every piece is read by the right sounds. */
+Voice.parts = function (text) {
+  var RUN = [["he", /[\u0590-\u05ff\ufb1d-\ufb4f]/], ["ja", /[\u3040-\u30ff\u4e00-\u9fff\uff10-\uff5e々〆。、「」]/], ["th", /[\u0e00-\u0e7f]/], ["el", /[\u0370-\u03ff\u1f00-\u1fff]/], ["ar", /[\u0600-\u06ff]/], ["ru", /[\u0400-\u04ff]/], ["hi", /[\u0900-\u097f]/], ["uga", /[\ud800][\udf80-\udf9f]/]];
+  var STOP = { de: /\b(der|die|das|und|ist|nicht|ich|sie|ein|eine|mit|für|auf|wie|haben|wir|guten)\b/gi, es: /\b(el|los|las|que|es|una|para|con|por|muy|hola|está|estoy|pero|gracias)\b/gi, it: /\b(il|gli|che|è|sono|per|una|con|molto|ciao|questo|della|grazie|come)\b/gi, fr: /\b(le|les|des|est|une|pour|avec|vous|nous|je|très|bonjour|merci|dans|que)\b/gi, pt: /\b(os|uma|não|para|com|você|muito|olá|está|obrigada|isso)\b/gi, la: /\b(et|est|in|non|sunt|cum|quod|ad|enim|autem|deus|dixit|principio)\b/gi, en: /\b(the|and|is|of|to|you|that|it|for|with|are|have|in|on|was|this)\b/gi };
+  function latin(s) { var best = "en", top = 1; Object.keys(STOP).forEach(function (k) { var n = (s.match(STOP[k]) || []).length + (k === "en" ? .5 : 0) + (k === "de" && /[äöüß]/i.test(s) ? 1 : 0) + (k === "es" && /[ñ¿¡]/i.test(s) ? 2 : 0) + (k === "fr" && /[çœêù]/i.test(s) ? 1 : 0) + (k === "pt" && /[ãõ]/i.test(s) ? 2 : 0); if (n > top) { top = n; best = k; } }); return best; }
+  function of(c) { for (var i = 0; i < RUN.length; i++) if (RUN[i][1].test(c)) return RUN[i][0]; return /[\s\d.,;:!?%()'"’“”\-–]/.test(c) ? "" : "x"; }
+  var out = [], ja = /[\u3040-\u30ff]/.test(text); text = text.replace(/https?:\S+/g, "").replace(/[*_#`|•]/g, " ");
+  Array.from(text).forEach(function (c) { var k = of(c), l = out[out.length - 1]; if (k === "" && l) k = l.k; if (k === "x" && ja && l && l.k === "ja" && /\w/.test(c) && !/\s$/.test(l.t)) k = "ja"; if (l && (l.k === k || l.k === "")) { l.t += c; if (!l.k) l.k = k; } else out.push({ k: k, t: c }); });
+  var fin = []; out.forEach(function (p) {
+    if (!/[^\s.,;:!?()'"’“”\-–]/.test(p.t)) return; if (p.k === "el" && /[\u1f00-\u1fff]/.test(p.t)) p.k = "grc"; if (p.k !== "x" && p.k !== "") { fin.push({ t: p.t, lang: p.k }); return; }
+    p.t.split(/(?<=[.!?])\s+/).forEach(function (s) { var l = latin(s), b = "", old = /(?:^|\s)(?:[^\s]*[šṣṭḫʾʿṯḏẓġāēīūâêîû][^\s]*)/i; s.split(/((?:[^\s]*[šṣṭḫʾʿṯḏẓġāēīūâêîû][^\s]*(?:\s+|$)){2,})/i).forEach(function (x, i) { if (!x.trim()) return; fin.push({ t: x, lang: i % 2 && l !== "fr" ? "akk" : l }); }); });
+  });
+  return fin.reduce(function (a, p) { var l = a[a.length - 1]; if (l && l.lang === p.lang) l.t += " " + p.t; else a.push(p); return a; }, []);
+};
 /* Hebrew for the ear: no accents, and the Name read as is the custom. */
 Voice.hebrew = function (t) { return t.replace(/[\u0591-\u05AF\u05BD\u05C0]/g, "").replace(/\u05BE/g, " ").replace(/\[[^\]]*\]/g, function (m) { return m.slice(1, -1); }).replace(/י[\u05B0-\u05BC\u05C7]*ה[\u05B0-\u05BC\u05C7]*ו[\u05B0-\u05BC\u05C7]*ה[\u05B0-\u05BC\u05C7]*/g, "אֲדֹנָי"); };
 
