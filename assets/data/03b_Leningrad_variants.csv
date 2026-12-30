@@ -1315,6 +1315,7 @@
 17266,Gen.43.2,8,H935,הֵבִ֖יאוּ,הביאו,הביאו,הביא,הביאו,vav_or_yod,vav_or_yod,,,026B,101
 17269,Gen.43.2,11,H413,אֲלֵיהֶם֙,אליהם,אליהם,אלהם,אליהם,vav_or_yod,vav_or_yod,,,026B,70
 17271,Gen.43.2,13,H7725,שֻׁ֖בוּ,שבו,שבו,שבושבה,שבו,other_letters,no_word_probably_misread,,,026B,70
+17272,Gen.43.2,14,H7666,שִׁבְרוּ־,שברו,שברו,ושברו,שברו,vav_or_yod,vav_or_yod,,,026B,137
 17278,Gen.43.3,3,H3063,יְהוּדָ֖ה,יהודה,יהודה,יויהודה,יהודה,vav_or_yod,vav_or_yod,,,026B,76
 17324,Gen.43.6,9,,לָכֶ֖ם,לכם,לכם,לנסאח,לכם,other_letters,no_word_probably_misread,,,026B,87
 17327,Gen.43.7,2,H7592,שָׁא֣וֹל,שאול,שאל,שאול,שאול,vav_or_yod,same,,,026B,88
@@ -1976,6 +1977,7 @@
 26472,Exod.15.14,2,H5971,עַמִּ֖ים,עמים,עמים,ועמים,עמים,vav_or_yod,vav_or_yod,,,040A,84
 26489,Exod.15.15,12,H3667,כְנָֽעַן׃,כנען,כנען,בנען,כנען,other_letters,no_word_probably_misread,,,040B,12
 26492,Exod.15.16,3,H367,אֵימָ֙תָה֙,אימתה,אימתה,אימתהו,אימתה,vav_or_yod,vav_or_yod,,,040B,136
+26493,Exod.15.16,4,H6343,וָפַ֔חַד,ופחד,וכחד,ופחד,ופחד,other_letters,same,,,040B,147
 26499,Exod.15.16,10,H5674,יַעֲבֹ֤ר,יעבר,יעבר,עבר,יעבר,vav_or_yod,vav_or_yod,,,040B,13
 26509,Exod.15.17,3,H2022,בְּהַ֣ר,בהר,בהר,בהרן,בהר,other_letters,no_word_probably_misread,,,040B,23
 26516,Exod.15.17,10,H136,אֲדֹנָ֖י,אדני,אדני,שאדני,אדני,other_letters,no_word_probably_misread,,,040B,29
@@ -1995,6 +1997,7 @@
 26591,Exod.15.23,7,H4785,מִמָּרָ֔ה,ממרה,כמרה,מכה,ממרה,other_letters,other_letters,,,040B,95
 26595,Exod.15.23,11,H5921,עַל־,על,על,עלם,על,other_letters,other_letters,,,040B,95
 26599,Exod.15.23,15,H4785,מָרָֽה׃,מרה,מרה,מר,מרה,other_letters,other_letters,,,040B,141
+26601,Exod.15.24,2,H5971,הָעָ֛ם,העם,העם,העי,העם,other_letters,other_letters,,,040B,148
 26603,Exod.15.24,4,H4872,מֹשֶׁ֥ה,משה,משה,למשה,משה,other_letters,other_letters,,,040B,142
 26616,Exod.15.25,10,H4985,וַֽיִּמְתְּק֖וּ,וימתקו,וימתקו,תקו,וימתקו,other_letters,no_word_probably_misread,,,040B,143
 26617,Exod.15.25,11,H4325,הַמָּ֑יִם,המים,זמים,המים,המים,other_letters,same,,,040B,143
