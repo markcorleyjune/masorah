@@ -1,372 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Workbench</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Workbench</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--base:16px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{font-size:var(--base);scroll-behavior:smooth}
-body{
-  font-family:'EB Garamond',Georgia,serif;
-  background:
-    radial-gradient(ellipse at top, var(--gold-pale) 0%, transparent 50%),
-    linear-gradient(180deg,var(--cream) 0%, #f4eedd 100%);
-  background-attachment:fixed;
-  color:var(--ink);min-height:100vh;
-}
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
-/* ── HEADER BANNER ─────────────────────────────────── */
-.banner{
-  background:linear-gradient(180deg,var(--paper) 0%, var(--gold-bg) 100%);
-  border-bottom:3px double var(--gold);
-  padding:0 28px;
-  position:sticky;top:0;z-index:100;
-  box-shadow:var(--shadow);
-}
-.banner-row{
-  display:flex;align-items:center;gap:18px;
-  height:78px;max-width:1700px;margin:0 auto;
-}
-.brand{display:flex;align-items:center;gap:14px;padding-right:18px;border-right:1px solid var(--bdr)}
-.brand-glyph{
-  font-family:'Frank Ruhl Libre',serif;font-size:42px;color:var(--gold);
-  line-height:1;text-shadow:1px 1px 0 #fff, 2px 2px 4px rgba(120,90,20,.2);
-}
-.brand-text h1{
-  font-family:'Cinzel',serif;font-size:22px;font-weight:700;
-  color:var(--ink);letter-spacing:.06em;line-height:1.1;
-}
-.brand-text p{font-size:11px;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+.libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
-.nav{display:flex;gap:1px;flex:1;overflow-x:auto}
-.nav::-webkit-scrollbar{height:0}
-.nav a{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:8px 13px;font-size:14px;color:var(--ink2);
-  text-decoration:none;border-radius:var(--r);
-  font-family:'EB Garamond',serif;font-weight:500;
-  white-space:nowrap;transition:all .14s;
-  border:1px solid transparent;
-}
-.nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}
-.nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk);box-shadow:var(--shadow-sm)}
-.nav-ico{font-size:13px;opacity:.9}
+.seg{display:inline-flex;border:1px solid var(--bdr);border-radius:8px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:var(--paper);padding:6px 12px;font:600 .84rem 'Cinzel',serif;color:var(--ink2);cursor:pointer}.seg button[aria-pressed=true]{background:var(--gold-dk);color:#fff}
+.key span{display:inline-flex;align-items:center;gap:5px}.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sec{margin-top:32px}.sec>p{max-width:88ch}.lead{max-width:80ch}.sc{overflow-x:auto}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}.hb{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate;font-size:1.22em}
+.ctl{display:flex;gap:9px 14px;flex-wrap:wrap;align-items:center;margin:10px 0}
 
-.status-cluster{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 11px;border-radius:20px;font-size:11px;
-  font-family:'JetBrains Mono',monospace;font-weight:500;
-  border:1px solid var(--bdr);background:var(--paper);
-}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
-.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-.font-ctrl{display:flex;align-items:center;border:1px solid var(--bdr);border-radius:20px;background:var(--paper);overflow:hidden}
-.font-ctrl button{
-  border:none;background:transparent;padding:5px 11px;cursor:pointer;
-  font-family:'Cinzel',serif;font-weight:600;color:var(--gold-dk);
-  transition:background .14s;
-}
-.font-ctrl button:hover{background:var(--gold-pale)}
-.font-ctrl .sz{font-size:11px;padding:5px 9px;color:var(--ink3);border-left:1px solid var(--bdr);border-right:1px solid var(--bdr);min-width:46px;text-align:center}
-
-.user{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
-.user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:13px}
-.user-n{font-size:12px;color:var(--ink2)}
-.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
-.logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r);font-family:'EB Garamond',serif}
-.logout:hover{color:var(--err)}
-
-/* ── HERO ─────────────────────────────────── */
-.hero{
-  max-width:1700px;margin:24px auto 0;padding:0 28px;
-}
-.hero-card{
-  background:linear-gradient(135deg,#fdf8e8 0%, #fbf3d4 100%);
-  border:1px solid var(--bdr2);
-  border-radius:var(--r3);
-  padding:26px 32px;
-  position:relative;overflow:hidden;
-  box-shadow:var(--shadow);
-}
-.hero-card::before{
-  content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;
-  background:radial-gradient(circle,rgba(184,134,11,.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;position:relative}
-.hero-title{font-family:'Cinzel',serif;font-size:26px;color:var(--gold-dk);font-weight:600;line-height:1.2;margin-bottom:8px}
-.hero-title .em{color:var(--ink);font-style:italic}
-.hero-sub{font-size:15px;line-height:1.65;color:var(--ink2);max-width:880px}
-.hero-sub strong{color:var(--ink);font-weight:600}
-.hero-meta{display:flex;gap:10px}
-.hero-meta-card{
-  flex:1;background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);
-  padding:11px 14px;text-align:center;
-}
-.hero-meta-card .v{font-family:'Cinzel',serif;font-size:20px;color:var(--gold);font-weight:700;line-height:1}
-.hero-meta-card .k{font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
-.hero-meta-card .x{font-size:10px;color:var(--ink4);margin-top:2px}
-
-/* ── PIPELINE BAR ─────────────────────────────────── */
-.pipe-bar{
-  max-width:1700px;margin:18px auto 0;padding:0 28px;
-}
-.pipe-card{
-  background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);
-  padding:14px 20px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-sm);
-}
-.pipe-tag{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-dk);font-weight:600}
-.pipe-track{flex:1;height:8px;background:var(--gold-bg);border-radius:4px;overflow:hidden;border:1px solid var(--bdr)}
-.pipe-fill{height:100%;background:linear-gradient(90deg,var(--gold) 0%,var(--amber) 100%);width:0%;transition:width .6s ease;border-radius:4px}
-.pipe-stat{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3)}
-.pipe-link{font-family:'Cinzel',serif;font-size:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}
-.pipe-link:hover{border-bottom-color:var(--gold)}
-
-/* ── STAT TILES ─────────────────────────────────── */
-.stats{max-width:1700px;margin:18px auto 0;padding:0 28px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.stat{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px 20px;position:relative;overflow:hidden;transition:.18s}
-.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold)}
-.stat .num{font-family:'Cinzel',serif;font-size:34px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.02em}
-.stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
-.stat .sub{font-size:11px;color:var(--ink4);margin-top:4px;font-style:italic}
-.stat::after{content:'';position:absolute;top:0;right:0;width:50px;height:50px;background:radial-gradient(circle at top right,var(--gold-glow),transparent);opacity:.5}
-
-/* ── COHERENCE PRIORITIES ─────────────────────────────────── */
-.section{max-width:1700px;margin:24px auto 0;padding:0 28px}
-.section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px}
-.section h2 .ico{color:var(--gold)}
-
-.coh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.coh{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px 20px;transition:.18s}
-.coh:hover{border-color:var(--gold);box-shadow:var(--shadow-sm)}
-.coh-pri{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
-.coh h3{font-family:'Cinzel',serif;font-size:16px;color:var(--ink);margin:6px 0 10px;font-weight:600}
-.coh p{font-size:13px;line-height:1.55;color:var(--ink2)}
-.coh em{color:var(--gold-dk);font-style:italic}
-
-/* ── MODULES ─────────────────────────────────── */
-.mod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.mod{
-  position:relative;background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);
-  padding:18px 14px;text-align:center;text-decoration:none;color:var(--ink);transition:.2s;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-}
-.mod:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow);background:var(--gold-pale)}
-.mod .ico{font-size:26px;color:var(--gold);margin-bottom:4px}
-.mod .nm{font-family:'Cinzel',serif;font-size:14px;font-weight:600;color:var(--ink)}
-.mod .ds{font-size:10px;color:var(--ink3);min-height:24px;line-height:1.3}
-.mod .dot{position:absolute;top:8px;left:8px;width:7px;height:7px;border-radius:50%}
-.mod .dot.ok{background:#2e7d32;box-shadow:0 0 0 2px #e8f5e9}
-.mod .dot.warn{background:#e65100;box-shadow:0 0 0 2px #fff3e0}
-.mod .lvl{position:absolute;top:8px;right:8px;font-size:9px;background:var(--gold-pale);color:var(--gold-dk);padding:2px 6px;border-radius:9px;font-family:'JetBrains Mono',monospace;border:1px solid var(--bdr)}
-
-/* ── FOOTER ─────────────────────────────────── */
-footer{max-width:1700px;margin:32px auto;padding:24px 28px;border-top:1px solid var(--bdr);text-align:center}
-footer p{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
-footer .heb{font-family:'Frank Ruhl Libre',serif;font-size:18px;color:var(--gold);margin-bottom:6px}
-
-/* ── RESPONSIVE / FONT SCALE ─────────────────────────────────── */
-@media (max-width:1300px){
-  .stats,.mod-grid{grid-template-columns:repeat(3,1fr)}
-  .coh-grid{grid-template-columns:1fr}
-  .hero-grid{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<!-- ═══ BANNER ═══════════════════════════════ -->
-<header class="banner">
-  <div class="banner-row">
-    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer">
-      <div class="brand-glyph">מָסוֹרָה</div>
-      <div class="brand-text">
-        <h1>Masorah</h1>
-      </div>
-    </div>
-
-    <nav class="nav">
-      <a href="architecture.html"><span class="nav-ico">⧉</span> Arch</a>
-      <a href="transcriber.html"><span class="nav-ico">✍</span> Transcriber</a>
-      <a href="pipeline.html"><span class="nav-ico">⫯</span> Pipeline</a>
-      <a href="annotate.html"><span class="nav-ico">▤</span> Annotate</a>
-      <a href="provenance.html"><span class="nav-ico">⟳</span> Provenance</a>
-      <a href="paleography.html"><span class="nav-ico">◉</span> Paleography</a>
-      <a href="coherence.html"><span class="nav-ico">⋔</span> Coherence</a>
-      <a href="analysis.html"><span class="nav-ico">∿</span> Analysis</a>
-      <a href="chat.html"><span class="nav-ico">◍</span> Chat</a>
-      <a href="graph.html"><span class="nav-ico">⌬</span> Graph</a>
-      <a href="reader.html"><span class="nav-ico">▦</span> Reader</a>
-      <a href="publish.html"><span class="nav-ico">⥤</span> Publish</a>
-    </nav>
-
-    <div class="status-cluster">
-      <span class="pill live" id="apiPill"><span class="dot"></span> Active</span>
-      <div class="font-ctrl" title="Adjust UI scale">
-        <button onclick="scale(-1)" aria-label="Decrease">A−</button>
-        <span class="sz" id="szLbl">100%</span>
-        <button onclick="scale(+1)" aria-label="Increase">A+</button>
-      </div>
-      <div class="user">
-        <div class="user-av">M</div>
-        <span class="user-n">Mark Corley</span>
-        <span class="user-lvl">L4</span>
-      </div>
-      <button class="logout" onclick="masorahLogout()">Logout</button>
-    </div>
-  </div>
-</header>
-
-<!-- ═══ HERO ═══════════════════════════════ -->
-<section class="hero">
-  <div class="hero-card">
-    <div class="hero-grid">
-      <div>
-        <h1 class="hero-title">A Comparative Analysis of Tanakh Textual Variants <span class="em">— PhD Research Platform</span></h1>
-        <p class="hero-sub">
-          Diachronic Transmission of the Masoretic Text and DSS Traditions (2nd Millennium BCE – 1525 CE) through Digital, Material, and Statistical Approaches, within a Triangulated Provenance Framework and with Reference to a "Masoretic Code." Principia, the standard exemplar used as the baseline in print: <strong>Second Rabbinic Bible / Miqraʾot Gedolot (Ben Ḥayyim, 1525)</strong>. Comparison, after Breuer: <strong>the Aleppo Codex</strong>. Mark A. Corley Jr. · FAU Erlangen-Nürnberg, external supervision TAU · Target 2029.
-        </p>
-      </div>
-      <div class="hero-meta">
-        <div class="hero-meta-card"><div class="v">2029</div><div class="k">FAU</div><div class="x">Dr. Edzard</div></div>
-        <div class="hero-meta-card"><div class="v">05c</div><div class="k">Principia</div><div class="x">Mikraot Gedolot 1525</div></div>
-              </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PIPELINE ═══════════════════════════════ -->
-<section class="pipe-bar"><div class="pipe-card"><span class="pipe-tag">⚙ Agents</span><div class="pipe-track"><div class="pipe-fill" id="pipeFill" style="width:0;animation:none"></div></div><span class="pipe-stat" id="pipeStat">Asking the Gateway…</span><a class="pipe-link" href="pipeline.html">View Pipeline →</a></div></section>
-<!-- ═══ STATS, live from the project files ═══ -->
-<section class="stats" id="liveStats"></section>
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:end}.fig{display:flex;gap:26px;flex-wrap:wrap;justify-content:flex-end}.fig div b{display:block;font:600 1.7rem/1.15 'Cinzel',serif;color:var(--gold-dk)}.fig div{font-size:.95rem;color:var(--ink2);max-width:150px}
+.way{list-style:none;margin-top:26px;border-top:3px double var(--gold)}.way>li{display:grid;grid-template-columns:52px 230px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--bdr)}.way .no{font:700 2.1rem/1 'Cinzel',serif;color:var(--gold)}.way h2{margin:0 0 3px}.way h2+p{color:var(--ink2);margin:0;font-size:1rem;line-height:1.4}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:4px 16px}.tl a{display:block;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;border:1px solid transparent}.tl a:hover,.tl a:focus-visible{background:var(--gold-pale);border-color:var(--bdr)}.tl b{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);display:block}.tl span{font-size:.97rem;line-height:1.35;display:block;color:var(--ink2)}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}.rl h3{margin-top:0}
+@media(max-width:900px){.top,.way>li{grid-template-columns:1fr;gap:8px}.fig{justify-content:flex-start}}
+</style><main class="wrap"><div class="top"><div><h1 class="t">Workbench</h1><p class="lead" style="margin-bottom:0">From the page to the variant: transcribe, check, align, compare, explain. Principia is the Second Rabbinic Bible of 1525, the comparison text is the Aleppo Codex, after Breuer.</p></div><div class="fig" id="fig" aria-live="polite"></div></div>
+<ol class="way" id="way"></ol>
+<section class="sec"><h2>How readings are weighed</h2><div class="rl"><div><h3>1. Agreement and transmission</h3><p>Readings with the most stable agreement along streams that can be traced stand first. Principia, 05c, is the anchor. A traceable agreement of manuscripts comes before an earlier or a reconstructed witness.</p></div><div><h3>2. What a scribe would do</h3><p>Prefer the reading that best explains how the others arose: harmonising, assimilation, omission, smoothing, expansion.</p></div><div><h3>3. The harder reading</h3><p>Only when the first two leave the question open. Scribes make things easy; they seldom make them hard.</p></div></div></section></main>
 <script>
-(function(){const A='http://localhost:8000/api/v1',n=x=>Number(x||0).toLocaleString(),T=['num','lbl','sub'];
-Promise.all([fetch(A+'/loop',{signal:AbortSignal.timeout(20000)}).then(r=>r.json()),fetch(A+'/reader/texts',{signal:AbortSignal.timeout(20000)}).then(r=>r.json())]).then(([d,t])=>{if(!d.found)throw 0;const w=d.witnesses,rd=w.reduce((a,x)=>a+(x.read||0),0),al=w.reduce((a,x)=>a+(x.pages||0),0),run=d.steps.filter(x=>x.state==='RUNNING'),q=d.standard||{},own=t.texts.filter(x=>x.texts>1&&x.kind!=='copy');
-document.getElementById('pipeFill').style.width=(al?100*rd/al:0)+'%';document.getElementById('pipeStat').textContent=(run.length?run.map(x=>x.agent+' is working').join(', '):'No agent is working now')+'. '+n(rd)+' of '+n(al)+' codex pages read';
-document.getElementById('liveStats').innerHTML=[[n(own.length),'Texts to read','besides '+t.texts.filter(x=>x.kind==='copy').length+' files that copy a modern edition'],[n(d.sassoon_words),'Sassoon words aligned','machine reading'],[n((q.rule||0)+(q.supported||0)+(q.presumed||0)),'Words agreed','with the Aleppo standard, by Juri'],[n(q.ask),'Words for you','in Word review'],[n(q.mark),'Words checked','by you, on the image']].map(x=>'<div class="stat">'+x.map((v,i)=>'<div class="'+T[i]+'">'+v+'</div>').join('')+'</div>').join('');
-}).catch(()=>{document.getElementById('pipeStat').textContent='The live figures need the project computer';});})();
-</script>
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill() { }   // no state of services on these pages
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
+};
+Gold.style();
 
-<!-- ═══ COHERENCE LOGIC ═══════════════════════════════ -->
-<section class="section">
-  <h2><span class="ico">⚖</span> Coherence Logic — Masoretic Code</h2>
-  <div class="coh-grid">
-    <div class="coh">
-      <div class="coh-pri">Priority 1 — Highest</div>
-      <h3>Convergence on Principia &amp; Transmissional Coherence</h3>
-      <p>Readings with greatest stable agreement across traceable transmission streams represent the most probable ancestral state. The <em>Principia, 05c (Ben Ḥayyim 1525)</em> is the primary coherence anchor. Higher coherence = more likely authentic continuity. Stable, traceable manuscript agreement takes priority over earlier or reconstructed witnesses.</p>
-    </div>
-    <div class="coh">
-      <div class="coh-pri">Priority 2 — Tie-Break</div>
-      <h3>Scribal Probability</h3>
-      <p>Prefer readings that best explain the emergence of competing variants through known scribal processes: harmonization, assimilation, omission, smoothing, expansion. The reading that most economically explains its rivals is preferred.</p>
-    </div>
-    <div class="coh">
-      <div class="coh-pri">Priority 3 — Final Tie-Break</div>
-      <h3>Lectio Difficilior</h3>
-      <p>The more difficult reading is preferred <em>only</em> when coherence and transcriptional probability remain functionally equal. Applied as final arbiter only. Scribes simplify; they rarely complicate.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ MODULES ═══════════════════════════════ -->
-<section class="section" style="margin-bottom:32px">
-  <h2><span class="ico">▦</span> Research Modules</h2>
-  <div class="mod-grid">
-    <a class="mod" href="transcriber.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">✍</div><div class="nm">Transcriber</div><div class="ds">Type or correct lines beside the image</div></a>
-    <a class="mod" href="annotate.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">▤</div><div class="nm">Annotate</div><div class="ds">Damaged letters and notes on the page · ink tools</div></a>
-    <a class="mod" href="architecture.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">⧉</div><div class="nm">Architecture</div><div class="ds">How the parts fit together</div></a>
-    <a class="mod" href="archives.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">📚</div><div class="nm">Archives</div><div class="ds">Faceted manuscript search &amp; BCV explorer</div></a>
-    <a class="mod" href="map.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">🗺</div><div class="nm">Map</div><div class="ds">Geographic witness distribution</div></a>
-    <a class="mod" href="pipeline.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">⫯</div><div class="nm">Pipeline</div><div class="ds">Tesseract, Kraken, Passim and Ketos by hand</div></a>
-    <a class="mod" href="http://127.0.0.1:8080/ui#chars"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">א</div><div class="nm">Characters</div><div class="ds">One doubtful letter at a time</div></a>
-    <a class="mod" href="http://127.0.0.1:8080/ui#words"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">מלה</div><div class="nm">Words</div><div class="ds">Doubtful words beside their line</div></a>
-    <a class="mod" href="http://127.0.0.1:8080/ui#phrases"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">≡</div><div class="nm">Phrases</div><div class="ds">Whole lines with several doubtful words</div></a>
-    <a class="mod" href="http://127.0.0.1:8080/ui#words/missing"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">[ ]</div><div class="nm">Damaged letters</div><div class="ds">All seven codices, predicted letters in gold</div></a>
-    <a class="mod" href="provenance.html"><span class="dot ok"></span><span class="lvl">L2</span><div class="ico">⟳</div><div class="nm">Provenance</div><div class="ds">Origins · owners · published datings</div></a>
-    <a class="mod" href="paleography.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">◉</div><div class="nm">Paleography</div><div class="ds">Scribal hands</div></a>
-    <a class="mod" href="coherence.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">⋔</div><div class="nm">Coherence</div><div class="ds">CBGM apparatus · find relatives</div></a>
-    <a class="mod" href="analysis.html"><span class="dot ok"></span><span class="lvl">L4</span><div class="ico">∿</div><div class="nm">Analysis</div><div class="ds">±3σ · ECC · bright nodes</div></a>
-    <a class="mod" href="chat.html"><span class="dot warn"></span><span class="lvl">L3</span><div class="ico">◍</div><div class="nm">Chat</div><div class="ds">Agentic RAG · Dicta NLP</div></a>
-    <a class="mod" href="graph.html"><span class="dot ok"></span><span class="lvl">L3</span><div class="ico">⌬</div><div class="nm">Graph</div><div class="ds">Moving graph of agreement</div></a>
-    <a class="mod" href="reader.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">▦</div><div class="nm">Reader</div><div class="ds">1525, Aleppo and other versions, word by word</div></a>
-    <a class="mod" href="scriptorium.html"><span class="dot ok"></span><span class="lvl">L1</span><div class="ico">❦</div><div class="nm">Scriptorium</div><div class="ds">Every codex · image and transcription</div></a>
-    <a class="mod" href="publish.html" style="grid-column:span 1"><span class="dot warn"></span><span class="lvl">L4</span><div class="ico">⥤</div><div class="nm">Publish</div><div class="ds">XeLaTeX · ECM apparatus</div></a>
-  </div>
-</section>
-
-<footer>
-  <div class="heb">תּוֹרָה · נְבִיאִים · כְּתוּבִים</div>
-  <p>Masorah · FAU Erlangen-Nürnberg (external supervision, TAU) · pipeline.py v42.1 · eCBGM Engine · Principia 1525</p>
-</footer>
-
-<script>
-/* ── Shared session guard (Masorah unified auth) ──
-   Reads the session written by login.html's setSession(). Every gated
-   workbench page runs this same check so identity/level are never
-   hardcoded per-page and a missing session always bounces to login. ── */
-(function(){
-  const raw=sessionStorage.getItem('masorah_user');
-  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
-  if(raw){
-    try{
-      const u=JSON.parse(raw);
-      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
-      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
-      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    }catch(e){}
-  }
-})();
-function masorahLogout(){
-  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
-  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
-  location.href='login.html?logout=true';
-}
-
-/* ── API status probe ─────────────────────────────── */
-async function probeAPI(){
-  const pill = document.getElementById('apiPill');
-  if(!pill) return;
-  try{
-    const r = await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});
-    if(r.ok){ pill.className='pill live'; pill.innerHTML='<span class="dot"></span> Active'; return; }
-    throw 0;
-  }catch(e){
-    pill.className='pill warn'; pill.innerHTML='<span class="dot"></span> Offline';
-  }
-}
-probeAPI(); setInterval(probeAPI, 8000);
-
-/* ── Pipeline progress (visual) ─────────────────────────────── */
-let pct = 0;
-function pipeTick(){
-  pct = Math.min(100, pct + Math.random()*8);
-  document.getElementById('pipeFill').style.width = pct + '%';
-  if(pct >= 100){ pct = 100; clearInterval(pipeTimer); }
-}
-let pipeTimer = setInterval(pipeTick, 240);
-
-/* ── Font / UI scale ─────────────────────────────── */
-let szPct = parseInt(localStorage.getItem('masorah.scale')||'100',10);
-function applyScale(){
-  document.documentElement.style.fontSize = (szPct*0.16)+'px'; /* 16px base × pct/100 */
-  document.getElementById('szLbl').textContent = szPct+'%';
-  localStorage.setItem('masorah.scale', szPct);
-}
-function scale(dir){
-  szPct = Math.max(70, Math.min(160, szPct + dir*5));
-  applyScale();
-}
-applyScale();
-</script>
-<script src="live-link.js"></script>
-<script src="shared-banner.js"></script>
-</body>
-</html>
+(function () { if (!sessionStorage.getItem("masorah_user") && !location.search.includes("demo=true")) location.href = "login.html"; })();
+var G = "http://127.0.0.1:8080/ui#", WAY = [["Read", "Get from the image to the letters.", [["Archives", "archives.html", "Every witness of the corpus and where it is kept"], ["Transcriber", "transcriber.html", "Type or correct lines beside the image"], ["Annotate", "annotate.html", "Damaged letters, faint ink, notes in the margin"], ["Paleography", "paleography.html", "Hands and letter forms"], ["Provenance", "provenance.html", "Origin, owners, published datings"]]],
+  ["Check", "Settle what the page says before anything is built on it.", [["Quick check", G + "quick", "Many words at once"], ["Letters", G + "chars", "One doubtful letter at a time"], ["Words", G + "words", "Doubtful words beside their line"], ["Phrases", G + "phrases", "Lines with several doubtful words"], ["Damaged letters", G + "words/missing", "Predicted letters in gold, never counted as read"], ["Masorah notes", G + "notes", "Small and great Masorah against the text"], ["Review sheets", G + "align/sheets", "Sheets to print or send"]]],
+  ["Align", "Put the same word of every witness in the same place.", [["The seven in full", "seven.html", "Consonants, vowels, accents, verse ends, Masorah"], ["Progress", G + "align/now", "How much is read and aligned, codex by codex"], ["Side by side", G + "align/read", "Chapter by chapter with the image"], ["Every manuscript", "progress.html", "All pages, all layers"], ["Principia", "principia.html", "The Bible of 1525 as the base"]]],
+  ["Compare", "Let the witnesses answer each other.", [["Any witnesses", "compare.html", "Scrolls, inscriptions, Samaritan, codices, prints"], ["Dead Sea Scrolls", "scrolls.html", "All scrolls in full, with their quotations"], ["Scripts and spelling", "analysis.html", "The spelling of each tradition, East and West"], ["Coherence", "coherence.html", "Letters, words, phrases and verses in agreement"], ["Agreement graph", "graph.html", "Who stands near whom"]]],
+  ["Explain", "Ask why they differ, and only then who came first.", [["Variants and scribes", "variants.html", "Causes, habits, hands, hapax legomena, rare grammar"], ["Findings", G + "align/breuer", "Aleppo, Breuer and the open questions"], ["CBGM, step by step", G + "align/cbgm", "Places of variation and your decisions"], ["Family tree", G + "align/more", "What the decisions say about descent"], ["For Münster", "intf.html", "Collation in TEI for the INTF"]]]];
+$("way").innerHTML = WAY.map(function (w, i) { return '<li><div class="no">' + (i + 1) + "</div><div><h2>" + w[0] + "</h2><p>" + w[1] + '</p></div><div class="tl">' + w[2].filter(function (t) { return LOCAL || t[1].charAt(0) !== "h"; }).map(function (t) { return '<a href="' + t[1] + '"><b>' + t[0] + "</b><span>" + t[2] + "</span></a>"; }).join("") + "</div></li>"; }).join("");
+Promise.all([get("/seven/state", 60000), get("/causes", 60000)]).then(function (r) { var c = r[0].codices, w = c.reduce(function (a, x) { return a + x.words; }, 0), v = c.filter(function (x) { return x.sign_pages; }), p = v.reduce(function (a, x) { return a + x.sign_pages; }, 0), q = v.reduce(function (a, x) { return a + x.sign_of; }, 0); $("fig").innerHTML = [[n(w), "words of the seven in place"], [n(p) + (p < q ? " of " + n(q) : ""), "pages with vowels and accents read"], [r[1].witnesses ? n(r[1].witnesses.reduce(function (a, x) { return a + x.differ; }, 0)) : "–", "variants sorted by cause"]].map(function (x) { return "<div><b>" + x[0] + "</b>" + x[1] + "</div>"; }).join(""); }).catch(function () { $("fig").innerHTML = ""; });
+</script><script src="shared-banner.js"></script></body></html>

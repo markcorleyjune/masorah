@@ -28,7 +28,7 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 @media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
 </style></head><body>
-<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"><span class="pill" id="apiPill">Checking</span></div></div></header>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
 <style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
 .lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
 .sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
@@ -36,15 +36,15 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 .go{margin-top:auto;padding-top:10px}
 .libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
-main{padding-top:0}
+body{overflow-x:clip}main{padding-top:0}
 .hero{position:relative;margin:0 calc(50% - 50vw);border-bottom:1px solid var(--bdr);overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,253,248,.96) 45%,rgba(255,253,248,.72)),url(assets/sassoon1053_neh8_bg.jpg) 50% 18%/cover}
 .hero>div{position:relative;max-width:1240px;margin:0 auto;padding:54px 24px 46px;display:grid;grid-template-columns:1.35fr .8fr;gap:40px;align-items:center}
 .hero small{font:600 .98rem 'Cinzel',serif;letter-spacing:.06em;color:var(--gold-dk)}.hero h1{font:600 clamp(1.9rem,3.7vw,3rem)/1.17 'EB Garamond',serif;margin:12px 0 16px}.hero p{font-size:1.13rem;color:var(--ink2);max-width:62ch}
 .hv{text-align:right;font:500 clamp(1.5rem,2.5vw,2.1rem)/1.6 'Frank Ruhl Libre',serif;direction:rtl}.hv span{display:block;font-size:1rem;color:var(--ink3)}
 #jump{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 14px}#jump input{flex:1 1 240px;max-width:360px;font-size:1.08rem;padding:9px 13px}
 .cta{display:flex;gap:9px;flex-wrap:wrap}.lv{border-top:3px double var(--gold);padding-top:12px}.lv b.n{font:700 1.02rem 'Cinzel',serif;color:var(--gold-dk)}
+.rrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0;margin-top:14px;border-block:3px double var(--gold)}.rrs>div{padding:20px 26px 22px;position:relative}.rrs>div+div{border-left:1px solid var(--bdr)}.rrs .big{position:absolute;top:8px;right:22px;font:700 3.4rem/1 'Frank Ruhl Libre',serif;color:var(--gold);opacity:.32}.rrs h3{font:600 1.22rem 'Cinzel',serif;color:var(--gold-dk);margin:0 0 6px}.rrs p{margin:0 44px 12px 0}.rrs p.cta{margin-right:0}@media(max-width:900px){.rrs>div+div{border-left:0;border-top:1px solid var(--bdr)}}
 .tiers{list-style:none;margin-top:12px}.tiers li{display:grid;grid-template-columns:230px 1fr auto;gap:18px;padding:12px 0;border-bottom:1px solid var(--bdr);align-items:start}.tiers b{font:600 1rem 'Cinzel',serif}
-#now li{list-style:none;padding:6px 0;border-bottom:1px solid #f0e7cc}
 @media(max-width:820px){.hero>div{grid-template-columns:1fr;padding:32px 14px}.hv{text-align:left}.tiers li{grid-template-columns:1fr;gap:3px}}
 </style><main>
 <div class="hero"><div><div><small>From Inscription and Ink to Print and Code</small><h1>A Comparative Analysis of Tanakh Textual Variants and Embedded Masorah</h1>
@@ -53,14 +53,13 @@ main{padding-top:0}
 <div class="cta"><a class="b" href="scriptorium.html">Open a manuscript</a><a class="b" href="manuscripts.html">Browse all manuscripts</a><a class="b" href="map.html">Open the map</a></div></div>
 <div class="hv" lang="he">וַיִּפְתַּח עֶזְרָא הַסֵּפֶר לְעֵינֵי כָל־הָעָם<span>(נחמיה ח:ה)</span></div></div></div>
 <div class="wrap">
-<section class="sec" id="levels"><h2>Three ways in</h2><p>Start with the open pages. The workbench and the output need the project computer.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-<div class="lv"><b class="n">Read</b><p>Open to everyone. Manuscripts, page images, the text in Hebrew and in translation, the map, the glyphs and the sources.</p><p class="cta"><a class="b" href="manuscripts.html">Manuscripts</a><a class="b" href="scriptorium.html">Scriptorium</a><a class="b" href="reader.html">Reader</a><a class="b" href="fonts.html">Fonts</a></p></div>
-<div class="lv"><b class="n">Work</b><p>Transcribe, annotate, check words and letters, compare witnesses, study provenance. Juri gives the work to the agents and to the graphics card.</p><p class="cta"><a class="b" href="workbench.html">Workbench</a><a class="b" href="transcriber.html">Transcriber</a><a class="b lo" href="http://127.0.0.1:8080/ui#juri">Juri</a></p></div>
-<div class="lv"><b class="n">Publish</b><p>Take the tables with you, look at the findings, and send approved pages to masorah.io.</p><p class="cta"><a class="b" href="output.html">Results to download</a><a class="b lo" href="http://127.0.0.1:8080/ui#publish">Publish</a></p></div></div></section>
-<section class="sec" id="nowbox" hidden><h2>What the agents are doing</h2><ul id="now"></ul></section>
+<section class="sec" id="levels"><h2>Read, Research, Share</h2><div class="rrs">
+<div><span class="big" lang="he" aria-hidden="true">א</span><h3>Read</h3><p>Open the page of a codex and the verse beside it, in Hebrew and in translation. Follow a word from clay and stone to the printed Bible.</p><p class="cta"><a class="b" href="manuscripts.html">Manuscripts</a><a class="b" href="scriptorium.html">Scriptorium</a><a class="b" href="reader.html">Reader</a></p></div>
+<div><span class="big" lang="he" aria-hidden="true">ב</span><h3>Research</h3><p>Set the seven witnesses in one line, letter by letter, with their Masorah. Compare any two texts of this corpus, and see which differences are spelling, which are slips of the pen, and which may be a different text.</p><p class="cta"><a class="b" href="workbench.html">Workbench</a><a class="b" href="seven.html">The seven in full</a><a class="b" href="compare.html">Compare</a><a class="b" href="variants.html">Variants</a></p></div>
+<div><span class="big" lang="he" aria-hidden="true">ג</span><h3>Share</h3><p>Every table and graph can be taken away as a file, and every passage has a citation ready to copy. Corrections and questions are welcome.</p><p class="cta"><a class="b" href="about.html#cite">How to cite</a><a class="b" href="#" data-feedback>Send a correction</a><a class="b" href="mailto:mark.corley@fau.de">Write to Mark A. Corley Jr.</a></p></div></div></section>
 <section class="sec" id="project"><h2>Seven tiers of witnesses</h2><p>The evidence is arranged by kind and age. Each tier opens in the Reader, where you see which witnesses have text, which have images, and which are lost.</p><ul class="tiers" id="tiers"></ul></section>
-<section class="sec" id="team"><h2>Researcher and supervision</h2><div class="grid"><div class="card"><h3 style="margin-top:0">Mark A. Corley Jr.</h3><p>Principal researcher. PhD candidate, Semitistik, FAU Erlangen-Nürnberg.</p></div><div class="card"><h3 style="margin-top:0">Prof. Lutz Edzard</h3><p>Supervisor, FAU Erlangen-Nürnberg.</p></div><div class="card"><h3 style="margin-top:0">Prof. Nachum Dershowitz</h3><p>External supervisor, Tel Aviv University.</p></div></div></section>
-<section class="sec" id="contact"><h2>Contact</h2><p>Questions about the corpus, access or research together are welcome. <a href="login.html">Sign in or request access</a>, or use <a href="#" data-feedback>Feedback</a> for a mistake or an idea.</p></section></div></main>
+<section class="sec" id="team"><h2>Researcher and supervision</h2><div class="grid"><div class="card"><h3 style="margin-top:0">Mark A. Corley Jr.</h3><p>Principal researcher. PhD candidate, Semitistik, FAU Erlangen-Nürnberg.<br><a href="mailto:mark.corley@fau.de">mark.corley@fau.de</a></p></div><div class="card"><h3 style="margin-top:0">Prof. Lutz Edzard</h3><p>Supervisor, FAU Erlangen-Nürnberg.</p></div><div class="card"><h3 style="margin-top:0">Prof. Nachum Dershowitz</h3><p>External supervisor, Tel Aviv University.</p></div></div></section>
+<section class="sec" id="contact"><h2>Contact</h2><p>Questions about the corpus, access or research together are welcome. Write to Mark A. Corley Jr. at <a href="mailto:mark.corley@fau.de">mark.corley@fau.de</a>, <a href="login.html">sign in or request access</a>, or use <a href="#" data-feedback>Feedback</a> for a mistake or an idea.</p></section></div></main>
 <script>
 "use strict";
 var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
@@ -72,7 +71,7 @@ function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, 
 var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
 function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
 addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
-function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+function pill() { }   // no state of services on these pages
 /* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
 var Gold = {
   css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
@@ -87,6 +86,4 @@ Gold.style();
 var TI = [["01", "Proto-Semitic roots", "Umm el-Marra, Wadi el-Hol, Serabit el-Khadim, the Gezer Calendar, the Mesha Stele, Ketef Hinnom"], ["02", "Second Temple witnesses", "Dead Sea Scrolls, the Great Isaiah Scroll, Murabba'at and Nahal Hever, the Samaritan Pentateuch, the Cairo Genizah"], ["03", "Masoretic traditions", "Aleppo, Leningrad, Sassoon 1053, Cairo, the Tiberian, Babylonian and Palestinian traditions, and nine lost codices known from quotations"], ["04", "Sephardic Targum", "Sephardic witnesses with Targum, between the codices and the printed Bibles"], ["05", "Printed and critical editions", "The Rabbinic Bibles, Ginsburg, and Principia, the Second Rabbinic Bible of 1525"], ["06", "Translations", "Septuagint, Peshitta, Vulgate and English versions"], ["07", "Commentaries", "Historical and modern commentary on the variants"]];
 $("tiers").innerHTML = TI.map(function (t) { return "<li><b>" + t[1] + "</b><span>" + esc(t[2]) + '</span><a class="b" href="reader.html?nodes=' + t[0] + '">Open</a></li>'; }).join("");
 $("jump").onsubmit = function (e) { e.preventDefault(); location.href = "reader.html?q=" + encodeURIComponent($("q").value.trim() || "Neh 8:5"); };
-if (!LOCAL) document.querySelectorAll(".lo").forEach(function (a) { a.remove(); });
-get("/juri", 2500).then(function (d) { pill(true); if (!d.seen) return; $("nowbox").hidden = false; $("now").innerHTML = (d.working.length ? d.working : [{ agent: "Juri", what: "No job is running. " + d.waiting.length + " are waiting for their turn." }]).map(function (w) { return "<li><b>" + esc(w.agent) + "</b> &nbsp;" + esc(w.what) + "</li>"; }).join("") + d.problems.map(function (p) { return '<li class="err"><b>' + esc(p.what) + "</b> &nbsp;" + esc(p.text) + "</li>"; }).join(""); }, function () { pill(false); });
 </script><script src="shared-banner.js"></script></body></html>

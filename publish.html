@@ -1,756 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Publish — Masorah Workbench</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
-<!-- Fonts (same as index + workbench) -->
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Write a paper</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* ========== GLOBAL RESET & WHITE BACKGROUND ========== */
-*{margin:0;padding:0;box-sizing:border-box}
-html, body {
-  background: #FFFFFF;   /* pure white background overall */
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 16px;
-  color: #1c1c1c;
-  height: 100%;
-  overflow: hidden;
-}
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--border:#e0dbc8;--border2:#cdc5a8;--bg2:#FCFAF5;--bg3:#F9F6EF;--text:#1a1208;--text2:#3a2a10;--text3:#6a5a30;--font-serif:'EB Garamond',Georgia,serif;--font-display:'Cinzel',serif;--font-mono:'JetBrains Mono',monospace}
-::-webkit-scrollbar{width:6px;height:6px;}
-::-webkit-scrollbar-track{background:#f0ede5;}
-::-webkit-scrollbar-thumb{background:#c0b28a;border-radius:3px;}
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
-/* ========== HEADER (EXACT MATCH TO INDEX.HTML) ========== */
-.banner{
-  background:linear-gradient(180deg,var(--paper) 0%, var(--gold-bg) 100%);
-  border-bottom:3px double var(--gold);
-  padding:0 28px;
-  position:sticky;top:0;z-index:100;
-  box-shadow:var(--shadow);
-}
-.banner-row{
-  display:flex;align-items:center;gap:18px;
-  height:78px;max-width:1700px;margin:0 auto;
-}
-.brand{display:flex;align-items:center;gap:14px;padding-right:18px;border-right:1px solid var(--bdr)}
-.brand-glyph{
-  font-family:'Frank Ruhl Libre',serif;font-size:42px;color:var(--gold);
-  line-height:1;text-shadow:1px 1px 0 #fff, 2px 2px 4px rgba(120,90,20,.2);
-}
-.brand-text h1{
-  font-family:'Cinzel',serif;font-size:22px;font-weight:700;
-  color:var(--ink);letter-spacing:.06em;line-height:1.1;
-}
-.brand-text p{font-size:11px;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+.libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
-.nav{display:flex;gap:1px;flex:1;overflow-x:auto}
-.nav::-webkit-scrollbar{height:0}
-.nav a{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:8px 13px;font-size:14px;color:var(--ink2);
-  text-decoration:none;border-radius:var(--r);
-  font-family:'EB Garamond',serif;font-weight:500;
-  white-space:nowrap;transition:all .14s;
-  border:1px solid transparent;
-}
-.nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}
-.nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk);box-shadow:var(--shadow-sm)}
-.nav-ico{font-size:13px;opacity:.9}
+.seg{display:inline-flex;border:1px solid var(--bdr);border-radius:8px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:var(--paper);padding:6px 12px;font:600 .84rem 'Cinzel',serif;color:var(--ink2);cursor:pointer}.seg button[aria-pressed=true]{background:var(--gold-dk);color:#fff}
+.key span{display:inline-flex;align-items:center;gap:5px}.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sec{margin-top:32px}.sec>p{max-width:88ch}.lead{max-width:80ch}.sc{overflow-x:auto}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}.hb{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate;font-size:1.22em}
+.ctl{display:flex;gap:9px 14px;flex-wrap:wrap;align-items:center;margin:10px 0}
 
-.status-cluster{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 11px;border-radius:20px;font-size:11px;
-  font-family:'JetBrains Mono',monospace;font-weight:500;
-  border:1px solid var(--bdr);background:var(--paper);
-}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
-.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
-.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-.font-ctrl{display:flex;align-items:center;border:1px solid var(--bdr);border-radius:20px;background:var(--paper);overflow:hidden}
-.font-ctrl button{
-  border:none;background:transparent;padding:5px 11px;cursor:pointer;
-  font-family:'Cinzel',serif;font-weight:600;color:var(--gold-dk);
-  transition:background .14s;
-}
-.font-ctrl button:hover{background:var(--gold-pale)}
-.font-ctrl .sz{font-size:11px;padding:5px 9px;color:var(--ink3);border-left:1px solid var(--bdr);border-right:1px solid var(--bdr);min-width:46px;text-align:center}
-
-.user{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
-.user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:13px}
-.user-n{font-size:12px;color:var(--ink2)}
-.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
-.logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r);font-family:'EB Garamond',serif}
-.logout:hover{color:var(--err)}
-
-/* ========== WORKSPACE (WHITE BACKGROUND) ========== */
-.workspace{
-  display:grid;
-  grid-template-columns:260px 1fr 1fr;
-  grid-template-rows:calc(100vh - 78px);
-  background:#FFFFFF;
-  margin-top:0;
-}
-
-/* Sidebar: light, white base */
-.sidebar{
-  background:#FFFFFF;
-  border-right:1px solid #e2dfd4;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-}
-.sidebar-section{border-bottom:1px solid #ede9dd;}
-.sidebar-title{
-  padding:10px 14px;
-  font-family:var(--font-mono);
-  font-size:10px;
-  color:var(--gold);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  background:#FEFCF7;
-}
-.template-item{
-  padding:8px 12px;
-  cursor:pointer;
-  font-size:13px;
-  color:#3a2a10;
-  border-left:2px solid transparent;
-  transition:all .15s;
-}
-.template-item:hover{
-  background:#F8F4EA;
-  border-left-color:var(--amber);
-  color:#000;
-}
-.template-item.active{
-  background:rgba(184,134,11,.08);
-  border-left-color:var(--gold);
-  color:var(--gold-dk);
-}
-.template-item small{
-  display:block;
-  font-family:var(--font-mono);
-  font-size:9px;
-  color:#8b7a5c;
-}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  padding:5px 12px;
-  border-radius:var(--radius,6px);
-  font-family:var(--font-mono);
-  font-size:10px;
-  letter-spacing:.04em;
-  cursor:pointer;
-  border:1px solid;
-  transition:all .2s;
-  background:none;
-  white-space:nowrap;
-}
-.btn-gold{border-color:var(--gold);color:var(--gold);}
-.btn-gold:hover{background:rgba(184,134,11,.1);}
-.btn-amber{border-color:var(--amber);color:var(--amber);}
-.btn-cyan{border-color:#5eddd4;color:#2c7a6e;}
-.btn-green{border-color:#5ec87a;color:#2f6b3a;}
-.btn-red{border-color:#e05555;color:#b13a3a;}
-.btn-sm{padding:3px 8px;font-size:9px;}
-input,select,textarea{background:#FEFCF7;border:1px solid #ddd6c8;color:#1a1208;border-radius:6px;padding:7px 12px;font-family:var(--font-serif);font-size:14px;}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);}
-
-/* Editor Panel */
-.editor-panel{
-  display:flex;
-  flex-direction:column;
-  border-right:1px solid #e6e0d2;
-  background:#FFFFFF;
-}
-.editor-toolbar{
-  height:44px;
-  background:#FEFCF7;
-  border-bottom:1px solid #e6e0d2;
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:0 10px;
-  flex-shrink:0;
-  overflow-x:auto;
-}
-#latex-editor{
-  flex:1;
-  background:#FFFFFF;
-  border:none;
-  color:#1a1208;
-  font-family:var(--font-mono);
-  font-size:12px;
-  line-height:1.7;
-  padding:16px;
-  resize:none;
-  outline:none;
-}
-.editor-status{
-  height:28px;
-  background:#F8F6F0;
-  border-top:1px solid #e6e0d2;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:0 12px;
-  font-family:var(--font-mono);
-  font-size:10px;
-  color:#6a5a30;
-}
-.editor-status .ok{color:#2e7d32;}
-.editor-status .err{color:#b71c1c;}
-
-/* Preview Panel */
-.preview-panel{
-  display:flex;
-  flex-direction:column;
-  background:#FFFFFF;
-}
-.preview-toolbar{
-  height:44px;
-  background:#FEFCF7;
-  border-bottom:1px solid #e6e0d2;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:0 12px;
-}
-.preview-wrap{
-  flex:1;
-  overflow:auto;
-  background:#f3efe6;   /* soft warm for preview contrast */
-  padding:20px 0;
-}
-.preview-page{
-  background:white;
-  width:595px;
-  min-height:842px;
-  margin:20px auto;
-  padding:80px 72px 80px 90px;
-  box-shadow:0 4px 24px rgba(0,0,0,.12);
-  font-family:'EB Garamond',serif;
-  font-size:12pt;
-  line-height:1.8;
-  color:#111;
-  position:relative;
-}
-.preview-page h1{font-family:'Cinzel',serif;font-size:18pt;text-align:center;}
-.preview-page .author{text-align:center;font-size:11pt;color:#444;}
-.apparatus{border-top:1px solid #aaa;margin-top:16pt;padding-top:8pt;font-size:9pt;}
-.app-entry{padding-left:16pt;text-indent:-16pt;margin-bottom:4px;}
-.heb-inline{font-family:'SBL Hebrew','Ezra SIL',serif;direction:rtl;unicode-bidi:embed;}
-
-#toast-container{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:9999;}
-.toast{padding:10px 16px;border-radius:6px;font-family:monospace;font-size:12px;background:#fff;border:1px solid #cdc5a8;box-shadow:0 2px 8px rgba(0,0,0,.1);}
-.toast.success{border-left:4px solid #5ec87a;}
-.toast.error{border-left:4px solid #e05555;}
-.toast.info{border-left:4px solid #5eddd4;}
-</style>
-</head>
-<body>
-
-<!-- ========== HEADER from index.html (active publish) ========== -->
-<header class="banner">
-  <div class="banner-row">
-    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer">
-      <div class="brand-glyph">מָסוֹרָה</div>
-      <div class="brand-text">
-        <h1>Masorah</h1>
-        <p>eCBGM v42 · 05c Baseline · Sass. 1053</p>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="architecture.html">⧉ Arch</a>
-      <a href="transcriber.html">✍ Transcriber</a>
-      <a href="pipeline.html">⫯ Pipeline</a>
-      <a href="annotate.html">▤ Annotate</a>
-      <a href="provenance.html">⟳ Provenance</a>
-      <a href="paleography.html">◉ Paleography</a>
-      <a href="coherence.html">⋔ Coherence</a>
-      <a href="analysis.html">∿ Analysis</a>
-      <a href="chat.html">◍ Chat</a>
-      <a href="graph.html">⌬ Graph</a>
-      <a href="reader.html">▦ Reader</a>
-      <a class="active" href="publish.html">⥤ Publish</a>
-    </nav>
-    <div class="status-cluster">
-      <span class="pill live" id="apiPill"><span class="dot"></span> Active</span>
-      <div class="font-ctrl" title="Adjust UI scale">
-        <button onclick="scale(-1)" aria-label="Decrease">A−</button>
-        <span class="sz" id="szLbl">100%</span>
-        <button onclick="scale(+1)" aria-label="Increase">A+</button>
-      </div>
-      <div class="user">
-        <div class="user-av">M</div>
-        <span class="user-n">Mark Corley</span>
-        <span class="user-lvl">L4</span>
-      </div>
-      <button class="logout" onclick="masorahLogout()">Logout</button>
-    </div>
-  </div>
-</header>
-
-<!-- ========== MAIN WORKSPACE ========== -->
-<div class="workspace">
-  <!-- LEFT SIDEBAR (Templates, Settings, Insert) -->
-  <div class="sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-title">Templates</div>
-      <div class="template-item active" onclick="loadTemplate('article')">
-        SBL Journal Article <small>JBL / JSOT / VT style</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('dissertation')">
-        PhD Dissertation <small>Turabian / SBL format</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('traditional')">
-        Traditional Edition (MG-style apparatus) <small>Miqraʾot Gedolot apparatus</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('critical')">
-        Critical Edition <small>BHS-style apparatus</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('commentary')">
-        Commentary <small>Lemma + exegesis</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('conference')">
-        Conference Paper <small>AAR/SBL abstract</small>
-      </div>
-      <div class="template-item" onclick="loadTemplate('edition')">
-        Synoptic Edition <small>Multi-column parallel</small>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-title">Document Settings</div>
-      <div style="padding:10px;display:flex;flex-direction:column;gap:8px;">
-        <div><div style="font-family:monospace;font-size:10px;">PAPER SIZE</div><select><option>A4 (210×297 mm)</option><option>Letter (8.5×11 in)</option></select></div>
-        <div><div style="font-family:monospace;font-size:10px;">FONT</div><select><option>EB Garamond 12pt</option><option>Times New Roman 12pt</option></select></div>
-        <div><div style="font-family:monospace;font-size:10px;">HEBREW FONT</div><select><option>SBL Hebrew</option><option>Ezra SIL</option></select></div>
-        <div><div style="font-family:monospace;font-size:10px;">CITATION STYLE</div><select><option>SBL Handbook</option><option>Chicago 17th</option></select></div>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-title">Insert</div>
-      <div style="padding:8px;display:flex;flex-direction:column;gap:4px;">
-        <button class="btn btn-gold btn-sm" onclick="insert('heb')" style="justify-content:flex-start">𐤀 Hebrew text</button>
-        <button class="btn btn-gold btn-sm" onclick="insert('aramaic')" style="justify-content:flex-start">𐡀 Aramaic text</button>
-        <button class="btn btn-gold btn-sm" onclick="insert('syriac')" style="justify-content:flex-start">܀ Syriac text</button>
-        <button class="btn btn-gold btn-sm" onclick="insert('paleohebrew')" style="justify-content:flex-start">𐤏 Paleo-Hebrew text</button>
-        <button class="btn btn-gold btn-sm" onclick="insert('gk')" style="justify-content:flex-start">α Greek text</button>
-        <button class="btn btn-amber btn-sm" onclick="insert('fn')" style="justify-content:flex-start">¹ Footnote</button>
-        <button class="btn btn-amber btn-sm" onclick="insert('app')" style="justify-content:flex-start">† App. entry</button>
-        <button class="btn btn-cyan btn-sm" onclick="insert('cite')" style="justify-content:flex-start">§ Citation</button>
-        <button class="btn btn-cyan btn-sm" onclick="insert('biblio')" style="justify-content:flex-start">≡ Bibliography</button>
-        <button class="btn btn-sm" style="border-color:#9c7cd0;color:#7a5aa0;" onclick="insert('table')">⊞ Table</button>
-        <button class="btn btn-sm" style="border-color:#9c7cd0;color:#7a5aa0;" onclick="insert('figure')">⊡ Figure</button>
-      </div>
-    </div>
-
-    <div style="padding:10px;margin-top:auto;border-top:1px solid #e6e0d2;">
-      <button class="btn btn-gold" onclick="compile()" style="width:100%;justify-content:center;margin-bottom:6px">▶ COMPILE XeLaTeX</button>
-      <button class="btn btn-amber" onclick="exportPDF()" style="width:100%;justify-content:center;margin-bottom:6px">↓ EXPORT PDF</button>
-      <button class="btn btn-cyan btn-sm" onclick="exportDocx()" style="width:100%;justify-content:center;margin-bottom:6px">↓ EXPORT DOCX</button>
-      <button class="btn btn-sm" style="width:100%;justify-content:center;border-color:#8a6a20;color:#8a6a20;" onclick="exportTEI()" title="Convert \edtext{lemma}{\Xfootnote{note}} apparatus entries into real TEI P5 app/lem/rdg">↓ EXPORT TEI-XML</button>
-    </div>
-  </div>
-
-  <!-- EDITOR PANEL -->
-  <div class="editor-panel">
-    <div class="editor-toolbar">
-      <button class="btn btn-gold btn-sm" onclick="compile()">▶ COMPILE</button>
-      <div style="width:1px;height:20px;background:#ddd6c8;margin:0 4px;"></div>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="fmtBold()"><b>B</b></button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="fmtItalic()"><i>I</i></button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="fmtSmallCaps()">SC</button>
-      <div style="width:1px;height:20px;background:#ddd6c8;margin:0 4px;"></div>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('heb')">𐤀 HEB</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('aramaic')">𐡀 ARM</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('syriac')">܀ SYR</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('paleohebrew')">𐤏 PLH</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('gk')">α GK</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('fn')">FN</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('app')">APP</button>
-      <button class="btn btn-sm" style="border-color:#bcae88;" onclick="insert('cite')">CITE</button>
-      <div style="flex:1"></div>
-      <select id="template-sel" style="font-family:monospace;font-size:10px;padding:3px 6px;" onchange="loadTemplate(this.value)">
-        <option value="article">SBL Article</option>
-        <option value="dissertation">Dissertation</option>
-        <option value="traditional">Traditional MG</option>
-        <option value="critical">Critical Ed.</option>
-      </select>
-    </div>
-    <textarea id="latex-editor" spellcheck="false" onkeydown="editorKeydown(event)"></textarea>
-    <div class="editor-status">
-      <span id="compile-status" class="ok">● Ready</span>
-      <span id="line-col">Ln 1, Col 1</span>
-      <span id="word-count">0 words</span>
-      <div style="flex:1"></div>
-      <span style="color:#8b7a5c;">XeLaTeX · BibLaTeX · SBL</span>
-    </div>
-  </div>
-
-  <!-- PREVIEW PANEL -->
-  <div class="preview-panel">
-    <div class="preview-toolbar">
-      <span style="font-family:monospace;font-size:10px;">PREVIEW</span>
-      <div style="flex:1"></div>
-      <button class="btn btn-amber btn-sm" onclick="togglePreviewMode()">⊡ LAYOUT</button>
-      <button class="btn btn-cyan btn-sm" onclick="exportPDF()">↓ PDF</button>
-    </div>
-    <div class="preview-wrap" id="preview-wrap">
-      <div id="preview-page" class="preview-page"></div>
-    </div>
-  </div>
-</div>
-<div id="toast-container"></div>
-
+.wr{display:grid;grid-template-columns:236px minmax(0,1fr) minmax(0,1fr);height:calc(100vh - var(--head) - 2px);min-height:560px}.wr>*{min-width:0;min-height:0}.sd{overflow:auto;border-right:1px solid var(--bdr);padding:12px 14px;background:var(--gold-bg)}.sd h3:first-child{margin-top:0}.sd button.t{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:5px 8px;border-radius:6px;cursor:pointer;color:var(--ink)}.sd button.t:hover{background:var(--gold-pale)}.sd button.t small{display:block;color:var(--ink3)}.sd label{display:block;margin:6px 0}.sd select,.sd input{width:100%;display:block;margin-top:3px}
+.ed{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}.tb{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;align-items:center}.tb .b{padding:5px 10px}#tx{flex:1;border:0;padding:14px 16px;font:14.5px/1.65 'JetBrains Mono','DejaVu Sans Mono',monospace;resize:none;color:var(--ink);background:#fff;outline-offset:-2px}#fl{border-top:1px solid var(--bdr);max-height:150px;overflow:auto;padding:0 12px;background:#fff8f6}#fl button{all:unset;cursor:pointer;display:block;padding:5px 0;color:var(--err);text-decoration:underline}.sb2{border-top:1px solid var(--bdr);padding:5px 12px;color:var(--ink3);font-size:.9rem;display:flex;gap:16px}
+.pv{display:flex;flex-direction:column;background:#f3efe6}.pv iframe{flex:1;border:0;width:100%}#pg{flex:1;overflow:auto;padding:22px}#pg>div{background:#fff;max-width:640px;min-height:800px;margin:0 auto;padding:60px 62px;box-shadow:0 3px 18px rgba(0,0,0,.12);font:1.06rem/1.7 'EB Garamond',serif}#pg h1{font:600 1.5rem 'EB Garamond',serif;text-align:center}#pg h2{margin-top:18px}#pg .he{font-size:1.12em}#pg .ap{border-top:1px solid #aaa;margin-top:18px;padding-top:8px;font-size:.92em}
+@media(max-width:1050px){.wr{grid-template-columns:1fr;height:auto}.sd{border-right:0;border-bottom:1px solid var(--bdr)}#tx{min-height:420px}.pv{min-height:600px}}
+</style><h1 class="vh" style="position:absolute;clip-path:inset(50%)">Write a paper</h1><div class="wr"><aside class="sd"><h3>Draft</h3><label>Name<input type="text" id="nm" maxlength="90"></label><button class="b p" id="sv">Save</button> <span class="muted" id="svm" aria-live="polite"></span><label>Open a draft<select id="dr"></select></label>
+<h3>From the corpus</h3><label>Verse or verses<input type="text" id="rf" placeholder="Isaiah 40:3"></label><button class="b" id="qt">Insert with its variants</button><p class="muted" id="qm" style="margin-top:6px">Hebrew with vowels and accents, and every variant a scribe wrote, with its witness. A question mark: read by machine.</p>
+<h3>Templates</h3><div id="tp"></div><h3>Insert</h3><div id="is"></div><h3>Page</h3><label>Paper<select id="pp"><option value="a4">A4</option><option value="letter">Letter</option></select></label><label>Font<select id="ft"><option value="garamond">EB Garamond, if installed</option><option value="times">Times</option></select></label><p class="muted" id="en"></p></aside>
+<section class="ed"><div class="tb"><button class="b p" id="mk">Typeset</button><button class="b" data-w="\textbf{|}"><b>B</b></button><button class="b" data-w="\emph{|}"><i>I</i></button><button class="b" data-w="\textsc{|}">SC</button><button class="b" data-w="\texthebrew{|}">Hebrew</button><button class="b" data-w="\footnote{|}">Footnote</button><span style="flex:1"></span><button class="b" id="xp">PDF</button><button class="b" id="xd">Word</button><button class="b" id="xt">TEI</button><button class="b" id="xl">LaTeX</button></div><textarea id="tx" spellcheck="true" aria-label="LaTeX text"></textarea><div id="fl" hidden></div><div class="sb2"><span id="ps"></span><span id="wc"></span><span id="ss" aria-live="polite"></span></div></section>
+<section class="pv"><div class="tb" style="background:#fff"><span class="seg"><button id="vq" aria-pressed="true">Quick view</button><button id="vp" aria-pressed="false">Typeset page</button></span><span class="muted" id="vm"></span></div><div id="pg"></div><iframe id="fr" title="Typeset page" hidden></iframe></section></div>
 <script>
-/* ── Shared session guard (Masorah unified auth) ──
-   Reads the session written by login.html's setSession(). Every gated
-   workbench page runs this same check so identity/level are never
-   hardcoded per-page and a missing session always bounces to login. ── */
-(function(){
-  const raw=sessionStorage.getItem('masorah_user');
-  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
-  if(raw){
-    try{
-      const u=JSON.parse(raw);
-      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
-      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
-      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    }catch(e){}
-  }
-})();
-function masorahLogout(){
-  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
-  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
-  location.href='login.html?logout=true';
-}
-
-// ========== TEMPLATES (including new Traditional MG-style) ==========
-const TEMPLATES = {
-  article: `% SBL Journal Article
-\\documentclass[12pt,a4paper]{article}
-\\usepackage{fontspec,polyglossia,biblatex-sbl,setspace}
-\\setmainfont{EB Garamond}
-\\newfontfamily\\hebrewfont{SBL Hebrew}[Script=Hebrew]
-\\title{The Masorah Parva of Codex Sassoon 1053}
-\\author{Mark Corley}
-\\begin{document}
-\\maketitle
-\\begin{abstract}
-This study examines Masoretic annotations.
-\\end{abstract}
-\\section{Introduction}
-\\texthebrew{בְּרֵאשִׁית} in Gen 1:1.
-\\end{document}`,
-  dissertation: `% PhD Dissertation skeleton
-\\documentclass[12pt,a4paper]{book}
-\\usepackage{fontspec,polyglossia}
-\\setmainfont{EB Garamond}
-\\title{Computational Masorah}
-\\author{Mark Corley}
-\\begin{document}
-\\maketitle
-\\chapter{Introduction}
-\\end{document}`,
-  traditional: `% Traditional Edition with MG-style Apparatus (Miqraʾot Gedolot)
-\\documentclass[12pt,a4paper]{article}
-\\usepackage{fontspec,polyglossia,reledmac}
-\\setmainfont{EB Garamond}
-\\newfontfamily\\hebrewfont{SBL Hebrew}[Script=Hebrew]
-\\title{Traditional Masoretic Edition \\\\ \\large{Masorah Gedolah \& Parva}}
-\\author{Based on Ben Ḥayyim 1525}
-\\begin{document}
-\\maketitle
-\\section*{Genesis 1:1 -- Apparatus Masoreticus}
-\\beginnumbering
-\\pstart
-\\edtext{בְּרֵאשִׁית}{%
-  \\Afootnote{MG: \\texthebrew{בְּרֵאשִׁ֖ית} — occurs 2× in Torah (Weil §1)}%
-  \\Bfootnote{Masorah Parva: \\texthebrew{בְּרֵאשִׁ֣ית} c. 1 QIsaᵃ variant}}
-\\edtext{בָּרָא}{\\Afootnote{MG: \\texthebrew{בָּרָא} — with qameṣ; Samaritan: \\texthebrew{ברא}}}
-\\edtext{אֱלֹהִים}{\\Afootnote{MP: \\texthebrew{אֱלֹהִים} scribal correction, compare LXX θεός}}
-אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.
-\\pend
-\\endnumbering
-\\subsection*{Masoretic Notes}
-This edition follows the Tiberian Masoretic tradition with full apparatus citing Ben Asher–Ben Naphtali variations.
-\\end{document}`,
-  critical: `% Critical Edition with reledmac
-\\documentclass[12pt,a4paper]{article}
-\\usepackage{fontspec,reledmac}
-\\setmainfont{EB Garamond}
-\\newfontfamily\\hebrewfont{SBL Hebrew}[Script=Hebrew]
-\\begin{document}
-\\beginnumbering
-\\pstart
-\\edtext{בְּרֵאשִׁית}{\\Afootnote{LXX: ἐν ἀρχῇ}}
-\\pend
-\\endnumbering
-\\end{document}`,
-  commentary: `% Commentary template
-\\documentclass{article}
-\\begin{document}
-\\section{Gen 1:1}
-\\texthebrew{בְּרֵאשִׁית} — Exegetical note.
-\\end{document}`,
-  conference: `% Conference paper abstract
-\\documentclass{article}
-\\begin{document}
-\\title{Masorah and Digital Humanities}
-\\maketitle
-\\end{document}`,
-  edition: `% Synoptic edition
-\\documentclass{article}
-\\usepackage{ledpar}
-\\begin{document}
-\\begin{ledpar}{}
-\\begin{ledleft}
-\\texthebrew{בְּרֵאשִׁית}
-\\end{ledleft}
-\\begin{ledright}
-In the beginning
-\\end{ledright}
-\\end{ledpar}
-\\end{document}`
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill() { }   // no state of services on these pages
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
 };
+Gold.style();
 
-// Insert snippets (new Aramaic, Syriac, Paleo-Hebrew)
-const INSERTS = {
-  heb: '\\texthebrew{[Hebrew text]}',
-  aramaic: '\\textaramaic{[Aramaic text]}',
-  syriac: '\\textsyriac{[Syriac text]}',
-  paleohebrew: '\\textpalhebrew{[Paleo-Hebrew text]}',
-  gk:  '\\textgreek{[Greek text]}',
-  fn:  '\\footnote{[Footnote text]}',
-  app: '\\edtext{[lemma]}{\\Afootnote{[apparatus entry]}}',
-  cite:'\\footcite[cf.][page]{key}',
-  biblio:'\\printbibliography',
-  table:`\\begin{table}[h]\\centering\\begin{tabular}{lcc}\\hline A & B & C \\\\\\hline\\end{tabular}\\caption{Table}\\end{table}`,
-  figure:`\\begin{figure}[h]\\centering\\includegraphics{file}\\caption{Fig}\\end{figure}`,
-};
+/* The six groups of causes, one fixed colour each. Shared by the seven, the comparison and the variants. */
+var GRP = { Spelling: "#a97400", Ear: "#2a78d6", Eye: "#d03b3b", Pen: "#1b9e77", Grammar: "#7a4fc9", "Another text": "#c2527f" };
+function cg(C, k) { return (C[k] || ["", ""])[1]; }
+function ckey(extra) { return Object.keys(GRP).map(function (g) { return '<span><i style="background:' + GRP[g] + '"></i>' + g + "</span>"; }).join("") + (extra || ""); }
+var ORD = "Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Ps Prov Job Song Ruth Lam Eccl Esth Dan Ezra Neh 1Chr 2Chr".split(" "), NCH = [50, 40, 27, 36, 34, 24, 21, 31, 24, 22, 25, 66, 52, 48, 14, 4, 9, 1, 4, 7, 3, 3, 3, 2, 14, 3, 150, 31, 42, 8, 4, 5, 12, 10, 12, 10, 13, 29, 36], EN = "Genesis Exodus Leviticus Numbers Deuteronomy Joshua Judges 1_Samuel 2_Samuel 1_Kings 2_Kings Isaiah Jeremiah Ezekiel Hosea Joel Amos Obadiah Jonah Micah Nahum Habakkuk Zephaniah Haggai Zechariah Malachi Psalms Proverbs Job Song_of_Songs Ruth Lamentations Ecclesiastes Esther Daniel Ezra Nehemiah 1_Chronicles 2_Chronicles".split(" ").map(function (x) { return x.replace(/_/g, " "); });
+ORD.forEach(function (b, i) { BN[b] = EN[i]; });
+function pickers(bk, ch, whole) { bk.innerHTML = ORD.map(function (b, i) { return '<option value="' + b + '">' + EN[i] + "</option>"; }).join(""); var f = function () { var n = NCH[ORD.indexOf(bk.value)], v = +ch.value || 0; ch.innerHTML = (whole ? '<option value="">Whole book</option>' : "") + Array.from({ length: n }, function (_, i) { return "<option>" + (i + 1) + "</option>"; }).join(""); if (v && v <= n) ch.value = v; }; bk.addEventListener("change", f); f(); }
 
-const editor = document.getElementById('latex-editor');
-
-function loadTemplate(name){
-  const tpl = TEMPLATES[name] || TEMPLATES.article;
-  editor.value = tpl;
-  updateStatus();
-  renderPreview();
-  toast(`Template loaded: ${name.replace('_',' ')}`, 'info');
-}
-
-function insert(type){
-  const text = INSERTS[type] || '';
-  const start = editor.selectionStart;
-  const before = editor.value.slice(0, start);
-  const after = editor.value.slice(editor.selectionEnd);
-  editor.value = before + text + after;
-  editor.selectionStart = editor.selectionEnd = start + text.length;
-  editor.focus();
-  updateStatus();
-}
-
-function fmtBold(){ wrapSelection('\\textbf{', '}'); }
-function fmtItalic(){ wrapSelection('\\emph{', '}'); }
-function fmtSmallCaps(){ wrapSelection('\\textsc{', '}'); }
-function wrapSelection(open, close){
-  const s=editor.selectionStart, e=editor.selectionEnd;
-  const sel=editor.value.slice(s,e)||'text';
-  editor.value = editor.value.slice(0,s)+open+sel+close+editor.value.slice(e);
-  editor.focus();
-}
-
-function editorKeydown(e){
-  if(e.key==='Tab'){ e.preventDefault(); const s=editor.selectionStart; editor.value=editor.value.slice(0,s)+'  '+editor.value.slice(s); editor.selectionStart=editor.selectionEnd=s+2; }
-  updateStatus();
-  clearTimeout(editor._preview); editor._preview=setTimeout(renderPreview,600);
-}
-editor.addEventListener('keyup',updateStatus);
-editor.addEventListener('click',updateStatus);
-
-function updateStatus(){
-  const val=editor.value;
-  const lines=val.slice(0,editor.selectionStart).split('\n');
-  document.getElementById('line-col').textContent=`Ln ${lines.length}, Col ${lines[lines.length-1].length+1}`;
-  const words=val.replace(/%.*$/mg,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}[\]]/g,'').trim().split(/\s+/).filter(Boolean).length;
-  document.getElementById('word-count').textContent=`~${words} words`;
-}
-
-function compile(){
-  const statusSpan=document.getElementById('compile-status');
-  statusSpan.textContent='● Compiling…'; statusSpan.style.color='#e8963a';
-  setTimeout(()=>{
-    statusSpan.textContent='● Compiled ✓'; statusSpan.style.color='#2e7d32';
-    renderPreview();
-    toast('XeLaTeX compilation successful (simulated)','success');
-  },1200);
-}
-
-function renderPreview(){
-  const src=editor.value;
-  const pageDiv=document.getElementById('preview-page');
-  const titleMatch=src.match(/\\title\{([^}]+)\}/);
-  const authorMatch=src.match(/\\author\{([^}]+)\}/);
-  const abstractMatch=src.match(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/);
-  const sections=[];
-  const sectionRe=/\\section\*?\{([^}]+)\}([\s\S]*?)(?=\\section|\\printbib|\\end\{document\})/g;
-  let m;
-  while((m=sectionRe.exec(src))!==null){ sections.push({title:m[1], body:m[2]}); }
-  const title=titleMatch?titleMatch[1].replace(/\\\\/g,'<br>'):'Untitled Edition';
-  const author=authorMatch?authorMatch[1].replace(/\\\\/g,'<br>'):'Masorah Editor';
-  let html=`<h1>${title}</h1><p class="author">${author}</p>`;
-  if(abstractMatch){ html+=`<p style="font-variant:small-caps;text-align:center;">Abstract</p><p>${latexToHTML(abstractMatch[1])}</p><hr>`; }
-  sections.forEach(s=>{ html+=`<h2 style="font-variant:small-caps;margin-top:12pt;">${s.title}</h2><p>${latexToHTML(s.body)}</p>`; });
-  // apparatus extraction
-  const appEntries=[];
-  const appRe=/\\edtext\{([^}]+)\}\{\\[ABC]footnote\{([^}]+)\}/g;
-  while((m=appRe.exec(src))!==null){ appEntries.push({lemma:m[1], note:m[2]}); }
-  if(appEntries.length){
-    html+=`<div class="apparatus"><div class="apparatus-head" style="font-variant:small-caps;">Critical & Masoretic Apparatus</div>`;
-    appEntries.forEach((e,i)=>{ html+=`<div class="app-entry"><sup>${i+1}</sup> <span class="heb-inline">${e.lemma}</span>] ${latexToHTML(e.note)}</div>`; });
-    html+=`</div>`;
-  }
-  pageDiv.innerHTML=html;
-}
-
-function latexToHTML(s){
-  return s
-    .replace(/\\texthebrew\{([^}]+)\}/g,'<span class="heb-inline">$1</span>')
-    .replace(/\\textaramaic\{([^}]+)\}/g,'<span style="font-family:\"Ezra SIL\",serif;">$1</span>')
-    .replace(/\\textsyriac\{([^}]+)\}/g,'<span style="font-family:\"Serto Jerusalem\",serif;">$1</span>')
-    .replace(/\\textpalhebrew\{([^}]+)\}/g,'<span style="font-family:\"Frank Ruhl Libre\",serif;">$1</span>')
-    .replace(/\\textgreek\{([^}]+)\}/g,'<span style="font-family:\"SBL Greek\",serif;">$1</span>')
-    .replace(/\\emph\{([^}]+)\}/g,'<em>$1</em>').replace(/\\textbf\{([^}]+)\}/g,'<strong>$1</strong>')
-    .replace(/\\footcite[^{]*\{[^}]*\}\{[^}]*\}\{([^}]+)\}/g,'<sup>[$1]</sup>')
-    .replace(/\\ldots/g,'…').replace(/---/g,'—').replace(/``/g,'“').replace(/''/g,'”')
-    .replace(/\\\\/g,'<br>').replace(/%[^\n]*/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'').replace(/\n{3,}/g,'</p><p>').trim();
-}
-
-function exportPDF(){ toast('PDF export: compile .tex with XeLaTeX','info',3000); exportTex(); }
-function exportTex(){ const blob=new Blob([editor.value],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='masorah_paper.tex'; a.click(); toast('.tex exported','success'); }
-function exportDocx(){ toast('DOCX via pandoc: pandoc masorah_paper.tex -o output.docx','info'); }
-
-/* ── TEI P5 critical-apparatus export ──
-   Converts this editor's real reledmac markup — \edtext{lemma}{\Afootnote{..}}
-   — into genuine TEI P5 <app>/<lem>/<rdg>, rather than a stub. Each
-   \Xfootnote tier (A/B/C) becomes a distinct <rdg wit="#wX">, with a
-   <listWit> declared in the header so witness sigla resolve per TEI P5. */
-function teiEsc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
-function latexPlain(s){
-  return (s||'')
-    .replace(/\\texthebrew\{([^}]+)\}/g,'$1').replace(/\\textaramaic\{([^}]+)\}/g,'$1')
-    .replace(/\\textsyriac\{([^}]+)\}/g,'$1').replace(/\\textpalhebrew\{([^}]+)\}/g,'$1')
-    .replace(/\\textgreek\{([^}]+)\}/g,'$1').replace(/\\emph\{([^}]+)\}/g,'$1').replace(/\\textbf\{([^}]+)\}/g,'$1')
-    .replace(/\\footcite[^{]*\{[^}]*\}\{[^}]*\}\{([^}]+)\}/g,'[$1]')
-    .replace(/\\ldots/g,'…').replace(/---/g,'—').replace(/``/g,'“').replace(/''/g,'”')
-    .replace(/\\\\/g,' ').replace(/%[^\n]*/g,'').replace(/\\[a-zA-Z]+\*?/g,'').replace(/[{}]/g,'')
-    .replace(/\s+/g,' ').trim();
-}
-function apparatusToTEI(body){
-  const WIT_LABEL={A:'Masorah Gedolah / primary apparatus tier',B:'Masorah Parva / secondary tier',C:'tertiary / versional tier'};
-  const usedWit=new Set();
-  let out='',last=0,n=0;
-  const appRe=/\\edtext\{([^}]+)\}\{((?:\\[ABC]footnote\{[^}]+\}\s*)+)\}/g;
-  let mm;
-  while((mm=appRe.exec(body))!==null){
-    out+=teiEsc(latexPlain(body.slice(last,mm.index)));
-    n++;
-    const lemma=latexPlain(mm[1]);
-    const noteRe=/\\([ABC])footnote\{([^}]+)\}/g;
-    let nm,rdgs=[];
-    while((nm=noteRe.exec(mm[2]))!==null){usedWit.add(nm[1]);rdgs.push({wit:nm[1],text:latexPlain(nm[2])});}
-    out+=`<app xml:id="app${n}"><lem>${teiEsc(lemma)}</lem>`+rdgs.map(r=>`<rdg wit="#w${r.wit}">${teiEsc(r.text)}</rdg>`).join('')+`</app>`;
-    last=mm.index+mm[0].length;
-  }
-  out+=teiEsc(latexPlain(body.slice(last)));
-  return {xml:out,usedWit,count:n};
-}
-function exportTEI(){
-  const src=editor.value;
-  const titleMatch=src.match(/\\title\{([^}]+)\}/);
-  const authorMatch=src.match(/\\author\{([^}]+)\}/);
-  const title=titleMatch?latexPlain(titleMatch[1]):'Untitled Edition';
-  const author=authorMatch?latexPlain(authorMatch[1]):'Masorah Editor';
-  const sections=[];
-  const sectionRe=/\\section\*?\{([^}]+)\}([\s\S]*?)(?=\\section|\\printbib|\\end\{document\})/g;
-  let m;
-  while((m=sectionRe.exec(src))!==null){ sections.push({title:m[1],body:m[2]}); }
-  const allWit=new Set();
-  let totalApp=0;
-  const divs=sections.map(s=>{
-    const r=apparatusToTEI(s.body);
-    r.usedWit.forEach(w=>allWit.add(w));
-    totalApp+=r.count;
-    return `    <div type="section">\n      <head>${teiEsc(latexPlain(s.title))}</head>\n      <p>${r.xml}</p>\n    </div>`;
-  }).join('\n');
-  if(!sections.length){
-    const r=apparatusToTEI(src);
-    r.usedWit.forEach(w=>allWit.add(w));totalApp+=r.count;
-  }
-  if(!allWit.size){['A','B','C'].forEach(w=>allWit.add(w));}
-  const listWit=[...allWit].sort().map(w=>`      <witness xml:id="w${w}">${teiEsc(WIT_LABEL_SAFE(w))}</witness>`).join('\n');
-  function WIT_LABEL_SAFE(w){return {A:'Masorah Gedolah / primary apparatus tier',B:'Masorah Parva / secondary tier',C:'tertiary / versional tier'}[w]||('Witness tier '+w);}
-  const xml=`<?xml version="1.0" encoding="UTF-8"?>
-<TEI xmlns="http://www.tei-c.org/ns/1.0">
-  <teiHeader>
-    <fileDesc>
-      <titleStmt><title>${teiEsc(title)}</title><author>${teiEsc(author)}</author></titleStmt>
-      <publicationStmt><p>Generated by Masorah — publish.html, from reledmac \\edtext apparatus source.</p></publicationStmt>
-      <sourceDesc><p>Converted automatically from LaTeX/reledmac markup edited in this workbench; not independently reviewed.</p></sourceDesc>
-    </fileDesc>
-    <encodingDesc>
-      <listWit>
-${listWit}
-      </listWit>
-      <appInfo><application version="1.0" ident="masorah-corpus-publish"><label>Masorah Publish — TEI export</label></application></appInfo>
-    </encodingDesc>
-  </teiHeader>
-  <text>
-    <body>
-${divs || '    <div type="section"><p>'+teiEsc(latexPlain(src))+'</p></div>'}
-    </body>
-  </text>
-</TEI>`;
-  const blob=new Blob([xml],{type:'application/xml'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masorah_edition_tei.xml';a.click();
-  toast(totalApp?('TEI P5 exported — '+totalApp+' apparatus entr'+(totalApp===1?'y':'ies')):'TEI P5 exported (no \\edtext apparatus found — plain text body only)','success',4000);
-}
-function togglePreviewMode(){ const pg=document.getElementById('preview-page'); if(pg.style.maxWidth==='none'){ pg.style.maxWidth='595px'; pg.style.margin='20px auto'; } else { pg.style.maxWidth='none'; pg.style.margin='0'; pg.style.padding='40px'; } }
-function toast(msg,type,ms=3500){ const c=document.getElementById('toast-container'); const t=document.createElement('div'); t.className=`toast ${type}`; t.textContent=msg; c.appendChild(t); setTimeout(()=>t.remove(),ms); }
-
-// Font scale from header
-let szPct=parseInt(localStorage.getItem('masorah.scale')||'100',10);
-function applyScale(){ document.documentElement.style.fontSize=(szPct*0.16)+'px'; document.getElementById('szLbl').textContent=szPct+'%'; localStorage.setItem('masorah.scale',szPct); }
-function scale(dir){ szPct=Math.max(70,Math.min(160,szPct+dir*5)); applyScale(); }
-applyScale();
-
-// API probe simulation
-async function probeAPI(){
-  const pill = document.getElementById('apiPill');
-  if(!pill) return;
-  try{
-    const r = await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});
-    if(r.ok){ pill.className='pill live'; pill.innerHTML='<span class="dot"></span> Active'; return; }
-    throw 0;
-  }catch(e){
-    pill.className='pill warn'; pill.innerHTML='<span class="dot"></span> Offline';
-  }
-}
-probeAPI(); setInterval(probeAPI,10000);
-
-// Load default template on start
-document.addEventListener('DOMContentLoaded',()=>{ loadTemplate('article'); });
-</script>
-<script src="shared-banner.js"></script>
-</body>
-</html>
+var E = $("tx"), PDF = null, ST = {}, HEAD = "\\documentclass[12pt]{article}\n\\usepackage{masorah}\n", AU = "\\author{Mark A. Corley Jr.}\n";
+var PLAN = function (q) { return "% QUESTION: " + q + "\n%   Point:    [your answer in one sentence]\n%   Evidence: [quotation, verse or figure, with its source]\n%   Analyse:  [what the evidence shows, and what it does not]\n%   Relate:   [why it matters for the question of the chapter]\n\n[your paragraph]\n\n"; };
+var TPL = { article: ["Journal article", "Headings and questions, SBL order", HEAD + "\\title{[Title]}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\begin{abstract}\n[Question, material, method, result, in this order]\n\\end{abstract}\n\n\\section{The question}\n" + PLAN("What is not known, and who has asked it before?") + "\\section{Material and method}\n" + PLAN("Which witnesses are compared, and how sure are their readings?") + "\\section{Findings}\n" + PLAN("What do the witnesses show?") + "\\section{Discussion}\n" + PLAN("Which other explanation fits as well, and what would decide between them?") + "\\section{Conclusion}\n[your conclusion]\n\\end{document}\n"],
+  dissertation: ["Dissertation chapter", "Headings and questions only", HEAD.replace("{article}", "{report}") + "\\title{[Chapter title]}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\chapter{[Chapter]}\n\\section{[Question 1]}\n" + PLAN("[research question]") + "\\section{[Question 2]}\n" + PLAN("[research question]") + "\\end{document}\n"],
+  traditional: ["Edition with Masorah", "Text, variants and notes, as in the Rabbinic Bible", HEAD + "\\title{[Passage]}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\section*{Text}\n% Put the pointer here and use From the corpus\n\n\\section*{Small Masorah}\n\\texthebrew{[note]} [the word it belongs to, and what it says]\n\n\\section*{Great Masorah}\n\\texthebrew{[note]}\n\\end{document}\n"],
+  critical: ["Critical edition", "With numbered lines (reledmac)", HEAD + "\\usepackage{reledmac}\n\\title{[Passage]}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\beginnumbering\n\\pstart\n[text with] \\edtext{[lemma]}{\\Afootnote{[reading and witness]}}\n\\pend\n\\endnumbering\n\\end{document}\n"],
+  commentary: ["Commentary", "Verse by verse", HEAD + "\\title{[Passage], commentary}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\section{[Verse]}\n% Put the pointer here and use From the corpus\n\n\\subsection*{Text}\n" + PLAN("Which reading is older, and why?") + "\\subsection*{Form}\n" + PLAN("Is the form rare, and do the witnesses smooth it?") + "\\end{document}\n"],
+  conference: ["Conference abstract", "One page", HEAD + "\\title{[Title]}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\thispagestyle{empty}\n% 1 the question  2 the material  3 the method  4 the result  5 why it matters\n[your abstract, up to the length the call allows]\n\\end{document}\n"],
+  edition: ["Synopsis", "Witnesses in columns", HEAD + "\\title{[Passage], synopsis}\n" + AU + "\\date{}\n\\begin{document}\n\\maketitle\n\\begin{tabular}{>{\\raggedright}p{3cm}p{10cm}}\n\\hline\nWitness 1 & \\texthebrew{[text]} \\\\\nWitness 2 & \\texthebrew{[text]} \\\\\n\\hline\n\\end{tabular}\n\\end{document}\n"] };
+var INS = [["Hebrew", "\\texthebrew{|}"], ["Aramaic", "\\textaramaic{|}"], ["Syriac", "\\textsyriac{|}"], ["Paleo-Hebrew", "\\textpalhebrew{|}"], ["Greek", "\\textgreek{|}"], ["Variant with number", "\\lem{|}{[reading and witness]}"], ["Apparatus entry (reledmac)", "\\edtext{|}{\\Afootnote{[entry]}}"], ["Paragraph plan", PLAN("|")], ["Quotation", "\\begin{quote}\n|\n\\end{quote}\n"], ["Table", "\\begin{table}[h]\\centering\n\\begin{tabular}{lrr}\\hline\n| & & \\\\\\hline\n\\end{tabular}\n\\caption{}\n\\end{table}\n"], ["Citation of this corpus", null]];
+$("tp").innerHTML = Object.keys(TPL).map(function (k) { return '<button class="t" data-t="' + k + '">' + TPL[k][0] + "<small>" + TPL[k][1] + "</small></button>"; }).join(""); $("is").innerHTML = INS.map(function (x, i) { return '<button class="t" data-i="' + i + '">' + x[0] + "</button>"; }).join("");
+function put(t) { var s = E.selectionStart, e = E.selectionEnd, sel = E.value.slice(s, e), k = t.indexOf("|"), out = k < 0 ? t : t.slice(0, k) + sel + t.slice(k + 1); E.focus(); if (!document.execCommand("insertText", false, out)) { E.value = E.value.slice(0, s) + out + E.value.slice(e); } if (k >= 0 && !sel) E.selectionStart = E.selectionEnd = s + k; changed(); }
+function changed() { save("masorah.paper", { name: $("nm").value, text: E.value }); clearTimeout(E._t); E._t = setTimeout(view, 350); where(); }
+function where() { var a = E.value.slice(0, E.selectionStart).split("\n"); $("ps").textContent = "Line " + a.length; $("wc").textContent = n(E.value.replace(/%.*$/mg, "").replace(/\\[a-zA-Z]+\*?/g, " ").replace(/[{}[\]]/g, " ").trim().split(/\s+/).filter(Boolean).length) + " words"; }
+/* the quick view: enough of LaTeX to write by */
+function arg(s, i) { if (s[i] !== "{") return ["", i]; var d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; if (s[j] === "}" && !--d) return [s.slice(i + 1, j), j + 1]; } return [s.slice(i + 1), s.length]; }
+function html(s, N) { var h = "", i = 0; s = s.replace(/(^|[^\\])%.*$/mg, "$1");
+  while (i < s.length) { var c = s[i]; if (c === "\\") { var m = /^\\([a-zA-Z]+\*?|.)/.exec(s.slice(i)), k = m[1], a, b; i += m[0].length; if (/^[a-zA-Z]/.test(k)) while (s[i] === " ") i++; if (/^(begin|end)$/.test(k)) { a = arg(s, i); i = a[1]; if (a[0] === "rtlverse") h += k === "begin" ? '<div class="he" style="line-height:1.9">' : "</div>"; else if (a[0] === "quote") h += k === "begin" ? "<blockquote style='margin:10px 28px'>" : "</blockquote>"; else if (a[0] === "abstract") h += k === "begin" ? "<div style='margin:12px 30px;font-size:.95em'>" : "</div>"; else if (/^(tabular|table)$/.test(a[0]) && k === "begin") { while (s[i] === "[" || s[i] === "{") { if (s[i] === "[") i = s.indexOf("]", i) + 1; else i = arg(s, i)[1]; } } continue; }
+      if (/^(texthebrew|textaramaic|textsyriac|textpalhebrew)$/.test(k)) { a = arg(s, i); i = a[1]; h += '<bdi class="he">' + html(a[0], N) + "</bdi>"; } else if (k === "lem" || k === "edtext") { a = arg(s, i); b = arg(s, a[1]); i = b[1]; N.ap.push([html(a[0], N), html(b[0], N)]); h += html(a[0], N) + "<sup>" + N.ap.length + "</sup>"; } else if (k === "footnote") { a = arg(s, i); i = a[1]; N.fn.push(html(a[0], N)); h += "<sup>" + String.fromCharCode(96 + N.fn.length) + "</sup>"; } else if (/^[ABC]footnote$/.test(k)) { a = arg(s, i); i = a[1]; h += html(a[0], N) + " "; } else if (/^(section|subsection|chapter)\*?$/.test(k)) { a = arg(s, i); i = a[1]; h += "</p><h2>" + html(a[0], N) + "</h2><p>"; } else if (k === "emph" || k === "textit") { a = arg(s, i); i = a[1]; h += "<em>" + html(a[0], N) + "</em>"; } else if (k === "textbf") { a = arg(s, i); i = a[1]; h += "<b>" + html(a[0], N) + "</b>"; } else if (k === "textsc") { a = arg(s, i); i = a[1]; h += '<span style="font-variant:small-caps">' + html(a[0], N) + "</span>"; } else if (k === "textsuperscript") { a = arg(s, i); i = a[1]; h += "<sup>" + html(a[0], N) + "</sup>"; } else if (k === "textgreek" || k === "caption") { a = arg(s, i); i = a[1]; h += html(a[0], N); } else if (k === "\\") h += "<br>"; else if (/[&%$#_{}]/.test(k)) h += esc(k); continue; }
+    if (c === "{" || c === "}") { i++; continue; } if (c === "&") { h += " &nbsp;|&nbsp; "; i++; continue; } if (s.substr(i, 2) === "\n\n") { h += "</p><p>"; while (s[i] === "\n") i++; continue; } h += esc(c); i++; }
+  return h; }
+function view() { var s = E.value, g = function (k) { var i = s.indexOf("\\" + k + "{"); return i < 0 ? "" : arg(s, i + k.length + 1)[0]; }, a = s.indexOf("\\begin{document}"), z = s.indexOf("\\end{document}"), N = { ap: [], fn: [] }, b = html(s.slice(a < 0 ? 0 : a + 16, z < 0 ? s.length : z), N); $("pg").innerHTML = "<div><h1>" + html(g("title"), N) + '</h1><p style="text-align:center">' + html(g("author"), N) + "</p><p>" + b + "</p>" + (N.ap.length ? '<div class="ap">' + N.ap.map(function (x, i) { return "<div><sup>" + (i + 1) + "</sup> " + x[0] + " ] " + x[1] + "</div>"; }).join("") + "</div>" : "") + (N.fn.length ? '<div class="ap">' + N.fn.map(function (x, i) { return "<div><sup>" + String.fromCharCode(97 + i) + "</sup> " + x + "</div>"; }).join("") + "</div>" : "") + "</div>"; }
+function side(p) { $("vq").setAttribute("aria-pressed", !p); $("vp").setAttribute("aria-pressed", p); $("pg").hidden = p; $("fr").hidden = !p; $("pg").style.display = p ? "none" : ""; }
+function post(p, d, ms) { return fetch(API + "/papers/" + p, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + (sessionStorage.getItem("masorah_token") || "") }, body: JSON.stringify(d), signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (x) { if (!r.ok) throw new Error(typeof x.detail === "string" ? x.detail : "Error " + r.status); return x; }); }); }
+function down(b, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 9000); }
+function bin(b64, type) { return new Blob([Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); })], { type: type }); }
+function name() { return ($("nm").value.trim() || "Paper").replace(/[^\p{L}\p{N} ._-]/gu, ""); }
+function faults(L) { $("fl").hidden = !L.length; $("fl").innerHTML = L.map(function (f) { return '<button data-l="' + (f[0] || "") + '">' + (f[0] ? "Line " + f[0] + ": " : "") + esc(f[1]) + "</button>"; }).join(""); }
+function need(t, what) { $("ss").innerHTML = what + ' needs a free program that is not on this computer yet. <button class="b" id="ins">Fetch ' + (t === "tectonic" ? "Tectonic, 14 MB" : "pandoc, 32 MB") + "</button>"; $("ins").onclick = function () { $("ss").textContent = "Fetching. This takes a minute."; post("install", { tool: t }, 200000).then(function () { $("ss").textContent = "Ready. Try again now. The first page takes longer."; state(); }).catch(function (e) { $("ss").textContent = e.message; }); }; }
+function make(then) { $("mk").disabled = true; $("ss").textContent = "Typesetting…"; faults([]); return post("make", { text: E.value, font: $("ft").value, paper: $("pp").value }, 280000).then(function (d) { if (d.missing) return need("tectonic", "Typesetting"); faults(d.faults || []); if (!d.ok) { $("ss").textContent = "No page came out. The faults are listed above."; return; } if (PDF) URL.revokeObjectURL(PDF.url); var b = bin(d.pdf, "application/pdf"); PDF = { blob: b, url: URL.createObjectURL(b), text: E.value }; $("fr").src = PDF.url; side(true); $("ss").textContent = "Typeset in " + d.seconds + " seconds" + (d.faults.length ? ", with faults" : ""); if (then) then(); }).catch(function (e) { $("ss").textContent = LOCAL ? e.message : "Typesetting works in the working copy of this corpus."; }).then(function () { $("mk").disabled = false; }); }
+$("mk").onclick = function () { make(); }; $("xp").onclick = function () { var f = function () { down(PDF.blob, name() + ".pdf"); }; if (PDF && PDF.text === E.value) f(); else make(f); };
+$("xd").onclick = function () { $("ss").textContent = "Making the Word file…"; post("make", { text: E.value, kind: "docx" }, 150000).then(function (d) { if (d.missing) return need("pandoc", "The Word file"); faults(d.faults || []); if (d.ok) { down(bin(d.docx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"), name() + ".docx"); $("ss").textContent = "Word file made. The apparatus stands in its footnotes."; } else $("ss").textContent = "The Word file could not be made."; }).catch(function (e) { $("ss").textContent = e.message; }); };
+$("xl").onclick = function () { down(new Blob([E.value], { type: "text/plain" }), name() + ".tex"); };
+$("xt").onclick = function () { var s = E.value, W = {}, k = 0, x = function (t) { return esc(t).replace(/&#(\d+);/g, function (_, c) { return { 38: "&amp;", 60: "&lt;", 62: "&gt;" }[c] || String.fromCharCode(c); }); }, plain = function (t) { return t.replace(/(^|[^\\])%.*$/mg, "$1").replace(/\\text(?:hebrew|aramaic|syriac|palhebrew|greek|bf|it|sc|superscript)\{([^{}]*)\}/g, "$1").replace(/\\(emph|section|subsection|chapter|footnote)\*?\{([^{}]*)\}/g, "$2").replace(/\\(begin|end)\{[^}]*\}/g, "").replace(/\\[a-zA-Z]+\*?/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim(); };
+  function walk(t) { var o = "", i = 0, j; while (true) { var a = t.indexOf("\\lem{", i), b = t.indexOf("\\edtext{", i), p = a < 0 ? b : b < 0 ? a : Math.min(a, b); if (p < 0) return o + x(plain(t.slice(i))); o += x(plain(t.slice(i, p))) + " "; j = p + (p === a ? 4 : 7); var l = arg(t, j), r = arg(t, l[1]); k++; o += '<app xml:id="app' + k + '"><lem>' + x(plain(l[0])) + "</lem>" + r[0].split(";").map(function (z) { var y = plain(z), m = /^([\u0590-\u05ff\s]+)(.*)$/.exec(y), w = m ? m[2].trim().split(/\s+/).filter(Boolean) : []; w.forEach(function (v) { W[v.replace(/\?$/, "")] = 1; }); return m ? "<rdg" + (w.length ? ' wit="' + w.map(function (v) { return "#w_" + v.replace(/\W/g, ""); }).join(" ") + '"' : "") + (/\?/.test(m[2]) ? ' cert="low"' : "") + ">" + x(m[1].trim()) + "</rdg>" : "<note>" + x(y) + "</note>"; }).join("") + "</app> "; i = r[1]; } }
+  var g = function (q) { var i = s.indexOf("\\" + q + "{"); return i < 0 ? "" : x(plain(arg(s, i + q.length + 1)[0])); }, a = s.indexOf("\\begin{document}"), z = s.indexOf("\\end{document}"), body = s.slice(a < 0 ? 0 : a + 16, z < 0 ? s.length : z).split(/\\(?:section|chapter)\*?(?=\{)/), dv = body.map(function (d, i) { if (!i) { var t = walk(d); return t.trim() ? "      <div><p>" + t + "</p></div>" : ""; } var h = arg(d, 0); return "      <div><head>" + x(plain(h[0])) + "</head><p>" + walk(d.slice(h[1])) + "</p></div>"; }).filter(Boolean).join("\n");
+  var X = '<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader><fileDesc><titleStmt><title>' + g("title") + "</title><author>" + g("author") + "</author></titleStmt><publicationStmt><p>Made with Masorah, masorah.io</p></publicationStmt><sourceDesc><listWit>" + (Object.keys(W).map(function (w) { return '<witness xml:id="w_' + w.replace(/\W/g, "") + '">' + x(w) + "</witness>"; }).join("") || "<witness>None named</witness>") + '</listWit></sourceDesc></fileDesc><encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc></teiHeader>\n  <text><body>\n' + dv + "\n  </body></text>\n</TEI>\n"; var bad = new DOMParser().parseFromString(X, "application/xml").querySelector("parsererror"); $("ss").textContent = bad ? "The TEI file has a fault: " + bad.textContent.slice(0, 120) : "TEI file with " + n(k) + " places of variation"; if (!bad) down(new Blob([X], { type: "application/xml" }), name() + ".xml"); window._tei = X; };
+$("fl").onclick = function (e) { var l = +e.target.dataset.l; if (!l) return; var a = E.value.split("\n"), p = a.slice(0, l - 1).join("\n").length + (l > 1 ? 1 : 0); E.focus(); E.setSelectionRange(p, p + (a[l - 1] || "").length); E.scrollTop = Math.max(0, (l - 6) * 24); };
+$("tp").onclick = function (e) { var b = e.target.closest("[data-t]"); if (!b) return; if (E.value.trim() && !Object.keys(TPL).some(function (k) { return TPL[k][2] === E.value; })) { save("masorah.paper.before", { name: $("nm").value, text: E.value }); $("ss").innerHTML = 'Your text was set aside. <button class="b" id="bk2">Bring it back</button>'; setTimeout(function () { if ($("bk2")) $("bk2").onclick = function () { var o = save("masorah.paper.before"); E.value = o.text; $("nm").value = o.name; changed(); $("ss").textContent = ""; }; }, 0); } E.value = TPL[b.dataset.t][2]; $("nm").value = ""; changed(); view(); side(false); };
+$("is").onclick = function (e) { var b = e.target.closest("[data-i]"); if (!b) return; var x = INS[+b.dataset.i]; put(x[1] || "Corley, Mark A., Jr. \\emph{Masorah: A Comparative Analysis of Tanakh Textual Variants and Embedded Masorah}. masorah.io. Accessed " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + "."); };
+document.querySelector(".ed .tb").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"); if (b) put(b.dataset.w); });
+$("qt").onclick = function () { var v = $("rf").value.trim(), m = /^(.+?)\s+(\d+)(?:[:.](\d+))?$/.exec(v), b = m && (ORD[EN.map(function (x) { return x.toLowerCase(); }).indexOf(m[1].toLowerCase().replace(/^psalm$/, "psalms"))] || ORD[ORD.map(function (x) { return x.toLowerCase(); }).indexOf(m[1].toLowerCase().replace(/ /g, ""))]); if (!b) { $("qm").textContent = "Write a place such as Isaiah 40:3 or Nahum 1."; return; } $("qm").textContent = "Collecting the variants…"; get("/papers/quote?ref=" + b + "." + m[2] + (m[3] ? "." + m[3] : ""), 60000).then(function (d) { put("% " + v + ", standard text (Aleppo tradition), masorah.io\n" + d.tex + "\n"); $("qm").textContent = n(d.words) + " words, " + n(d.variants) + " variants. Look at each on the page before you print it."; }).catch(function (e) { $("qm").textContent = LOCAL ? e.message : "This needs the working copy of the corpus."; }); };
+$("sv").onclick = function () { if (!$("nm").value.trim()) { $("nm").focus(); $("svm").textContent = "Give it a name first"; return; } post("save", { name: $("nm").value, text: E.value }).then(function (d) { $("svm").textContent = "Saved"; drafts(d.drafts, d.saved); }).catch(function (e) { $("svm").textContent = e.message; }); };
+function drafts(L, now) { $("dr").innerHTML = '<option value="">' + (L.length ? "Choose" : "None yet") + "</option>" + L.map(function (x) { return "<option" + (x.name === now ? " selected" : "") + ' value="' + esc(x.name) + '">' + esc(x.name + ", " + x.when) + "</option>"; }).join(""); }
+$("dr").onchange = function () { if (this.value) get("/papers/draft?name=" + encodeURIComponent(this.value)).then(function (d) { save("masorah.paper.before", { name: $("nm").value, text: E.value }); E.value = d.text; $("nm").value = d.name; changed(); }); };
+function state() { get("/papers", 20000).then(function (d) { drafts(d.drafts, $("nm").value); $("en").textContent = (d.engine ? "Typeset with " + (d.engine === "xelatex" ? "XeLaTeX" : "Tectonic (XeTeX)") : "No typesetting program yet") + ". Hebrew in " + String(d.fonts.hebrew || "").replace(/\.\w+$/, "") + "."; }).catch(function () { $("en").textContent = LOCAL ? "The corpus service does not answer." : ""; }); }
+E.oninput = changed; E.onclick = E.onkeyup = where; $("nm").oninput = changed; $("vq").onclick = function () { side(false); }; $("vp").onclick = function () { if (PDF) side(true); else make(); }; E.onkeydown = function (e) { if (e.key === "Tab" && !e.shiftKey && e.altKey) { e.preventDefault(); put("  "); } if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); $("sv").click(); } if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); make(); } };
+(function () { var o = save("masorah.paper"); E.value = o && o.text || TPL.article[2]; $("nm").value = o && o.name || ""; view(); where(); state(); })();
+</script><script src="shared-banner.js"></script></body></html>

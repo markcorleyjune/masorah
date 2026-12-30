@@ -35,7 +35,7 @@
     window.MasorahNav(nav, 's:' + here);
   }
   function stick() {
-    var css = document.createElement('style'); css.textContent = '@media(min-width:761px){.banner{position:sticky!important;top:0;z-index:100}}.banner-row{height:auto!important;min-height:56px;max-width:none!important;gap:12px!important;padding-top:3px!important;padding-bottom:3px!important}.banner{height:auto!important;padding-left:18px!important;padding-right:18px!important}.brand{padding-right:12px!important;gap:9px!important;flex:none}.brand-glyph{font-size:30px!important}.brand h1{font-size:16px!important}.brand p,.brand-text p{display:none!important}.status-cluster{flex:none;gap:7px!important}@media(max-width:1250px){.status-cluster>*:not(.pill):not(.font-ctrl){display:none}}@media(max-width:1000px){.status-cluster .font-ctrl{display:none}}'; document.head.appendChild(css);
+    var css = document.createElement('style'); css.textContent = '#apiPill{display:none!important}@media(min-width:761px){.banner{position:sticky!important;top:0;z-index:100}}.banner-row{height:auto!important;min-height:56px;max-width:none!important;gap:12px!important;padding-top:3px!important;padding-bottom:3px!important}.banner{height:auto!important;padding-left:18px!important;padding-right:18px!important}.brand{padding-right:12px!important;gap:9px!important;flex:none}.brand-glyph{font-size:30px!important}.brand h1{font-size:16px!important}.brand p,.brand-text p{display:none!important}.status-cluster{flex:none;gap:7px!important}@media(max-width:1250px){.status-cluster>*:not(.pill):not(.font-ctrl){display:none}}@media(max-width:1000px){.status-cluster .font-ctrl{display:none}}'; document.head.appendChild(css);
   }
   ready(function () {
     stick(); buildNav();
@@ -46,9 +46,9 @@
 
   // ── The same line of chips on every page: services, graphics card, AI models, Juri. Each one opens the page behind it.
   function chips() {
-    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || window.MasorahAdmin === false) return; var ban = document.querySelector('.banner'); if (!ban) return;
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || window.MasorahAdmin === false || (window.MasorahJuri || []).indexOf((location.pathname.split('/').pop() || '').toLowerCase()) < 0) return; var ban = document.querySelector('.banner'); if (!ban) return;
     var css = document.createElement('style'); css.textContent = '.mchips{display:flex;gap:7px;padding:0 2px 6px;overflow-x:auto;scrollbar-width:none;align-items:center}.mchips::-webkit-scrollbar{display:none}.mchips a{flex:none;font:500 12px/1.5 "JetBrains Mono",monospace;padding:2px 10px;border:1px solid #e2d3a6;border-radius:20px;background:#fff;color:#6a5a30;text-decoration:none;white-space:nowrap}.mchips a.on{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20}.mchips a.no{border-color:#c07000;background:#fff3e0;color:#8a4b00}.mchips a:hover{border-color:#B8860B}@media print{.mchips{display:none}}'; document.head.appendChild(css);
-    var d = document.createElement('div'); d.className = 'mchips'; d.setAttribute('aria-label', 'State of the project computer'); ban.appendChild(d); var G = 'http://127.0.0.1:8080/ui#', A = location.port === '8000' ? '' : 'http://localhost:8000';
+    var d = document.createElement('div'); d.className = 'mchips'; d.setAttribute('aria-label', 'State of the services'); ban.appendChild(d); var G = 'http://127.0.0.1:8080/ui#', A = location.port === '8000' ? '' : 'http://localhost:8000';
     function put(L) { d.innerHTML = ''; L.forEach(function (x) { var a = document.createElement('a'); a.href = x[2]; a.className = x[1]; a.textContent = x[0]; if (x[3]) a.title = x[3]; d.appendChild(a); }); window.dispatchEvent(new Event('resize')); }
     function ask() { fetch(A + '/api/v1/state', { signal: AbortSignal.timeout(9000) }).then(function (r) { return r.json(); }).then(function (s) { put([['Gateway ' + (s.gateway ? 'active' : 'stopped'), s.gateway ? 'on' : 'no', G + 'gateway/dash'], ['masorah.io active', 'on', G + 'registry'], [s.gpu ? 'GPU: ' + s.gpu.agent : 'GPU free', s.gpu ? 'on' : '', G + 'juri', s.gpu ? s.gpu.what : ''], ['AI models ' + s.models_ready + ' of ' + s.models, s.models_ready > 1 ? 'on' : 'no', G + 'gateway/keys', 'Add free keys here'], ['Juri: ' + s.working + ' at work', s.working ? 'on' : '', G + 'juri'], [s.seven_pct ? 'Seven witnesses ' + s.seven_pct + '%' : 'Sassoon ' + (s.surviving_pct || s.aligned_pct || 0) + '%', '', G + 'align/now', 'Words aligned, of the text on the surviving leaves read so far. Goal 99%']]); }).catch(function () { put([['masorah.io is not answering', 'no', G + 'juri']]); }); }
     ask(); setInterval(function () { if (!document.hidden) ask(); }, 30000);
@@ -67,9 +67,9 @@
     $('fbo').onclick = function () {
       var m = { kind: d.querySelector('[name=fbk]:checked').value, title: $('fbt').value.trim(), text: $('fbx').value.trim(), mail: $('fbm').value.trim(), page: location.pathname.split('/').pop() + location.search, browser: navigator.userAgent.slice(0, 200) };
       if (m.title.length < 3 || m.text.length < 5) { $('fbs').textContent = 'Please write a short title and a sentence or two.'; return; }
-      if (!local) return navigator.clipboard.writeText(m.title + '\n\n' + m.text + '\n\nPage: ' + m.page).then(function () { $('fbs').innerHTML = 'Copied. Send it with <a href="login.html">Request access</a> or to the researcher at FAU Erlangen-Nürnberg.'; }, function () { $('fbs').textContent = 'The browser did not allow copying. Select the text and copy it.'; });
+      if (!local) return navigator.clipboard.writeText(m.title + '\n\n' + m.text + '\n\nPage: ' + m.page).then(function () { $('fbs').innerHTML = 'Copied. Send it with <a href="login.html">Request access</a> or to <a href="mailto:mark.corley@fau.de">mark.corley@fau.de</a>.'; }, function () { $('fbs').textContent = 'The browser did not allow copying. Select the text and copy it.'; });
       $('fbo').disabled = true;
-      fetch((location.port === '8000' ? '' : 'http://localhost:8000') + '/api/v1/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(m) }).then(function (r) { if (!r.ok) throw 0; $('fbs').textContent = 'Saved. Juri will show it. Thank you.'; $('fbt').value = $('fbx').value = ''; }).catch(function () { $('fbs').textContent = 'It could not be saved. The masorah.io service may still be starting. Your text is still here, so try again in a minute.'; $('fbo').disabled = false; });
+      fetch((location.port === '8000' ? '' : 'http://localhost:8000') + '/api/v1/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(m) }).then(function (r) { if (!r.ok) throw 0; $('fbs').textContent = 'Saved. Thank you.'; $('fbt').value = $('fbx').value = ''; }).catch(function () { $('fbs').textContent = 'It could not be saved. The masorah.io service may still be starting. Your text is still here, so try again in a minute.'; $('fbo').disabled = false; });
     };
   }
 
@@ -124,26 +124,27 @@
   "use strict";
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), G = "http://127.0.0.1:8080/ui#", S = location.port === "8000" || !LOCAL ? "" : "http://localhost:8000/static/";
   // [label, address, [[label, address], ...]]   g: Gateway page   s: site page
-  // Three levels. First: open to every visitor. Second: the workbench with its agents. Third: what comes out of it.
+  // Three levels. First: open to every visitor. Second: the workbench, in the order of the research. Third: Juri, for the administrator only.
   // An entry without an address is a heading inside a menu.
   var ITEMS = [
-    ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Glyphs", "s:fonts.html"], ["About", "s:about.html"], "|",
-    ["Juri", "g:juri", [
-      ["Juri and the agents", ""], ["Talk with Juri and Hina", "g:juri"], ["Skills and memory", "g:skills"], ["Approvals and calls", "g:gateway/calls"],
-      ["Run the agents", ""], ["Dashboard", "g:gateway/dash"], ["Routes", "g:gateway/routes"], ["Keys", "g:gateway/keys"], ["AI Registry", "g:registry"],
-      ["Control", ""], ["Policies", "g:gateway/policies"], ["Cost control", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"]], "admin"],
+    ["Start", "s:index.html"], ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Glyphs", "s:fonts.html"], ["About", "s:about.html"], "|",
     ["Workbench", "s:workbench.html", [
-      ["Overview", ""], ["Workbench", "s:workbench.html"], ["Chat", "s:chat.html"], ["Archives", "s:archives.html"],
-      ["Transcribe", ""], ["Scriptorium", "s:scriptorium.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Pipeline", "s:pipeline.html"],
-      ["Check", ""], ["Quick check", "g:quick"], ["Characters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
-      ["Compare", ""], ["Alignment, progress", "g:align/now"], ["Seven side by side", "g:align/read"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree and copies", "g:align/more"], ["Principia, the proof", "s:principia.html"], ["Coherence", "s:coherence.html"], ["Agreement graph, drill-down", "s:graph.html"], ["Scripts and traditions", "s:analysis.html"], ["Every manuscript, progress", "s:progress.html"], ["For Münster", "s:intf.html"],
-      ["Study", ""], ["Provenance", "s:provenance.html"], ["Paleography", "s:paleography.html"]]],
-    ["Output", "g:publish", [["Publish to masorah.io", "g:publish"], ["Results to download", "s:output.html"], ["Research findings", "g:hina"]]]
+      ["1 Read", ""], ["Overview", "s:workbench.html"], ["Archives", "s:archives.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Paleography", "s:paleography.html"], ["Provenance", "s:provenance.html"],
+      ["2 Check", ""], ["Quick check", "g:quick"], ["Letters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
+      ["3 Align", ""], ["The seven in full", "s:seven.html"], ["Alignment, progress", "g:align/now"], ["Side by side", "g:align/read"], ["Every manuscript", "s:progress.html"], ["Principia", "s:principia.html"],
+      ["4 Compare", ""], ["Any witnesses", "s:compare.html"], ["Dead Sea Scrolls", "s:scrolls.html"], ["Scripts and spelling", "s:analysis.html"], ["Coherence", "s:coherence.html"], ["Agreement graph", "s:graph.html"],
+      ["5 Explain", ""], ["Variants and scribes", "s:variants.html"], ["Findings", "g:align/breuer"], ["CBGM, step by step", "g:align/cbgm"], ["Family tree", "g:align/more"], ["For Münster", "s:intf.html"]]],
+    ["Juri", "g:juri", [
+      ["Agents", ""], ["Juri and Hina", "g:juri"], ["Control", "g:control"], ["Skills", "g:skills"], ["Research AI", "g:deep"],
+      ["Operate", ""], ["Dashboard", "g:gateway/dash"], ["Approvals", "g:gateway/calls"], ["Keys and routes", "g:gateway/keys"], ["Pipeline", "s:pipeline.html"],
+      ["Govern", ""], ["Registry and policies", "g:registry"], ["Costs", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"],
+      ["Publish", ""], ["Write a paper", "s:publish.html"], ["Results", "s:output.html"], ["Findings of Hina", "g:hina"], ["masorah.io", "g:publish"]], "admin"]
   ];
   // Everything under Juri is for the administrator: on the page of the Gateway, which this computer gives only to its owner, and on the site for a user of level 4. The agents have their own token.
   function admin() { if (location.port === "8080") return true; if (!LOCAL) return false; try { var u = JSON.parse(sessionStorage.getItem("masorah_user") || "null"); return !u || +u.level >= 4; } catch (e) { return false; } }
-  var ADMIN = window.MasorahAdmin = admin(), CLOSED = ["architecture.html"];
-  if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
+  var ADMIN = window.MasorahAdmin = admin(), CLOSED = ["architecture.html", "chat.html", "pipeline.html", "publish.html"];
+  window.MasorahJuri = ["architecture.html", "chat.html", "pipeline.html", "pipeline-classic.html", "publish.html", "output.html"];
+  if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g"; })]; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
   if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x === "|" || x[1].charAt(0) !== "g" || x[2]; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g" && y[1] !== "s:intf.html"; }).filter(function (y, i, a) { return y[1] || a[i + 1] && a[i + 1][1]; })]; });
   function url(a) { return a.charAt(0) === "g" ? G + a.slice(2) : S + a.slice(2); }
   var css = '.mnav{display:flex;flex:1 1 0;min-width:0;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.mnav::-webkit-scrollbar{display:none}' +
@@ -151,7 +152,7 @@
     '.mnav a:hover,.mnav button:hover,.mnav [aria-expanded=true]{background:#fff8e8;color:#7a5c14}.mnav .on{color:#7a5c14;border-bottom-color:#B8860B;font-weight:700}' +
     '.mnav .ch::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}' +
     '.mmenu{position:fixed;z-index:1000;background:#fff;border:1px solid #e2d3a6;border-top:2px solid #B8860B;border-radius:0 0 9px 9px;box-shadow:0 10px 26px rgba(90,65,10,.2);padding:6px;min-width:210px;max-height:80vh;overflow:auto;display:none}.mmenu.open{display:block}' +
-    '.mmenu a{display:block;padding:8px 12px;font:500 16px/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;border-radius:6px}.mmenu a:hover,.mmenu a:focus{background:#fff8e8;color:#7a5c14}.mmenu a.on{font-weight:700;color:#7a5c14}.mmenu b{display:block;padding:9px 12px 3px;font:700 12.5px/1.2 "Cinzel",serif;letter-spacing:.05em;color:#7a5c14;break-after:avoid;break-inside:avoid}.mmenu a{break-inside:avoid}.mmenu.wide{columns:4 180px;column-gap:14px;column-rule:1px solid #f0e7cc;width:min(900px,96vw);padding:10px 12px 14px}.mnav .sep{flex:none;width:1px;height:24px;margin:0 8px;background:#e2d3a6}' +
+    '.mmenu a{display:block;padding:8px 12px;font:500 16px/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;border-radius:6px}.mmenu a:hover,.mmenu a:focus{background:#fff8e8;color:#7a5c14}.mmenu a.on{font-weight:700;color:#7a5c14}.mmenu b{display:block;padding:9px 12px 3px;font:700 12.5px/1.2 "Cinzel",serif;letter-spacing:.05em;color:#7a5c14;break-after:avoid;break-inside:avoid}.mmenu a{break-inside:avoid}.mmenu.wide{columns:5 160px;column-gap:14px;column-rule:1px solid #f0e7cc;width:min(980px,96vw);padding:10px 12px 14px}.mnav .sep{flex:none;width:1px;height:24px;margin:0 8px;background:#e2d3a6}' +
     '.banner-row{flex-wrap:nowrap!important}@media(max-width:760px){.banner-row .brand h1,.banner-row .brand p{display:none}}';
   window.MasorahNav = function (host, here) {
     if (!document.getElementById("mnav-css")) { var st = document.createElement("style"); st.id = "mnav-css"; st.textContent = css; document.head.appendChild(st); }

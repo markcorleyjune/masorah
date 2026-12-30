@@ -28,7 +28,7 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 @media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
 </style></head><body>
-<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"><span class="pill" id="apiPill">Checking</span></div></div></header>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
 <style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
 .lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
 .sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
@@ -38,7 +38,7 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 </style><main class="wrap"><h1 class="t">Results to download</h1><p class="lead">The tables behind the pages. Machine readings are named as such. Your own decisions are kept in separate files.</p>
 <div id="box"><p>Looking for the files.</p></div>
 <section class="sec"><h2>Texts and data that travel with the site</h2><table><tbody id="st"></tbody></table></section>
-<section class="sec"><h2>How to use them</h2><p>The CSV files open in Excel. If Hebrew looks broken, choose Data, From Text, and set the file origin to UTF-8. Name the date shown here when you cite a table, because the agents renew it.</p></section></main>
+<section class="sec"><h2>How to use them</h2><p>The CSV files open in Excel. If Hebrew looks broken, choose Data, From Text, and set the file origin to UTF-8. Name the date shown here when you cite a table, because the figures are renewed.</p></section></main>
 <script>
 "use strict";
 var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
@@ -50,7 +50,7 @@ function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, 
 var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
 function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
 addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
-function pill(ok) { $("apiPill").className = "pill " + (ok ? "live" : "warn"); $("apiPill").textContent = ok ? "Active" : "Public copy"; }
+function pill() { }   // no state of services on these pages
 /* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
 var Gold = {
   css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
@@ -69,5 +69,5 @@ ST.push(["The seven side by side", "Every word where at least one of the seven d
 $("st").innerHTML = ST.map(function (x) { return "<tr><td><b>" + esc(x[0]) + "</b><br><span class=muted>" + esc(x[1]) + '</span></td><td style="text-align:right"><a class="b" download href="' + x[2] + '">Download</a></td></tr>'; }).join("");
 function size(b) { return b > 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB"; }
 get("/output", 20000).then(function (d) { pill(true); $("box").innerHTML = "<table><thead><tr><th>Result</th><th>Date</th><th>Size</th><th></th></tr></thead><tbody>" + d.files.map(function (f) { return "<tr><td><b>" + esc(f.name) + "</b><br><span class=muted>" + esc(f.what) + "</span></td><td>" + f.when + "</td><td>" + size(f.bytes) + '</td><td style="text-align:right"><a class="b" href="' + API + "/output/file?id=" + encodeURIComponent(f.id) + '">Download</a></td></tr>'; }).join("") + "</tbody></table>"; },
-  function () { pill(false); $("box").innerHTML = "<p>The working tables are on the project computer. This public copy offers the files below.</p>"; });
+  function () { pill(false); $("box").innerHTML = "<p>The working tables are in the working copy of this corpus. This public copy offers the files below.</p>"; });
 </script><script src="shared-banner.js"></script></body></html>

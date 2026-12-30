@@ -219,7 +219,7 @@ input[type=file]{display:none}
   <span class="state-pill" id="statePill" onclick="cycleState()"><span class="sd"></span><span id="stateTxt">In Progress</span> ▾</span>
   <div class="ab-spacer"></div>
   <div class="ai-menu-wrap">
-    <button class="ab-btn primary" onclick="toggleAIMenu()">⚙ Process with AI ▾</button>
+    <button class="ab-btn primary" onclick="toggleAIMenu()">⚙ Read this page ▾</button>
     <div class="ai-menu" id="aiMenu"></div>
   </div>
   <button class="ab-btn icon" title="Undo" onclick="undo()">↶</button>
@@ -259,7 +259,7 @@ input[type=file]{display:none}
     <div class="empty-state" id="emptyState">
       <div class="es-ico">📜</div>
       <h3>Load a manuscript folio to begin</h3>
-      <p style="max-width:380px;font-size:13px">Choose any page the Scriptorium knows. The lines Kraken has read come with it. Correct them, mark the ones that are right, and save them for Juri.</p>
+      <p style="max-width:380px;font-size:13px">Choose any page the Scriptorium knows. The lines Kraken has read come with it. Correct them, mark the ones that are right, and save them.</p>
       <div class="es-btns">
         <button class="es-btn" onclick="pickCodex()">Open a manuscript page</button>
         <button class="es-btn ghost" onclick="fileImg.click()">Open an image file</button>
@@ -309,9 +309,9 @@ input[type=file]{display:none}
     </div>
     <div class="sp-actions">
       <button class="sa-btn primary" onclick="runOCR()">Read with Kraken</button>
-      <button class="sa-btn" onclick="toJuri()" title="Your corrected and confirmed lines become lessons for Ketos">Save lines for Juri</button>
+      <button class="sa-btn" onclick="toJuri()" title="Your corrected and confirmed lines become lessons for Ketos">Save these lines</button>
       <button class="sa-btn" onclick="openSaveModal()">Export</button>
-      <div id="juriNow" style="flex-basis:100%;font-size:13px;line-height:1.45;color:var(--ink3);padding-top:6px"></div>
+      <div id="juriNow" hidden style="flex-basis:100%;font-size:13px;line-height:1.45;color:var(--ink3);padding-top:6px"></div>
     </div>
   </div>
 
@@ -388,7 +388,7 @@ const PATHS={
   downloads:'(browser Downloads — then move into the tree)'
 };
 const MODELS=[
-  {id:'kraken-general',ico:'⌁',name:'Kraken with the model the agents use',badge:'Best',sub:'Reads the page on this computer. Same engine and model as the Gateway',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
+  {id:'kraken-general',ico:'⌁',name:'Kraken with the model of this project',badge:'Best',sub:'Reads the page here. The same model as for the whole corpus',lang:'HEB',engine:'backend',endpoint:'/htr/kraken'},
   {id:'tess-heb',ico:'א',name:'Tesseract, Hebrew',badge:null,sub:'For printed pages. Runs in the browser',lang:'HEB',engine:'tesseract',tlang:'heb'},
   {id:'tess-heb-eng',ico:'מ',name:'Tesseract, Hebrew and English',badge:null,sub:'For printed pages with both scripts',lang:'HEB ENG',engine:'tesseract',tlang:'heb+eng'},
 ];
@@ -1077,7 +1077,7 @@ buildAIMenu();renderAll();probe();setInterval(probe,9000);
 $('saveStem')&&$('saveStem').addEventListener('input',updateSaveHint);
 trySilentRecall(state.savePath).then(h=>{if(h){state.fsDirHandle=h;updateSaveHint();}});
 </script>
-<dialog id="cxD" style="border:1px solid var(--gold);border-radius:10px;padding:18px 20px;width:min(620px,94vw);margin:auto;font:1.05rem/1.5 'EB Garamond',serif"><h3 style="margin-bottom:10px">Choose a page</h3><input type="search" id="cxF" placeholder="Name or shelfmark" aria-label="Name or shelfmark" style="width:100%;padding:8px 10px;font:inherit;border:1px solid var(--bdr);border-radius:7px"><select id="cxW" size="9" aria-label="Manuscript" style="width:100%;margin:9px 0;font:inherit"></select><select id="cxP" aria-label="Page" style="width:100%;font:inherit;padding:6px"></select><p id="cxS" role="status" style="min-height:1.5em;margin:8px 0;color:var(--ink3)"></p><p style="display:flex;gap:9px"><button class="ab-btn primary" id="cxO">Open this page</button><button class="ab-btn" id="cxN">Ask Juri to read this manuscript next</button><button class="ab-btn" onclick="cxD.close()">Close</button></p></dialog>
+<dialog id="cxD" style="border:1px solid var(--gold);border-radius:10px;padding:18px 20px;width:min(620px,94vw);margin:auto;font:1.05rem/1.5 'EB Garamond',serif"><h3 style="margin-bottom:10px">Choose a page</h3><input type="search" id="cxF" placeholder="Name or shelfmark" aria-label="Name or shelfmark" style="width:100%;padding:8px 10px;font:inherit;border:1px solid var(--bdr);border-radius:7px"><select id="cxW" size="9" aria-label="Manuscript" style="width:100%;margin:9px 0;font:inherit"></select><select id="cxP" aria-label="Page" style="width:100%;font:inherit;padding:6px"></select><p id="cxS" role="status" style="min-height:1.5em;margin:8px 0;color:var(--ink3)"></p><p style="display:flex;gap:9px"><button class="ab-btn primary" id="cxO">Open this page</button><button class="ab-btn" id="cxN">Read this manuscript next</button><button class="ab-btn" onclick="cxD.close()">Close</button></p></dialog>
 <script>
 /* Pages come from the Scriptorium with the lines Kraken has read. transcriber.html?w=Sassoon&id=color_0383 opens one directly. */
 const SC=(LOCAL_HOST()?'':'http://localhost:8000')+'/api/v1';function LOCAL_HOST(){return location.port==='8000';}
@@ -1107,11 +1107,11 @@ const runFile=runOCR;runOCR=async function(){                      // a page fro
   startScan('Kraken is reading this page');try{const r=await spost('/scriptorium/read',p.sc);stopScan();await scLines();toast('Kraken read '+r.lines+' lines in '+Math.round(r.seconds)+' seconds');}catch(e){stopScan();toast(e.message);}
 };
 async function toJuri(){
-  const p=state.pages[state.curPage];if(!p||!p.sc)return toast('Open the page with Choose a page, so that Juri knows which manuscript it is');const L=state.lines.filter(l=>l.n!=null&&l.ok&&l.text);
+  const p=state.pages[state.curPage];if(!p||!p.sc)return toast('Open the page with Choose a page, so that it is clear which manuscript it is');const L=state.lines.filter(l=>l.n!=null&&l.ok&&l.text);
   if(!L.length)return toast('Correct a line, or press the tick beside a line that is right');
   try{const r=await spost('/scriptorium/correct',{...p.sc,lines:L.map(l=>({n:l.n,text:l.text}))});L.forEach(l=>{l.ok=false;l.done=true;});state.unsaved=0;$('unsavedN').textContent=0;renderLines();toast(r.saved+' lines saved. '+(r.teach?r.teach+' of them go into the next Ketos lesson':''));}catch(e){toast(e.message);}
 }
-async function juriNow(){try{const d=await sget('/juri');$('juriNow').innerHTML=(d.gpu?'<b>Graphics card:</b> '+esc(d.gpu.agent+', '+d.gpu.what):'<b>Graphics card:</b> free')+(d.problems.length?'<br><b>Needs attention:</b> '+esc(d.problems[0].text):'');}catch(e){$('juriNow').textContent='Juri cannot be reached. You can still correct and export.';}}
+async function juriNow(){try{const d=await sget('/juri');$('juriNow').innerHTML=(d.gpu?'<b>Graphics card:</b> '+esc(d.gpu.agent+', '+d.gpu.what):'<b>Graphics card:</b> free')+(d.problems.length?'<br><b>Needs attention:</b> '+esc(d.problems[0].text):'');}catch(e){$('juriNow').textContent='';}}
 juriNow();setInterval(juriNow,60000);
 /* Previous and next walk through the whole manuscript, not only through the pages opened so far. */
 const stepOld=pageStep;pageStep=function(d){const p=state.pages[state.curPage];if(p&&p.sc&&p.nav){const n=d>0?p.nav.next:p.nav.prev,k=state.pages.findIndex(x=>x.sc&&x.sc.w===p.sc.w&&x.sc.id===n);if(!n)return toast(d>0?'This is the last page':'This is the first page');return k>=0?gotoPage(k+1):openSc(p.sc.w,n);}stepOld(d);};

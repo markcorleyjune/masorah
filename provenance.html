@@ -1,359 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Provenance</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Provenance</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
-*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
-body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);display:flex;flex-direction:column}
-.banner{background:linear-gradient(180deg,var(--paper) 0%,var(--gold-bg) 100%);border-bottom:3px double var(--gold);padding:0 20px;flex-shrink:0;box-shadow:0 4px 14px rgba(120,90,20,.14);z-index:200}
-.banner-row{display:flex;align-items:center;gap:14px;height:72px;max-width:1900px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px;padding-right:14px;border-right:1px solid var(--bdr);flex-shrink:0}
-.brand-glyph{font-family:'Frank Ruhl Libre',serif;font-size:38px;color:var(--gold);line-height:1}
-.brand-text h1{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:.05em;line-height:1.1}
-.brand-text p{font-size:10px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
-.nav{display:flex;gap:1px;flex:1;overflow-x:auto}.nav::-webkit-scrollbar{height:0}
-.nav a{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;font-size:13px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:.13s;border:1px solid transparent}
-.nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}.nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
-.status-cluster{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:18px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600;border:1px solid var(--bdr);background:var(--paper)}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
-.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.user-chip{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
-.user-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:12px}
-.user-n{font-size:11px;color:var(--ink2);font-family:'JetBrains Mono',monospace}
-.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:8px}
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
 
-/* 3-column layout */
-.page-wrap{flex:1;display:grid;grid-template-columns:300px 1fr 360px;overflow:hidden;min-height:0}
-.col{background:var(--paper);border-right:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden}
-.col:last-child{border-right:none}
-.col-head{padding:13px 16px;background:linear-gradient(180deg,var(--gold-bg),var(--paper));border-bottom:1px solid var(--bdr);font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold-dk);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.col-head .tag{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--gold);color:#fff;padding:2px 7px;border-radius:9px}
-.col-body{flex:1;overflow-y:auto;padding:14px}
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
+<style>.wrap{max-width:1240px;margin:0 auto}.wide{max-width:1500px;margin:0 auto}
+.lead{font-size:1.16rem;color:var(--ink2);max-width:74ch}h1.t{font:600 clamp(1.7rem,3vw,2.3rem)/1.2 'Cinzel',serif;margin:14px 0 8px}
+.sec{padding:34px 0 10px}.sec>h2{font-size:1.45rem;margin-bottom:4px}.sec>p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}.grid .card{margin:0;display:flex;flex-direction:column}
+.go{margin-top:auto;padding-top:10px}
+.libs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 22px}.libs li{padding:7px 0;border-bottom:1px solid #f0e7cc}.bimal{margin:8px 0}.bimal summary{cursor:pointer;font-weight:600;color:var(--gold-dk)}
 
-/* Form styles */
-.form-section{margin-bottom:20px}
-.form-section-title{font-family:'Cinzel',serif;font-size:12px;color:var(--gold-dk);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--bdr)}
-.form-row{margin-bottom:11px}
-.form-row label{display:block;font-size:11px;color:var(--ink2);font-weight:600;margin-bottom:4px;font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:.05em}
-.form-row input,.form-row select,.form-row textarea{width:100%;padding:7px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:13px;background:var(--paper)}
-.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--gold)}
-.btn{padding:7px 16px;border:1px solid var(--bdr);border-radius:var(--r);background:var(--paper);color:var(--ink2);font-family:'Cinzel',serif;font-size:12px;cursor:pointer;font-weight:600;transition:.13s}
-.btn:hover{background:var(--gold-pale);border-color:var(--gold);color:var(--gold-dk)}
-.btn.primary{background:var(--gold);color:#fff;border-color:var(--gold-dk)}.btn.primary:hover{background:var(--gold-dk)}
-.btn.sm{padding:4px 11px;font-size:11px}
-.record-list{display:flex;flex-direction:column;gap:8px}
-.record-card{background:var(--gold-pale);border:1px solid var(--bdr);border-radius:var(--r2);padding:12px 14px;cursor:pointer;transition:.13s}
-.record-card:hover{border-color:var(--gold);box-shadow:0 2px 8px rgba(120,90,20,.12)}
-.record-card h4{font-family:'Cinzel',serif;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:4px}
-.record-card .meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3);margin-bottom:4px}
-.record-card p{font-size:12px;color:var(--ink2);line-height:1.5}
-.record-card .actions{display:flex;gap:6px;margin-top:8px}
+.seg{display:inline-flex;border:1px solid var(--bdr);border-radius:8px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;background:var(--paper);padding:6px 12px;font:600 .84rem 'Cinzel',serif;color:var(--ink2);cursor:pointer}.seg button[aria-pressed=true]{background:var(--gold-dk);color:#fff}
+.key span{display:inline-flex;align-items:center;gap:5px}.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sec{margin-top:32px}.sec>p{max-width:88ch}.lead{max-width:80ch}.sc{overflow-x:auto}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}.hb{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate;font-size:1.22em}
+.ctl{display:flex;gap:9px 14px;flex-wrap:wrap;align-items:center;margin:10px 0}
 
-/* AI agent */
-.ai-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.ai-msg{padding:10px 13px;border-radius:var(--r2);font-size:12.5px;line-height:1.55}
-.ai-msg.user{background:var(--gold-pale);border:1px solid var(--bdr);align-self:flex-end;max-width:85%}
-.ai-msg.ai{background:var(--paper);border:1px solid var(--bdr);max-width:90%}
-.ai-msg.ai .ai-src{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink3);margin-top:5px;border-top:1px solid var(--bdr);padding-top:5px}
-.ai-input-row{padding:10px 14px;border-top:1px solid var(--bdr);background:var(--gold-bg);display:flex;gap:7px;flex-shrink:0}
-.ai-input-row input{flex:1;padding:7px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:12.5px;background:var(--paper)}
-.ai-input-row input:focus{outline:none;border-color:var(--gold)}
-.ai-send{background:var(--gold);color:#fff;border:none;width:34px;height:34px;border-radius:var(--r);cursor:pointer;font-size:16px;flex-shrink:0}
-.ai-send:hover{background:var(--gold-dk)}
-.ai-quick-row{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-bottom:1px solid var(--bdr);flex-shrink:0}
-.ai-quick-btn{background:var(--paper);border:1px solid var(--bdr);border-radius:12px;padding:3px 10px;font-size:11px;cursor:pointer;color:var(--ink2);font-family:'EB Garamond',serif;transition:.12s}
-.ai-quick-btn:hover{background:var(--gold-pale);border-color:var(--gold);color:var(--gold-dk)}
-.save-bar{padding:10px 14px;border-top:1px solid var(--bdr);display:flex;gap:6px;flex-shrink:0;background:var(--gold-bg)}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:7px 18px;border-radius:24px;font-size:12px;font-family:'JetBrains Mono',monospace;z-index:9999;pointer-events:none}
-</style>
-</head>
-<body>
-<header class="banner">
-  <div class="banner-row">
-    <div class="brand" onclick="location.href='workbench.html'" style="cursor:pointer">
-      <div class="brand-glyph">מָ</div>
-      <div class="brand-text"><h1>Masorah</h1><p>Provenance · Material History</p></div>
-    </div>
-    <nav class="nav">
-      <a href="architecture.html">⧉ Arch</a>
-      <a href="transcriber.html">✍ Transcriber</a>
-      <a href="pipeline.html">⫯ Pipeline</a>
-      <a href="annotate.html">▤ Annotate</a>
-      <a class="active" href="provenance.html">⟳ Provenance</a>
-      <a href="paleography.html">◉ Paleography</a>
-      <a href="coherence.html">⋔ Coherence</a>
-      <a href="analysis.html">∿ Analysis</a>
-      <a href="chat.html">◍ Chat</a>
-      <a href="graph.html">⌬ Graph</a>
-      <a href="reader.html">▦ Reader</a>
-      <a href="publish.html">⥤ Publish</a>
-    </nav>
-    <div class="status-cluster">
-      <span class="pill live" id="apiPill"><span class="dot"></span> Active</span>
-      <div class="user-chip"><div class="user-av">M</div><span class="user-n">Mark Corley</span><span class="user-lvl">L4</span></div>
-      <button style="background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:3px 7px;border-radius:5px" onclick="masorahLogout()">Logout</button>
-    </div>
-  </div>
-</header>
-
-<div class="page-wrap">
-  <!-- LEFT: Add/Edit MSS Provenance record -->
-  <div class="col">
-    <div class="col-head"><span>Add / Edit Provenance</span><span class="tag">MSS</span></div>
-    <div class="col-body">
-      <div class="form-section">
-        <div class="form-section-title">Manuscript</div>
-        <div class="form-row"><label>Manuscript / Codex</label>
-          <select id="pMS"><option>Sassoon 1053</option><option>Aleppo Codex</option><option>Leningrad Codex</option><option>MS Or 4445</option><option>Cairo Genizah</option><option>DSS Great Isaiah</option><option>En-Gedi Scroll</option></select>
-        </div>
-        <div class="form-row"><label>Sigla</label><input id="pSigla" placeholder="e.g. 03c"></div>
-        <div class="form-row"><label>Tier</label><select id="pTier"><option>T01</option><option>T02</option><option selected>T03</option><option>T04</option><option>T05</option><option>T06</option><option>T07</option></select></div>
-      </div>
-      <div class="form-section">
-        <div class="form-section-title">Material Analysis</div>
-        <div class="form-row"><label>XRF Analysis Date</label><input type="date" id="pXRF"></div>
-        <div class="form-row"><label>C14 Dating Result</label><input id="pC14" placeholder="e.g. 925–975 CE (95% CI)"></div>
-        <div class="form-row"><label>Ink Composition</label><input id="pInk" placeholder="e.g. Iron-gall, carbon-black"></div>
-        <div class="form-row"><label>Parchment / Material</label><input id="pMat" placeholder="e.g. Sheep parchment, 0.22mm"></div>
-        <div class="form-row"><label>Origin / Provenance</label><input id="pOrigin" placeholder="e.g. Cairo Genizah, Egypt"></div>
-        <div class="form-row"><label>Current Location</label><input id="pLoc" placeholder="e.g. Valmadonna Trust / Sotheby's 2009"></div>
-      </div>
-      <div class="form-section">
-        <div class="form-section-title">Ownership History</div>
-        <div class="form-row"><label>Known Owners (chronological)</label><textarea id="pOwners" rows="3" placeholder="e.g. 1. Unknown scribe, Tiberias, 10th c.\n2. Cairo Genizah, 11th–19th c.\n3. Sassoon family, 1929"></textarea></div>
-        <div class="form-row"><label>References / Sources</label><textarea id="pRefs" rows="3" placeholder="e.g. Sassoon 1927 cat., Ginsburg 1897, p. 418…"></textarea></div>
-        <div class="form-row"><label>Save to Path</label><input id="pSavePath" placeholder="Not set — choose a folder" readonly><button class="btn sm" title="Choose a real folder (File System Access API) — writes land here directly" onclick="pickPathFolder()">🗂 Choose</button></div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn primary" onclick="saveRecord()">💾 Save Record</button>
-        <button class="btn" onclick="exportCSV()">⤓ Export CSV</button>
-        <button class="btn sm" onclick="clearForm()">Clear</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CENTER: Records list -->
-  <div class="col">
-    <div class="col-head"><span>Provenance Records</span><span class="tag" id="recCount">0</span></div>
-    <div class="col-body" id="recordList"></div>
-  </div>
-
-  <!-- RIGHT: AI agent (MCP — Google Scholar + scholarly sources) -->
-  <div class="col" style="border-right:none">
-    <div class="col-head"><span>Provenance AI Agent</span><span class="tag">MCP</span></div>
-    <div class="ai-quick-row">
-      <button class="ai-quick-btn" onclick="aiQuery('Provenance of Sassoon 1053')">Sassoon 1053</button>
-      <button class="ai-quick-btn" onclick="aiQuery('C14 dating Aleppo Codex')">Aleppo C14</button>
-      <button class="ai-quick-btn" onclick="aiQuery('En-Gedi Scroll material analysis')">En-Gedi</button>
-      <button class="ai-quick-btn" onclick="aiQuery('Cairo Genizah ownership history')">Cairo Genizah</button>
-      <button class="ai-quick-btn" onclick="aiQuery('XRF ink analysis Leningrad Codex')">Leningrad XRF</button>
-    </div>
-    <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg ai">
-        <strong>Provenance AI Agent</strong> (MCP)<br><br>
-        I can search for provenance records from Google Scholar, JSTOR, Brill, Genizah Research Unit, and other scholarly sources. Ask me about manuscript origins, material analysis, ownership chains, XRF/C14 results, or institutional holdings.<br><br>
-        <em>Example: "Find provenance records for Sassoon 1053 including sale history and current location"</em>
-        <div class="ai-src">Sources: Google Scholar · JSTOR · Brill · Genizah Research Unit · Taylor-Schechter Genizah · British Library MSS</div>
-      </div>
-    </div>
-    <div class="ai-input-row">
-      <input type="text" id="aiInput" placeholder="Search provenance records… (e.g. 'Sassoon 1053 sale 2023')" onkeydown="if(event.key==='Enter')sendAI()">
-      <button class="ai-send" onclick="sendAI()">↑</button>
-    </div>
-    <div class="save-bar">
-      <button class="btn sm" onclick="saveAIResult()">💾 Save to corpus</button>
-      <button class="btn sm primary" onclick="exportAIResult()">⤓ Export</button>
-    </div>
-  </div>
-</div>
-
-<script>
-/* ── Shared session guard (Masorah unified auth) ──
-   Reads the session written by login.html's setSession(). Every gated
-   workbench page runs this same check so identity/level are never
-   hardcoded per-page and a missing session always bounces to login. ── */
-(function(){
-  const raw=sessionStorage.getItem('masorah_user');
-  if(!raw && !location.search.includes('demo=true')){location.href='login.html';return;}
-  if(raw){
-    try{
-      const u=JSON.parse(raw);
-      document.querySelectorAll('.user-n').forEach(el=>el.textContent=u.name||u.username);
-      document.querySelectorAll('.user-lvl').forEach(el=>el.textContent='L'+u.level);
-      document.querySelectorAll('.user-av').forEach(el=>el.textContent=(u.name||u.username||'?').trim().charAt(0).toUpperCase());
-    }catch(e){}
-  }
-})();
-function masorahLogout(){
-  sessionStorage.removeItem('masorah_user');sessionStorage.removeItem('masorah_token');
-  localStorage.removeItem('masorah_session');localStorage.removeItem('masorah_session_ts');
-  location.href='login.html?logout=true';
-}
-
-const RECORDS=[
-{ms:"Umm el-Marra Cuneiform Tablet",sigla:"01a",tier:"T01",xrf:"",c14:"Archaeological context dating, not radiocarbon (inorganic clay)",ink:"N/A (incised clay)",material:"Clay tablet",origin:"Umm el-Marra, Syria",location:"Excavation archive / publication corpus",owners:"Excavated in situ by the Umm el-Marra archaeological project; not a Judaica trade object.",refs:"Umm el-Marra excavation reports",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"E1 · Wadi el-Ḥôl (Wādī al-Ḥawl) Inscriptions",sigla:"01b",tier:"T01",xrf:"",c14:"Not applicable -- dated paleographically/archaeologically; editors: c. 1850–1700 BCE",ink:"N/A (rock-cut)",material:"Sandstone cliff face",origin:"Wadi el-Hol, Egypt",location:"In situ (rock inscriptions, not portable)",owners:"Discovered by J. and D. Darnell survey, 1990s; remains in situ.",refs:"Darnell et al., AASOR 59 (2005): 63–124",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"E2 · Serabit el-Khadim (Sarābīṭ al-Ḫādim) Inscriptions",sigla:"01c",tier:"T01",xrf:"",c14:"Not applicable -- dated by archaeological/mining context",ink:"N/A (incised stone)",material:"Sandstone / turquoise-mine stelae",origin:"Serabit el-Khadim, Sinai",location:"Egyptian Museum, Cairo (select pieces) / in situ",owners:"Discovered by Flinders Petrie expedition, 1905.",refs:"Petrie, Researches in Sinai (1906), vii, 131–32 (c. 1500 BCE); Gardiner, JEA 3 (1916): 1–16; Gardiner & Peet, The Inscriptions of Sinai; incl. Sinai 363",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Proto-Canaanite Inscriptions",sigla:"01d",tier:"T01",xrf:"",c14:"Not applicable -- corpus of dispersed finds, dated by archaeological context",ink:"Varies by find",material:"Stone / pottery sherds",origin:"Various Levantine sites",location:"Dispersed across Israeli, Jordanian, and other regional museum collections",owners:"Composite corpus assembled from multiple excavations over the 20th century.",refs:"Sass 1988, The Genesis of the Alphabet",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Gezer Calendar",sigla:"01e",tier:"T01",xrf:"",c14:"Not applicable -- dated paleographically/archaeologically to c. 925 BCE (10th c. BCE)",ink:"N/A (incised limestone)",material:"Limestone tablet",origin:"Gezer, Israel",location:"Istanbul Archaeology Museums (Ottoman-era excavation law; on loan display history varies)",owners:"Excavated by R.A.S. Macalister, Palestine Exploration Fund dig, 1908; corroborating witness cited for the “Naiothic” (SNT) transmission event, 1 Samuel 10:25, c. 1050 BCE -- Samuel writing “the manner of the kingdom” at Naioth, Ramah.",refs:"Macalister 1912, The Excavation of Gezer; Albright 1943, BASOR 92",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"E6 · Mesha (Mêšaʿ) Stele",sigla:"01f",tier:"T01",xrf:"",c14:"Not applicable -- inscribed basalt, dated by content/paleography to c. 840 BCE",ink:"N/A (incised basalt)",material:"Basalt stele",origin:"Dhiban, Moab (Jordan)",location:"Musée du Louvre, Paris",owners:"Discovered 1868 near Dhiban; damaged by local disputes shortly after; a squeeze taken before breakage aided reconstruction; fragments acquired by the Louvre 1873.",refs:"Louvre AO 5066; Lemaire 1994",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"E7 · Ketef Hinnom (Kətep Hinnōm) Silver Scrolls",sigla:"01g",tier:"T01",xrf:"",c14:"Not applicable (metal artifact)",ink:"N/A (incised silver)",material:"Silver foil",origin:"Jerusalem (Ketef Hinnom burial cave)",location:"Israel Museum, Jerusalem",owners:"Excavated by Gabriel Barkay, 1979; conserved and unrolled over subsequent years.",refs:"Barkay et al. 2004, BASOR 334",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"E3 · Lachish (Lākîš) Ivory Comb (Canaanite inscription)",sigla:"01h",tier:"T01 (epigraphic data point)",xrf:"",c14:"c. 1700–1550 BCE (by context)",ink:"N/A",material:"Elephant ivory",origin:"Tel Lachish",location:"Israel Antiquities Authority",owners:"Excavated at Tel Lachish (Fourth Expedition) 2016; inscription identified 2022. Earliest complete Canaanite sentence: “May this tusk root out the lice of the hai[r and the] beard.” Found 2016 in a later (7th–6th c. BCE) pit; radiocarbon failed, so the date rests on Middle Bronze pottery and scarabs.",refs:"Vainstub et al., Jerusalem Journal of Archaeology 2 (2022): 80, 90, 103; https://doi.org/10.52486/01.00002.4",ts:'2026-10-02T00:00:00.000Z'},
-{ms:"E2 · Sinai 363 (Proto-Sinaitic, Serabit el-Khadim)",sigla:"01i",tier:"T01 (epigraphic data point)",xrf:"",c14:"c. 1500 BCE (Petrie); MB–LB debated",ink:"N/A",material:"Sandstone",origin:"Serabit el-Khadim, Sinai",location:"In situ / Egyptian Museum, Cairo (select pieces) ‡",owners:"Petrie and Hilda Petrie expedition, 1904–05. Proto-Sinaitic inscription from the turquoise mines. Petrie: “we are bound to accept this writing as being of about 1500 B.C.” (p. 131) and it “finally disproves the hypothesis that the Israelites … could not have used writing” (p. 132). A Hebrew reading of the corpus (Petrovich 2016) is a minority view.",refs:"Petrie, Researches in Sinai (1906), vii, 131–32; Gardiner, JEA 3 (1916): 1–16; Sass 1988; https://archive.org/details/researchesinsina0000wmfl/page/n306",ts:'2026-10-02T00:00:00.000Z'},
-{ms:"E4 · Soleb: “Shasu of Yhw” (tꜣ šꜣsw yhwꜣ)",sigla:"01j",tier:"T01 (epigraphic data point)",xrf:"",c14:"c. 1390–1350 BCE (Amenhotep III)",ink:"N/A",material:"Sandstone temple relief",origin:"Soleb, Nubia (Sudan)",location:"In situ, Soleb temple",owners:"Temple of Amenhotep III; recorded by Egyptological surveys. Toponym tꜣ šꜣsw yhwꜣ, “land of the Shasu of Yhw(ꜣ)”, in the temple of Amenhotep III; a Ramesside copy at Amarah West. Whether yhwꜣ names the God of Israel or a place is debated.",refs:"Giveon, Les bédouins Shosou (1971); Adrom and Müller, BZAW 484 (2017): 93–114; https://doi.org/10.1515/9783110448221-005",ts:'2026-10-02T00:00:00.000Z'},
-{ms:"E5 · Merneptah Stele: “Israel” (ysrỉꜣr)",sigla:"01k",tier:"T01 (epigraphic data point)",xrf:"",c14:"c. 1208 BCE",ink:"N/A",material:"Granite stele",origin:"Thebes (West Bank)",location:"Egyptian Museum, Cairo (JE 31408)",owners:"Found by Flinders Petrie in Merneptah’s mortuary temple, 1896. Earliest undisputed extra-biblical mention of Israel (line 27), written with the determinative for a people: “Israel … is desolated, his seed is not” (Breasted 3:264, §617).",refs:"Breasted, Ancient Records of Egypt 3 (1906): 264, §617; Hasel, BASOR 296 (1994): 45–61; https://archive.org/details/ancientrecordsof03brea/page/n295",ts:'2026-10-02T00:00:00.000Z'},
-{ms:"E8 · Lachish (Lākîš) Letters (Ostraca), with Jer 34:7",sigla:"01l",tier:"T01 (epigraphic data point)",xrf:"",c14:"c. 588 BCE",ink:"N/A",material:"Ink on pottery sherds",origin:"Tel Lachish",location:"British Museum / Israel Museum",owners:"Excavated by J. L. Starkey, 1935 and 1938. Hebrew letters from the last days of Judah; Ostracon 4 names Lachish and Azekah “just as they are, and in the same order” as Jer 34:7 (Thomas, p. 21).",refs:"Torczyner, Lachish I (1938); Thomas, “The Prophet” in the Lachish Ostraca (1946), 6, 21; https://gospelstudies.org.uk/biblicalstudies/pdf/tp/lachish_thomas.pdf",ts:'2026-10-02T00:00:00.000Z'},
-{ms:"M1 · Dead Sea Scrolls (General Biblical Corpus)",sigla:"02a",tier:"T02",xrf:"",c14:"Multiple AMS radiocarbon studies (1990s-2020s), ranges vary by scroll, broadly 3rd c. BCE - 1st c. CE",ink:"Carbon-based ink (most scrolls)",material:"Parchment / some papyrus",origin:"Qumran caves, Judean Desert",location:"Israel Antiquities Authority / Shrine of the Book, Jerusalem (majority)",owners:"Discovered 1947 onward by Bedouin shepherds and archaeological expeditions; acquired by the State of Israel and the Jordanian/Palestine Archaeological Museum in stages.",refs:"Tov, Textual Criticism of the Hebrew Bible; DJD series",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M1 · Great Isaiah Scroll (1QIsaa)",sigla:"02b",tier:"T02",xrf:"",c14:"Bonani et al. 1992 AMS study: c. 335-324 or 202-107 BCE (two possible ranges)",ink:"Carbon-based ink",material:"Parchment",origin:"Qumran Cave 1, Judean Desert",location:"Israel Museum (Shrine of the Book), Jerusalem",owners:"Among the first Dead Sea Scrolls found, 1946/47; passed through Metropolitan Athanasius Yeshue Samuel before purchase by Israel in 1954.",refs:"Bonani et al. 1992, Radiocarbon 34; Ulrich & Flint, DJD XXXII",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Nash Papyrus",sigla:"02c",tier:"T02",xrf:"",c14:"Not independently C14-dated in the literature (paleographic dating stands)",ink:"Carbon-based ink",material:"Papyrus",origin:"Fayyum, Egypt",location:"Cambridge University Library",owners:"Purchased by W.L. Nash in Egypt, 1898; donated to Cambridge University Library.",refs:"Cook 1903, PSBA 25; Albright 1937",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Targum of Job (11QtgJob)",sigla:"02d",tier:"T02",xrf:"",c14:"Not independently published (dated paleographically to Herodian period)",ink:"Carbon-based ink",material:"Parchment",origin:"Qumran Cave 11, Judean Desert",location:"Israel Antiquities Authority, Jerusalem",owners:"Recovered from Qumran Cave 11 in the 1956 campaign.",refs:"van der Ploeg & van der Woude 1971, editio princeps",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M2 · Masada (Məṣādâ) Biblical Scrolls",sigla:"02l",tier:"T02",xrf:"",c14:"Deposit before 74 CE (fall of Masada)",ink:"Carbon-based ink",material:"Parchment",origin:"Masada, Judean Desert",location:"Israel Antiquities Authority",owners:"Excavated 1963–65 (Yadin); proto-Masoretic biblical text.",refs:"Talmon and Yadin, Masada VI (1999) ‡",ts:'2026-10-03T00:00:00.000Z'},
-{ms:"M1 · Qumran Cave 4 (4Q) Biblical Manuscripts",sigla:"02m",tier:"T02",xrf:"",c14:"c. 250 BCE–68 CE (paleography; selected AMS)",ink:"Carbon-based ink",material:"Parchment / papyrus",origin:"Qumran Cave 4",location:"Israel Antiquities Authority",owners:"Excavated 1952; text types: proto-Masoretic, pre-Samaritan, LXX-like, non-aligned. 4QDeutʲ at Deut 32:8: bny ʾlwhym.",refs:"Tov, Textual Criticism of the Hebrew Bible, 4th ed. (2022); DJD series",ts:'2026-10-03T00:00:00.000Z'},
-{ms:"M5 · Ashkar-Gilson / London Torah Scroll",sigla:"02n",tier:"T02",xrf:"",c14:"7th–8th c. CE (Sanders 2014)",ink:"Unrecorded",material:"Parchment (scroll)",origin:"Unknown",location:"Duke University (Ashkar-Gilson Ms. 2); London",owners:"Two fragments of one Torah scroll: “the remnant of a 7th or 8th-century Torah scroll of exceptionally high quality.”",refs:"Sanders, JHS 14 (2014), https://doi.org/10.5508/jhs.2014.v14.a7",ts:'2026-10-03T00:00:00.000Z'},
-{ms:"M2 · Wadi Murabbaʿat Fragments",sigla:"02e",tier:"T02",xrf:"",c14:"Paleographically dated c. 50-135 CE (Bar Kokhba-era deposit)",ink:"Carbon-based ink",material:"Parchment",origin:"Wadi Murabba'at caves, Judean Desert",location:"Israel Antiquities Authority / Rockefeller Museum, Jerusalem",owners:"Excavated 1951-52 by a joint Jordanian/French/British team following Bedouin discovery; contains proto-Masoretic biblical text close to the later consonantal MT. Corroborating witness cited for the standardization of the “Masoretic” (MT) text, c. 160-180 CE.",refs:"Benoit, Milik & de Vaux (eds.), DJD II",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"M3 · En-Gedi (ʿÊn Gedî) Leviticus Scroll",sigla:"02f",tier:"T02",xrf:"AMS-associated study, Pnina Shor / Univ. of Kentucky micro-CT team, 2015-16",c14:"AMS: c. 210-390 CE (mean estimate 3rd-4th c. CE)",ink:"Carbon-based ink",material:"Parchment (carbonized)",origin:"Ein Gedi synagogue, Judean Desert",location:"Israel Antiquities Authority",owners:"Excavated 1970 by Dan Barag; too fragile to unroll until virtual-unwrapping (micro-CT + software) by Seales/Univ. of Kentucky team, published 2016.",refs:"Seales et al. 2016, Science Advances 2(9)",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Severus Rubrics (Temple Scroll tradition)",sigla:"02g",tier:"T02",xrf:"",c14:"Not applicable -- transmitted rabbinic tradition, not a single dated physical artifact",ink:"N/A",material:"Textual tradition (no single primary manuscript)",origin:"Jerusalem (traditional attribution)",location:"Preserved via rabbinic literary transmission, not a holding institution",owners:"Cited in later rabbinic sources as deriving from a Temple-period exemplar; no single physical manuscript survives from antiquity.",refs:"Discussed in Talmudic and Masoretic secondary literature",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Samaritan Pentateuch",sigla:"02h",tier:"T02",xrf:"",c14:"Extant manuscripts are medieval; tradition's origin is Second Temple-era or earlier (disputed)",ink:"Iron-gall (medieval MSS)",material:"Parchment (medieval exemplars)",origin:"Nablus / Mount Gerizim, Samaria",location:"Samaritan community, Nablus; other MSS dispersed in Western libraries (British Library, Cambridge, etc.)",owners:"Maintained continuously by the Samaritan priesthood; the tradition's Abisha Scroll (held in Nablus) is claimed by the community to be far older than independently verified.",refs:"Tal, The Samaritan Pentateuch; Schorch 2021",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M2 · Naḥal Ḥever Biblical Fragments (incl. 8ḤevXIIgr)",sigla:"02i",tier:"T02",xrf:"",c14:"Paleographically dated c. 50 BCE-135 CE",ink:"Carbon-based ink",material:"Parchment",origin:"Nahal Hever caves (Cave of Letters / Cave of Horror), Judean Desert",location:"Israel Antiquities Authority, Jerusalem",owners:"Excavated by Yigael Yadin's expeditions, 1960-61; includes the Greek Minor Prophets scroll (8HevXIIgr), an early revision toward the proto-Masoretic Hebrew. Corroborating witness for both the proto-Masoretic textual line and early Greek revision activity preceding the later named LXX recensions (Tier 06).",refs:"Tov (ed.), DJD VIII; Yadin 1963, The Finds from the Bar Kokhba Period",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Cairo Genizah Bible Fragments",sigla:"02j",tier:"T02",xrf:"",c14:"Not a single date -- composite corpus spanning the 9th-14th c. CE by paleography",ink:"Iron-gall / carbon, varies by fragment",material:"Paper and parchment fragments",origin:"Ben Ezra Synagogue genizah, Fustat, Egypt",location:"Cambridge University Library (Taylor-Schechter Collection, majority) + JTS, Bodleian, and other libraries",owners:"Recovered chiefly through Solomon Schechter's 1896-97 expedition, sponsored by Cambridge; additional material dispersed to other collections earlier and since.",refs:"Schechter 1898; Reif, A Jewish Archive from Old Cairo",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Syriac Peshitta",sigla:"02k",tier:"T02",xrf:"",c14:"Oldest dated Peshitta MS (British Library Add. 14425) is 459/460 CE per colophon",ink:"Iron-gall (typical Syriac MSS)",material:"Parchment",origin:"Mesopotamia/Syria (Edessa region)",location:"Dispersed across British Library, Vatican, and other major MS collections",owners:"Long continuous liturgical use in Syriac Christian communities; major MSS entered Western collections via 19th-20th c. acquisitions from Near Eastern monasteries.",refs:"Weitzman, The Syriac Version of the Old Testament",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M7 · Aleppo Codex (Keter Ăram Ṣôbâ)",sigla:"03a",tier:"T03",xrf:"Ben-Zvi Institute XRF/imaging studies, 2000s",c14:"Ben-Zvi Institute AMS sample, 2006: parchment consistent with c. 900-980 CE",ink:"Iron-gall with trace manganese",material:"Parchment (sheep)",origin:"Written/vocalized in Tiberias by Aharon ben Asher",location:"Ben-Zvi Institute, Jerusalem",owners:"Held in Aleppo synagogue for centuries; approx. 196 leaves lost/destroyed in the 1947 anti-Jewish riots; smuggled to Israel in 1958 and given to the Ben-Zvi Institute.",refs:"Ben-Zvi Institute 2006 report; Friedman 2012; Yeivin, Introduction to the Tiberian Masorah",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M8 · Leningrad Codex (RNL Evr. I B 19a)",sigla:"03b",tier:"T03",xrf:"NBS/Fribourg XRF-type ink study, 1994-96",c14:"Consistent with 1008/9 CE colophon date (not independently AMS re-dated)",ink:"Iron-gall, Egyptian-consistent",material:"Parchment (uterine vellum, c. 0.18mm)",origin:"Written and vocalized in Fustat (Old Cairo) by Samuel ben Jacob",location:"National Library of Russia, St. Petersburg",owners:"Acquired by Abraham Firkovich in the Near East during the 19th c.; entered the Imperial Public Library, St. Petersburg, in 1863.",refs:"NBS-Fribourg 1996 study; Freedman (ed.) 1998, The Leningrad Codex facsimile intro; Dotan 2001",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M7 · Tanakh (MS Sassoon 1053)",sigla:"03c",tier:"T03",xrf:"Weizmann Institute XRF, 2023 (pre-sale study)",c14:"880-960 CE (95% CI) -- this project's primary object",ink:"Carbon-black ink on parchment",material:"Sheep parchment",origin:"Colophon names Shlomo ben Buya'a and Efraim ben Buya'a (scribes), vocalization by Shmuel ben Ya'akov",location:"ANU Museum of the Jewish People, Tel Aviv (acquired 2023)",owners:"Makiseh, Syria -> Fustat, Egypt -> unrecorded owners through the Ottoman period -> David Solomon Sassoon, London, 1929 -> Sotheby's auction, May 2023, sold for $38.1M -> ANU Museum.",refs:"Sotheby's 2023 sale catalog; Weizmann Institute XRF report 2023; Ginsburg 1897",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Codex Muggeh (מוגה)",sigla:"03d",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-Masoretic reference exemplar, \"the corrected codex\"",ink:"N/A",material:"Not extant; known only from Masoretic citations",origin:"Unrecorded",location:"Not extant",owners:"Cited by the Masorites as a standard of correctness in the redaction of the Masoretic text; no physical copy survives.",refs:"Jewish Encyclopedia, \"Bible Manuscripts\" (Hirsch & Broydé), s.v. Codex Muggeh",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"M4 · Codex Hilleli (Sēfer Hillēlî)",sigla:"03e",tier:"T03",xrf:"N/A",c14:"Not extant -- per Zacuto's Sefer Yuhasin, written c. 600 CE by R. Hillel ben Moses ben Hillel; removed from León 1197 CE, later sections (Prophets) reportedly seen in Portugal/Bugia by Zacuto c. 1500",ink:"Unrecorded",material:"Unrecorded (24 sacred books, per Zacuto)",origin:"Traditionally Spain, c. 600 CE",location:"Not extant -- last reported seen (Prophets portion) in Bugia, North Africa, c. 1500",owners:"Held in León until the 1197 persecution/removal; fragments reportedly carried to Portugal then sold at Bugia. Widely cited by medieval authorities (Kimhi) as an authoritative exemplar; historicity of the full transmission chain is disputed by modern scholars.",refs:"Zacuto, Sefer Yuhasin (c. 1500); Jewish Encyclopedia, \"Bible Manuscripts,\" s.v. Codex Hilleli",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Sanbuki",sigla:"03f",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-12th c. reference exemplar",ink:"Unrecorded",material:"Not extant; known only from Masorah Parva citations",origin:"Zambuki community, on the Tigris (per C.D. Ginsburg)",location:"Not extant",owners:"Frequently cited in the Masorah Parva and praised for accuracy by Menahem de Lonzano (Or Torah).",refs:"Ginsburg, Introduction to the Massoretico-Critical Edition, p. 421ff.; Jewish Encyclopedia s.v. Codex Sanbuki",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Yerushalmi",sigla:"03g",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-12th c. reference exemplar",ink:"Unrecorded",material:"Not extant; known only from Masoretic citations",origin:"Jerusalem (traditional attribution)",location:"Not extant -- last attested in Saragossa",owners:"Held for many years in Saragossa; extensively used by grammarian Jonah ibn Janah; cited in the Masorah as differing in orthography from Codex Hilleli.",refs:"Kimhi, Miklol (ed. Fürth, 1793), p. 184b; Jewish Encyclopedia s.v. Codex Yerushalmi",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Jericho (Jericho Pentateuch)",sigla:"03h",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-16th c. reference exemplar",ink:"Unrecorded",material:"Not extant; Pentateuch only",origin:"Unrecorded (name may denote place of origin, per Jericho)",location:"Not extant",owners:"Cited by Elijah Levita (Shibre Luhot) as most reliable for the accents.",refs:"Elijah Levita, Shibre Luhot; Jewish Encyclopedia s.v. Codex Jericho",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Sinai",sigla:"03i",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-16th c. reference exemplar",ink:"Unrecorded",material:"Not extant; known only from Masoretic citations",origin:"Traditionally associated with Mount Sinai (name derivation disputed)",location:"Not extant",owners:"Cited in the Masorah and by Elijah Levita alongside Codex Jericho and Codex Yerushalmi as a place-named reference exemplar.",refs:"Elijah Levita, Shibre Luhot; Jewish Encyclopedia s.v. Codex Sinai",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Great Mahzor",sigla:"03j",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-Masoretic reference exemplar",ink:"Unrecorded",material:"Not extant; reportedly the annual/triennial lectionary cycle",origin:"Unrecorded",location:"Not extant",owners:"Named for its probable content -- the cycle (mahzor) of week-day, Sabbath, and festival lessons; known only from Masoretic citation.",refs:"Jewish Encyclopedia, \"Bible Manuscripts,\" s.v. Codex Great Mahzor",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Ezra",sigla:"03k",tier:"T03",xrf:"",c14:"A manuscript professing to be a copy was in the possession of Christian D. Ginsburg (late 19th c.); not independently authenticated as an ancient exemplar",ink:"Unrecorded",material:"Unrecorded",origin:"Unrecorded",location:"Copy formerly in C.D. Ginsburg's possession; current location not confirmed",owners:"Quoted in the Masorah Parva; a claimed copy held by Ginsburg. Traditionally invoked (with caution) as a symbolic anchor for the Ezra/“Quattuordecim” (XIV) transmission event, Nehemiah 8:1-8, 458/445 BCE, though no critical scholar treats it as a genuine Second Temple-period artifact.",refs:"Ginsburg, Introduction to the Massoretico-Critical Edition, p. 421ff.; Jewish Encyclopedia s.v. Codex Ezra",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Codex Babylon (Eastern recension)",sigla:"03l",tier:"T03",xrf:"N/A",c14:"Not extant -- pre-Masoretic reference exemplar",ink:"Unrecorded",material:"Not extant; known only from Masoretic citations",origin:"Nehardea / Sura, Babylonia",location:"Not extant",owners:"Represents the Eastern (Babylonian) recension in the historical hillufin (differences) between the Western/Tiberian and Eastern/Babylonian Masoretic schools.",refs:"Jewish Encyclopedia, \"Bible Manuscripts\" and \"Masorah,\" s.v. Codex Babylon",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"London Pentateuch (BL Or 4445)",sigla:"03m",tier:"T03",xrf:"",c14:"Paleographically c. 920-950 CE; damaged/repaired portions complicate direct C14",ink:"Iron-gall",material:"Parchment",origin:"Written in the Land of Israel (Tiberian tradition)",location:"British Library, London",owners:"Long-held Judaica acquisition of the British Museum/Library; exact chain of 19th-century acquisition not fully documented in public sources.",refs:"British Library MSS catalog, Or. 4445; Cassuto/Ginsburg-era scholarship",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M6 · Codex Cairensis (Cairo Codex of the Prophets)",sigla:"03n",tier:"T03",xrf:"",c14:"Colophon dated 895 CE in the name of Moshe ben Asher; modern scholarship largely favors an eleventh-century date (Outhwaite 2025, 65–110); not AMS-dated",ink:"Iron-gall",material:"Parchment",origin:"Attributed by colophon to Moshe ben Asher, produced in the Tiberian tradition",location:"Karaite Synagogue, Cairo (traditional custody)",owners:"Long-standing custody of the Cairo Karaite community; one of the earliest firmly colophon-dated Masoretic codices.",refs:"Ginsburg's facsimile edition, 1897",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Reuchlin Codex of the Prophets",sigla:"03o",tier:"T03",xrf:"",c14:"Colophon-dated 1105 CE",ink:"Iron-gall",material:"Parchment",origin:"Palestinian/Tiberian-influenced pointing tradition, exact scriptorium unrecorded",location:"Badische Landesbibliothek, Karlsruhe",owners:"Owned by German humanist Johannes Reuchlin (1455-1522), later entered the Karlsruhe court library.",refs:"Reuchlin scholarship; Karlsruhe MS catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Valmadonna I Pentateuch",sigla:"03p",tier:"T03",xrf:"",c14:"Colophon-dated 1189 CE",ink:"Iron-gall",material:"Parchment (English-tanned, notably)",origin:"Produced in England or under English Jewish patronage (pre-1290 expulsion)",location:"Formerly Valmadonna Trust Library (London); dispersed at Sotheby's 2015-16",owners:"One of the very few surviving pre-expulsion English Hebrew manuscripts; built into the Jack Lunzer / Valmadonna Trust collection, sold in the mid-2010s.",refs:"Valmadonna Trust Library catalog; Sotheby's sale records 2015-16",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Codex Madrid M1 (Complutense)",sigla:"03q",tier:"T03",xrf:"",c14:"Paleographically c. 1280 CE",ink:"Iron-gall",material:"Parchment",origin:"Sepharad (Spain)",location:"Complutense University Library, Madrid",owners:"Later consulted by the editors of the Complutensian Polyglot (1514-17) alongside other Madrid-held Hebrew manuscripts.",refs:"Complutense University MS catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Erfurt Codex 1",sigla:"03r",tier:"T03",xrf:"",c14:"Paleographically 12th-13th c. CE",ink:"Iron-gall",material:"Parchment",origin:"Ashkenaz (German lands)",location:"Berlin State Library (Staatsbibliothek zu Berlin), Erfurt Collection",owners:"Part of the important medieval Erfurt Jewish community's manuscript collection, preserved after the community's expulsion/persecution and later acquired by the Prussian State Library.",refs:"Staatsbibliothek zu Berlin, Erfurt Hebrew MS collection catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Codex Babylonicus Petropolitanus (MS Babylonicus)",sigla:"03s",tier:"T03",xrf:"",c14:"Colophon-dated 916 CE",ink:"Iron-gall",material:"Parchment",origin:"Babylonia (Iraq)",location:"National Library of Russia, St. Petersburg",owners:"Acquired by Abraham Firkovich, entered the Imperial Public Library alongside the Leningrad Codex.",refs:"Strack 1876 facsimile edition; Yeivin, Babylonian Masorah studies",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Yemenite Taj",sigla:"03t",tier:"T03",xrf:"",c14:"Extant exemplars 15th-16th c.; tradition claimed older by the community",ink:"Iron-gall",material:"Parchment/paper (later exemplars)",origin:"Yemen",location:"Dispersed among Yemenite Jewish community holdings and libraries (e.g. National Library of Israel)",owners:"Continuously copied and used within Yemenite Jewish scribal tradition; many exemplars entered Israeli and Western collections following 20th-century Yemenite Jewish emigration.",refs:"Ratzaby and other studies of the Yemenite Masoretic tradition",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Huntington 148 Targum",sigla:"04a",tier:"T04",xrf:"",c14:"Paleographically c. 13th c. CE",ink:"Iron-gall",material:"Parchment",origin:"Sepharad (Spain)",location:"Bodleian Library, Oxford (Huntington collection)",owners:"Part of Robert Huntington's 17th-century manuscript collection, acquired by the Bodleian in 1693.",refs:"Bodleian Library Hebrew MS catalog (Neubauer)",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"MS Or 2363-2365 Targum",sigla:"04b",tier:"T04",xrf:"",c14:"Paleographically c. 14th c. CE",ink:"Iron-gall",material:"Parchment",origin:"Sepharad (Spain)",location:"British Library, London (Oriental collection)",owners:"Standard British Museum/Library 19th-century Oriental manuscript acquisition; specific provenance chain not fully published.",refs:"British Library Oriental MS catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"MS Or 2210 Targum",sigla:"04c",tier:"T04",xrf:"",c14:"Paleographically c. 14th c. CE",ink:"Iron-gall",material:"Parchment",origin:"Sepharad (Spain)",location:"British Library, London (Oriental collection)",owners:"British Library Oriental collection; acquisition history not fully published in accessible sources.",refs:"British Library Oriental MS catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"MS Madrid 116 Targum",sigla:"04d",tier:"T04",xrf:"",c14:"Paleographically c. 14th c. CE",ink:"Iron-gall",material:"Parchment",origin:"Spain",location:"Biblioteca Nacional de España / university collection, Madrid",owners:"Held within Spanish national/university manuscript collections since at least the modern cataloguing era.",refs:"Spanish national manuscript catalogs",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Berliner's Onkelos Edition",sigla:"04e",tier:"T04",xrf:"N/A (printed book)",c14:"N/A (printed 1884)",ink:"Printer's ink",material:"Paper (printed book)",origin:"Berlin, Germany",location:"Standard academic/library holdings worldwide",owners:"Abraham Berliner's critical edition of Targum Onkelos, printed in Berlin, 1884 -- a landmark modern scholarly edition still cited today.",refs:"Berliner, Targum Onkelos, Berlin 1884",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Complutensian Polyglot",sigla:"05a",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1514-17)",ink:"Printer's ink",material:"Paper (printed, 6 vols.)",origin:"Alcalá de Henares, Spain",location:"Major research libraries worldwide (e.g. British Library, Library of Congress, university rare-book collections)",owners:"Commissioned by Cardinal Francisco Jiménez de Cisneros; printed by Arnao Guillén de Brocar; the first printed polyglot Bible, combining Hebrew, Latin, Greek, and Aramaic texts.",refs:"Complutensian Polyglot editio princeps, Alcalá 1514-17",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"First Rabbinic Bible (Bomberg 1517)",sigla:"05b",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1517)",ink:"Printer's ink",material:"Paper (printed)",origin:"Venice, Italy",location:"Major research libraries and rare-book collections",owners:"Printed by Daniel Bomberg, edited by the convert Felix Pratensis; the first printed Rabbinic Bible (Miqraʾot Gedolot).",refs:"Bomberg/Pratensis 1517 editio princeps",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"M9 · Second Rabbinic Bible, Miqraʾot Gedolot (Miqrāʾôt Gədôlôt), Ben Ḥayyim 1525",sigla:"05c",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1524/25)",ink:"Printer's ink",material:"Paper (printed)",origin:"Venice, Italy",location:"Major research libraries and rare-book collections",owners:"Edited by Jacob ben Hayyim ibn Adoniyahu for Bomberg's press; became the de facto standard Masoretic Bible text for over four centuries. This project's primary baseline.",refs:"Ben Hayyim, Miqraʾot Gedolot, Venice 1524/25",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Rabbinic Bible, Venice 1548",sigla:"05e",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1548)",ink:"Printer's ink",material:"Paper (printed)",origin:"Venice, Italy",location:"Major research libraries and rare-book collections",owners:"Later Bomberg-press reprint of the 1524/25 Ben Hayyim edition.",refs:"Bomberg press editions catalog",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Third Rabbinic Bible (1545/46)",sigla:"05d",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1545/46)",ink:"Printer's ink",material:"Paper (printed)",origin:"Venice, Italy",location:"Major research libraries and rare-book collections",owners:"Third major printed Rabbinic Bible to appear from the Venice presses in the wake of the Bomberg editions.",refs:"Venice press catalogs, mid-16th c.",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Western Targums (Antwerp Polyglot) 1591",sigla:"05f",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1568-72; Targum vol. 1591 reprint context)",ink:"Printer's ink",material:"Paper (printed)",origin:"Antwerp, Spanish Netherlands",location:"Major research libraries worldwide",owners:"Produced under Christophe Plantin's press for the Biblia Regia (Antwerp Polyglot), sponsored by Philip II of Spain; edited with input from Arias Montano.",refs:"Antwerp Polyglot, Plantin Press 1568-72",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Letteris Edition",sigla:"05g",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1852)",ink:"Printer's ink",material:"Paper (printed)",origin:"Vienna, Austria",location:"Widely held in synagogue and library collections",owners:"Meir Halevi Letteris's Hebrew Bible edition became one of the most widely reprinted 19th-century Jewish editions.",refs:"Letteris, Vienna 1852 and subsequent reprints",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Lagarde Edition of Targum Jonathan",sigla:"05h",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1872)",ink:"Printer's ink",material:"Paper (printed)",origin:"Göttingen, Germany",location:"Major academic libraries",owners:"Paul de Lagarde's critical edition of Targum Jonathan (Prophets), based on the Reuchlin Codex among other witnesses -- a foundational modern critical edition.",refs:"de Lagarde, Prophetae Chaldaice, Leipzig 1872",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Sperber Targum Edition",sigla:"05i",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1959-73)",ink:"Printer's ink",material:"Paper (printed, multi-volume)",origin:"Leiden, Netherlands",location:"Major academic libraries worldwide",owners:"Alexander Sperber's multi-volume critical edition of the Aramaic Bible (The Bible in Aramaic), still a standard scholarly reference for Targum studies.",refs:"Sperber, The Bible in Aramaic, Brill, Leiden 1959-73",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Ginsburg Edition",sigla:"05j",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1894 / 1926)",ink:"Printer's ink",material:"Paper (printed)",origin:"London, United Kingdom",location:"Major academic libraries worldwide",owners:"Christian D. Ginsburg's massoretico-critical edition of the Hebrew Bible, incorporating extensive Masoretic apparatus.",refs:"Ginsburg, The Old Testament: Massoretico-Critical Text, London 1894/1926",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Biblia Hebraica Stuttgartensia (BHS)",sigla:"05k",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (printed 1977)",ink:"Printer's ink",material:"Paper (printed)",origin:"Stuttgart, Germany",location:"Standard reference in virtually every academic and seminary library worldwide",owners:"Edited by Karl Elliger and Wilhelm Rudolph for the Deutsche Bibelgesellschaft, directly reproducing the Leningrad Codex; the standard modern critical edition used in biblical scholarship.",refs:"Elliger & Rudolph (eds.), BHS, Stuttgart 1977",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Biblia Hebraica Quinta (BHQ)",sigla:"05l",tier:"T05",xrf:"N/A (printed book)",c14:"N/A (in progress, fascicles from 2004)",ink:"Printer's ink",material:"Paper (printed, fascicle series)",origin:"Stuttgart, Germany",location:"Standard reference, in ongoing acquisition by academic libraries as fascicles are released",owners:"Published fascicle-by-fascicle by the Deutsche Bibelgesellschaft since 2004, succeeding BHS with a fuller textual apparatus and updated Masoretic notes; still in progress as of 2026.",refs:"Deutsche Bibelgesellschaft, BHQ fascicle series, 2004-",ts:'2026-07-29T00:00:00.000Z'},
-{ms:"Septuagint (LXX) -- Theodotion recension",sigla:"06a",tier:"T06",xrf:"N/A",c14:"N/A (2nd c. CE revision, textual not physical)",ink:"N/A",material:"Textual recension (no single primary manuscript)",origin:"Attributed to Theodotion of Ephesus",location:"Preserved via later MSS/citations (e.g. Theodotionic Daniel largely displaced Old Greek Daniel)",owners:"Jewish/Jewish-Christian revision of the Old Greek toward the proto-Masoretic Hebrew, 2nd c. CE.",refs:"Origen's Hexapla fragments; Jellicoe, The Septuagint and Modern Study",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Septuagint (LXX) -- Aquila recension",sigla:"06b",tier:"T06",xrf:"N/A",c14:"N/A (2nd c. CE revision, textual not physical)",ink:"N/A",material:"Textual recension (no single primary manuscript)",origin:"Aquila of Sinope, a proselyte associated with R. Akiva's circle",location:"Preserved via Hexapla fragments and Genizah palimpsests",owners:"Extremely literal Greek re-translation of the Hebrew, produced to counter Christian use of the LXX, c. 130 CE.",refs:"Cairo Genizah Aquila palimpsests; Jellicoe, The Septuagint and Modern Study",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Septuagint (LXX) -- Symmachus recension",sigla:"06c",tier:"T06",xrf:"N/A",c14:"N/A (late 2nd c. CE revision, textual not physical)",ink:"N/A",material:"Textual recension (no single primary manuscript)",origin:"Symmachus (possibly an Ebionite or Samaritan convert)",location:"Preserved via Hexapla fragments",owners:"Idiomatic, elegant Greek revision used extensively by Origen and Jerome.",refs:"Origen's Hexapla fragments; Salvesen, Symmachus in the Pentateuch",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Septuagint (LXX) -- Rahlfs-Hanhart critical edition",sigla:"06d",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (1935, rev. 2006)",ink:"Printer's ink",material:"Paper (printed)",origin:"Göttingen / Stuttgart, Germany",location:"Standard modern eclectic LXX text, held in academic libraries worldwide",owners:"Alfred Rahlfs's 1935 eclectic edition, revised by Robert Hanhart in 2006 for the Deutsche Bibelgesellschaft; the standard working LXX text today.",refs:"Rahlfs (1935) / Rahlfs-Hanhart (2006), Septuaginta, Stuttgart",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Latin Vetus (Vetus Latina)",sigla:"06e",tier:"T06",xrf:"N/A",c14:"N/A (composite corpus, 2nd-4th c. CE)",ink:"Varies by witness",material:"Multiple regional Old Latin translations (no single primary manuscript)",origin:"North Africa and Europe",location:"Preserved in fragmentary MSS and patristic citations; Vetus Latina Institut, Beuron, coordinates the critical edition",owners:"Pre-Vulgate Latin translations of the Greek Bible, made independently in several regions before Jerome's Vulgate.",refs:"Vetus Latina Institut, Beuron critical edition series",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Latin Vulgate",sigla:"06f",tier:"T06",xrf:"N/A",c14:"N/A (translated c. 382-405 CE)",ink:"Varies by MS witness",material:"Textual tradition; earliest complete MSS are later parchment codices (e.g. Codex Amiatinus, 8th c.)",origin:"Bethlehem (OT from Hebrew) / Rome (Gospels revision)",location:"Preserved in thousands of medieval MSS across European libraries",owners:"Jerome's translation, commissioned by Pope Damasus I, using the Hebraica Veritas for most of the Old Testament.",refs:"Weber-Gryson critical edition; Kelly, Jerome: His Life, Writings, and Controversies",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Vulgata Clementina",sigla:"06g",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 1592)",ink:"Printer's ink",material:"Paper (printed)",origin:"Rome, Italy",location:"Standard Catholic Latin text until the Nova Vulgata (1979)",owners:"Official revision issued under Pope Clement VIII, 1592, superseding the 1590 Sixtine edition.",refs:"Clementine Vulgate editio princeps, Rome 1592",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"KJV 1611 (w/ Apocrypha)",sigla:"06h",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 1611)",ink:"Printer's ink",material:"Paper (printed)",origin:"London, England",location:"Major rare-book and academic library holdings worldwide",owners:"Translated by 47 scholars under King James I, drawing on the Bishops' Bible, Tyndale, and Hebrew/Greek originals; the original 1611 printing included the Apocrypha.",refs:"KJV 1611 editio princeps (facsimile editions widely available)",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"KJV 1769 (Standard/Blayney text)",sigla:"06i",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 1769)",ink:"Printer's ink",material:"Paper (printed)",origin:"Oxford, England",location:"Standard reprint text used worldwide today as \"the King James Version\"",owners:"Benjamin Blayney's Oxford standardization of spelling, punctuation, and marginalia; the text underlying nearly all modern KJV reprints.",refs:"Blayney (ed.), Oxford 1769",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Jewish Publication Society translation (JPS)",sigla:"06j",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (1917 first JPS; 1985 NJPS)",ink:"Printer's ink",material:"Paper (printed)",origin:"Philadelphia, USA",location:"Standard English translation in Jewish congregational and academic use",owners:"Jewish Publication Society of America; the 1917 translation and its 1985 New JPS successor are the standard Jewish English Tanakh translations.",refs:"JPS 1917; NJPS 1985, Jewish Publication Society",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"English Standard Version (ESV)",sigla:"06k",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 2001)",ink:"Printer's ink",material:"Paper (printed)",origin:"Wheaton, Illinois, USA",location:"Widely held in evangelical academic and congregational use",owners:"Crossway's essentially-literal revision of the 1971 RSV, first published 2001.",refs:"ESV, Crossway, 2001 (rev. 2007/2011/2016)",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Biblia del Oso (1569)",sigla:"06l",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 1569)",ink:"Printer's ink",material:"Paper (printed)",origin:"Basel, Switzerland",location:"Major rare-book and academic library holdings; foundational text of the Reina-Valera tradition",owners:"Casiodoro de Reina's Spanish Bible translation, the first complete Spanish Bible from the original languages; revised by Cipriano de Valera in 1602 into the Reina-Valera lineage still used today.",refs:"Reina, Basel 1569 editio princeps",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Luther Bibel (1545)",sigla:"06m",tier:"T06",xrf:"N/A (printed book)",c14:"N/A (printed 1545, final Luther-authorized edition)",ink:"Printer's ink",material:"Paper (printed)",origin:"Wittenberg, Germany",location:"Major rare-book and academic library holdings worldwide",owners:"Martin Luther's German Bible translation; the 1545 edition is the last printed under Luther's own supervision before his death in 1546.",refs:"Luther, Wittenberg 1545 (Ausgabe letzter Hand)",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Bomberg Rabbinic Bible tradition (commentary apparatus)",sigla:"07a",tier:"T07",xrf:"N/A (printed book)",c14:"N/A (1517-26)",ink:"Printer's ink",material:"Paper (printed)",origin:"Venice, Italy",location:"Major research libraries worldwide",owners:"Daniel Bomberg's Venice press established the standard Miqraʾot Gedolot layout -- biblical text surrounded by Targum and rabbinic commentaries (Rashi, Ibn Ezra, Radak, etc.) -- that later editions (05a-05f) inherited.",refs:"Bomberg press editions, Venice 1517-26; Penkower, Rabbinic Bible studies",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Emanuel Tov, Textual Criticism of the Hebrew Bible",sigla:"07b",tier:"T07",xrf:"N/A (printed book)",c14:"N/A (1st ed. 1992; 3rd/4th rev. eds. through 2022)",ink:"Printer's ink",material:"Paper (printed, multiple editions)",origin:"Jerusalem / Minneapolis (Fortress Press)",location:"Standard graduate-level reference in academic libraries worldwide",owners:"Emanuel Tov's standard modern handbook on the textual history and criticism of the Hebrew Bible, repeatedly revised since 1992.",refs:"Tov, Textual Criticism of the Hebrew Bible, Fortress Press",ts:'2026-07-31T00:00:00.000Z'},
-{ms:"Greenspahn commentary/reference",sigla:"07c",tier:"T07",xrf:"N/A (printed book)",c14:"N/A",ink:"Printer's ink",material:"Paper (printed)",origin:"USA",location:"Academic library holdings",owners:"Frederick E. Greenspahn, Hebrew Bible / Jewish studies scholar; reference work cited in this project's commentary layer. (Placeholder record -- confirm exact title/edition before publishing citation.)",refs:"Greenspahn (exact title TBD)",ts:'2026-07-31T00:00:00.000Z'},
-];
-function aiQuery(q){document.getElementById('aiInput').value=q;sendAI();}
-function sendAI(){
-  const q=document.getElementById('aiInput').value.trim();if(!q)return;
-  const msgs=document.getElementById('aiMessages');
-  const h=t=>String(t||'').replace(/[<>&]/g,c=>'&#'+c.charCodeAt(0)+';');
-  msgs.innerHTML+=`<div class="ai-msg user">${h(q)}</div>`;document.getElementById('aiInput').value='';
-  // Answers come from the records on this page. The three ready-made answers that stood here gave measurements without a source, so they are gone.
-  const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2),hit=RECORDS.map(r=>[w.filter(x=>(r.ms+' '+r.sigla).toLowerCase().includes(x)).length,r]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
-  msgs.innerHTML+=`<div class="ai-msg ai">${hit.length?hit.map(r=>`<strong>${h(r.ms)}</strong> (${h(r.sigla)})<br>${h([r.origin,r.location].filter(Boolean).join('. '))}<br>${h(r.owners)}<br>Dating: ${h(r.c14)||'not recorded'}<div class="ai-src">Source given in the record: ${h(r.refs)||'none'}</div>`).join('<br>'):'No record on this page matches. Try the name of a manuscript, or search the web.'}</div>`;
-  msgs.scrollTop=msgs.scrollHeight;
-}
-/* ── Persisted folder handle (File System Access API) ──
-   "Save to Path" used to be a hardcoded absolute string that neither
-   saveRecord() nor exportCSV() actually wrote to — purely decorative. A
-   real FileSystemDirectoryHandle is remembered in IndexedDB (handles are
-   structured-cloneable), so once granted, records genuinely land on disk. */
-let provDirHandle=null;
-const DirStore={
-  _dbp:null,
-  db(){return this._dbp||(this._dbp=new Promise((res,rej)=>{
-    const rq=indexedDB.open('masorah-fs',1);
-    rq.onupgradeneeded=()=>rq.result.createObjectStore('handles');
-    rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);
-  }));},
-  async get(key){try{const db=await this.db();return await new Promise((res,rej)=>{const tx=db.transaction('handles','readonly');const rq=tx.objectStore('handles').get(key);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error);});}catch(e){return null;}},
-  async set(key,handle){try{const db=await this.db();await new Promise((res,rej)=>{const tx=db.transaction('handles','readwrite');tx.objectStore('handles').put(handle,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}catch(e){}}
+.pr{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start}.lst{position:sticky;top:calc(var(--head) + 12px);max-height:calc(100vh - var(--head) - 30px);overflow:auto;border:1px solid var(--bdr);border-radius:10px}.lst button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f0e7cc;background:none;padding:8px 13px;font:inherit;color:var(--ink);cursor:pointer;line-height:1.3}.lst button:hover,.lst [aria-current=true]{background:var(--gold-pale)}.lst small{color:var(--ink3);display:block}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:9px 20px;max-width:900px}dt{font:600 .84rem 'Cinzel',serif;color:var(--gold-dk);padding-top:3px}dd textarea,dd input{width:100%;font:inherit;padding:6px 9px;border:1px solid #c9b98a;border-radius:7px}.no{color:#8d8064;font-style:italic}
+@media(max-width:860px){.pr,dl{grid-template-columns:1fr}.lst{position:static;max-height:280px}}
+</style><main class="wrap"><h1 class="t">Provenance</h1><p class="lead">Where each witness was made, who owned it, what it is made of, and how it was dated, with the sources.</p>
+<div class="ctl"><input type="search" id="q" placeholder="Search a witness, a place or an owner" aria-label="Search" style="min-width:300px"><label>Kind <select id="tr"></select></label><button class="b" id="nw">New record</button><button class="b" id="cv">Download as CSV</button><button class="b" id="fd">Save into a folder</button><span class="muted" id="ms" aria-live="polite"></span></div>
+<div class="pr"><nav class="lst" id="ls" aria-label="Records"></nav><div id="rc"></div></div>
+<section class="sec"><h2>Search the literature</h2><p>Published articles and books from the open register of Crossref. Read the work itself before you enter anything from it.</p><div class="ctl"><input type="search" id="lq" style="min-width:min(100%,420px)" aria-label="Words to search"><button class="b p" id="lg">Search</button></div><div id="lr"></div></section></main>
+<script src="assets/provenance.js"></script><script>
+"use strict";
+var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function n(x) { return Number(x || 0).toLocaleString(); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
+var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
+function head() { document.documentElement.style.setProperty("--head", (getComputedStyle($("banner")).position === "sticky" ? $("banner").offsetHeight : 0) + "px"); }
+addEventListener("resize", head); addEventListener("load", head); if (window.ResizeObserver) new ResizeObserver(head).observe($("banner")); head();
+function pill() { }   // no state of services on these pages
+/* Predicted letters in dark gold over the image. They stand where the missing words would have stood, as wide as this scribe writes them. Each letter can be switched off and on. */
+var Gold = {
+  css: "@font-face{font-family:'Masorah Sassoon';src:url(assets/fonts/MasorahSassoon-Regular.woff2) format('woff2');font-display:swap}.gl{cursor:pointer}.gl rect{fill:rgba(184,134,11,.07);stroke:#b8860b;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.gl text{font-family:'Masorah Sassoon','Frank Ruhl Libre',serif;fill:#8a5a00;stroke:#fff3cf;stroke-width:2.4px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}.gl.sn text{fill:#1a1208}.gl.off text{display:none}.gl.off rect{fill:none}.gl:hover rect{fill:rgba(255,205,80,.35)}.gone .gl{display:none}",
+  style: function () { var s = document.createElement("style"); s.textContent = Gold.css; document.head.appendChild(s); },
+  draw: function (items, only) {
+    return (items || []).map(function (x, i) { if (only && !only(x)) return ""; return '<g class="gi" data-gi="' + i + '">' + x.words.map(function (w) { if (!w.box) return ""; var h = w.box[3] - w.box[1]; return w.letters.map(function (l) { if (x.level === "letters" && l[3]) return ""; var b = l[2] - l[1]; return '<g class="gl' + (l[3] ? " sn" : "") + '"><title>' + (l[3] ? "Traces of this letter were seen: " : "Predicted, not read: ") + l[0] + '</title><rect x="' + l[1] + '" y="' + (w.box[1] + h * .08) + '" width="' + b + '" height="' + h * .84 + '"/><text x="' + (l[1] + b * .05) + '" y="' + (w.box[1] + h * .72) + '" font-size="' + h * .66 + '" textLength="' + Math.max(1, b * .9) + '" lengthAdjust="spacingAndGlyphs" direction="ltr">' + l[0] + "</text></g>"; }).join(""); }).join("") + "</g>"; }).join("");
+  },
+  click: function (e) { var g = e.target.closest && e.target.closest(".gl"); if (!g) return false; g.classList.toggle("off"); return true; }
 };
-async function writeToHandle(handle,name,content){const fh=await handle.getFileHandle(name,{create:true});const ws=await fh.createWritable();await ws.write(content);await ws.close();}
-async function pickPathFolder(){
-  if(!window.showDirectoryPicker){toast('Folder picker needs Chrome/Edge (File System Access API). Export CSV will download instead.');return;}
-  try{
-    const h=await window.showDirectoryPicker({mode:'readwrite'});
-    provDirHandle=h;
-    await DirStore.set('provenance',h);
-    document.getElementById('pSavePath').value=h.name+'\\provenance.csv';
-    toast('Folder connected: '+h.name+' (remembered)');
-  }catch(e){}
-}
-function buildProvenanceCSV(){return 'ms,sigla,tier,c14,origin,location,ts\n'+RECORDS.map(r=>`"${r.ms}","${r.sigla}","${r.tier}","${r.c14}","${r.origin}","${r.location}","${r.ts}"`).join('\n');}
-async function writeProvenanceFile(){if(!provDirHandle)return false;try{await writeToHandle(provDirHandle,'provenance.csv',buildProvenanceCSV());return true;}catch(e){return false;}}
-function saveRecord(){
-  const rec={ms:document.getElementById('pMS').value,sigla:document.getElementById('pSigla').value,tier:document.getElementById('pTier').value,xrf:document.getElementById('pXRF').value,c14:document.getElementById('pC14').value,ink:document.getElementById('pInk').value,material:document.getElementById('pMat').value,origin:document.getElementById('pOrigin').value,location:document.getElementById('pLoc').value,owners:document.getElementById('pOwners').value,refs:document.getElementById('pRefs').value,ts:new Date().toISOString()};
-  RECORDS.push(rec);renderRecords();
-  writeProvenanceFile().then(ok=>{toast(ok?('Saved: '+rec.ms+' → '+provDirHandle.name+'/provenance.csv'):('Saved provenance record: '+rec.ms));});
-}
-function renderRecords(){
-  document.getElementById('recCount').textContent=RECORDS.length;
-  if(!RECORDS.length){document.getElementById('recordList').innerHTML='<div style="color:var(--ink4);font-style:italic;font-size:13px">No records yet.</div>';return;}
-  document.getElementById('recordList').innerHTML='<div class="record-list">'+RECORDS.map((r,i)=>`
-    <div class="record-card" onclick="loadRecord(${i})">
-      <h4>${r.ms}${r.sigla?' ('+r.sigla+')':''}</h4>
-      <div class="meta">${r.tier} · ${r.c14||'No C14'} · ${r.ts.slice(0,10)}</div>
-      <p>${r.origin||''} ${r.location?'→ '+r.location:''}</p>
-      <div class="actions"><button class="btn sm" onclick="event.stopPropagation();editRecord(${i})">✎ Edit</button><button class="btn sm" onclick="event.stopPropagation();deleteRecord(${i})" style="color:var(--err)">🗑</button></div>
-    </div>`).join('')+'</div>';
-}
-function loadRecord(i){const r=RECORDS[i];document.getElementById('pMS').value=r.ms;document.getElementById('pSigla').value=r.sigla;document.getElementById('pTier').value=r.tier;document.getElementById('pXRF').value=r.xrf;document.getElementById('pC14').value=r.c14;document.getElementById('pInk').value=r.ink;document.getElementById('pMat').value=r.material;document.getElementById('pOrigin').value=r.origin;document.getElementById('pLoc').value=r.location;document.getElementById('pOwners').value=r.owners;document.getElementById('pRefs').value=r.refs;}
-function editRecord(i){loadRecord(i);}
-function deleteRecord(i){if(!confirm('Delete record?'))return;RECORDS.splice(i,1);renderRecords();}
-function clearForm(){['pSigla','pXRF','pC14','pInk','pMat','pOrigin','pLoc','pOwners','pRefs'].forEach(id=>document.getElementById(id).value='');}
-async function exportCSV(){
-  const csv=buildProvenanceCSV();
-  if(provDirHandle){try{await writeToHandle(provDirHandle,'provenance.csv',csv);toast('Exported → '+provDirHandle.name+'/provenance.csv');return;}catch(e){toast('Direct write failed — downloading instead');}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='provenance.csv';a.click();
-  toast(provDirHandle?'Downloaded provenance.csv':'Downloaded provenance.csv — choose a folder above to write directly next time');
-}
-function saveAIResult(){toast('AI results saved to corpus database');}
-function exportAIResult(){const t=document.getElementById('aiMessages').innerText;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='provenance_ai_results.txt';a.click();}
-function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
-async function probeAPI(){const pill=document.getElementById('apiPill');if(!pill)return;try{const r=await fetch('http://localhost:8000/api/v1/system/health-check',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(r.ok){pill.className='pill live';pill.innerHTML='<span class="dot"></span> Active';return;}}catch(e){}pill.className='pill warn';pill.innerHTML='<span class="dot"></span> Offline';}
-renderRecords();
-probeAPI();setInterval(probeAPI,8000);
-DirStore.get('provenance').then(async h=>{
-  if(!h)return;
-  try{if((await h.queryPermission({mode:'readwrite'}))==='granted'){provDirHandle=h;document.getElementById('pSavePath').value=h.name+'\\provenance.csv';}}catch(e){}
-});
-</script>
-<script src="shared-banner.js"></script>
-</body>
-</html>
+Gold.style();
+
+(function () { if (!sessionStorage.getItem("masorah_user") && !location.search.includes("demo=true")) location.href = "login.html"; })();
+var MINE = save("masorah.provenance") || {}, R = PROVENANCE.map(function (r) { return MINE[r.sigla] || r; }).concat(Object.keys(MINE).filter(function (k) { return !PROVENANCE.some(function (r) { return r.sigla === k; }); }).map(function (k) { return MINE[k]; })), AT = null, EDIT = false, DIR = null;
+var KD = { T01: "Inscriptions", T02: "Second Temple", T03: "Codices", T04: "Targum", T05: "Printed Bibles", T06: "Translations", T07: "Commentaries" }, FL = [["origin", "Origin"], ["owners", "Owners"], ["location", "Kept in"], ["c14", "Dating"], ["material", "Material"], ["ink", "Ink"], ["xrf", "Analyses"], ["refs", "Sources"]];
+$("tr").innerHTML = '<option value="">All</option>' + Object.keys(KD).map(function (k) { return '<option value="' + k + '">' + KD[k] + "</option>"; }).join("");
+function list() { var q = $("q").value.trim().toLowerCase(), t = $("tr").value; $("ls").innerHTML = R.filter(function (r) { return (!t || (r.tier || "").indexOf(t) === 0) && (!q || (r.ms + " " + r.sigla + " " + r.origin + " " + r.owners + " " + r.location).toLowerCase().indexOf(q) >= 0); }).map(function (r) { return '<button data-s="' + esc(r.sigla) + '" aria-current="' + (AT && AT.sigla === r.sigla) + '">' + esc(r.ms.replace(/^[EM]\d+ · /, "")) + "<small>" + esc(r.sigla) + (MINE[r.sigla] ? ", changed by you" : "") + "</small></button>"; }).join("") || "<p style='padding:12px'>No record fits.</p>"; }
+function show(r) { AT = r; list(); $("rc").innerHTML = "<h2>" + (EDIT ? '<input id="f-ms" aria-label="Name" style="width:min(100%,520px);font:inherit;padding:4px 9px" value="' + esc(r.ms) + '">' : esc(r.ms)) + "</h2><p class='muted'>Number " + (EDIT && !r.sigla ? '<input id="f-sigla" aria-label="Number" style="width:90px">' : esc(r.sigla)) + ", " + esc(KD[(r.tier || "").slice(0, 3)] || r.tier) + (r.checked ? ". Compared with its sources on " + esc(r.checked) : ". Taken over from the project’s notes, not yet compared with its sources") + ".</p><dl>" + FL.map(function (f) { var v = r[f[0]] || ""; return "<dt>" + f[1] + "</dt><dd>" + (EDIT ? '<textarea id="f-' + f[0] + '" rows="' + (/owners|refs/.test(f[0]) ? 4 : 2) + '" aria-label="' + f[1] + '">' + esc(v) + "</textarea>" : v && !/^N\/A$/.test(v) ? esc(v) : '<span class="no">Nothing published is known here</span>') + "</dd>"; }).join("") + "</dl>" + '<div class="ctl" style="margin-top:14px">' + (EDIT ? '<button class="b p" id="ok">Save</button><button class="b" id="no">Do not save</button>' : '<button class="b" id="ed">Change this record</button>' + (MINE[r.sigla] ? '<button class="b" id="un">Take my changes back</button>' : "") + (/^0\d[a-z]$/.test(r.sigla) ? '<a class="b" href="reader.html?nodes=' + esc(r.sigla) + '">Open in the Reader</a>' : "") + '<button class="b" id="li">Search the literature</button>') + "</div>";
+  var g = function (i, f) { if ($(i)) $(i).onclick = f; }; g("ed", function () { EDIT = true; show(r); }); g("no", function () { EDIT = false; show(r.sigla ? r : R[0]); }); g("un", function () { delete MINE[r.sigla]; save("masorah.provenance", MINE); var o = PROVENANCE.find(function (x) { return x.sigla === r.sigla; }), i = R.indexOf(r); if (o) R[i] = o; else R.splice(i, 1); show(o || R[0]); });
+  g("li", function () { $("lq").value = r.ms.replace(/^[EM]\d+ · /, "").replace(/\(.*?\)/g, "") + " provenance"; look(); $("lq").scrollIntoView(); }); g("ok", function () { var x = Object.assign({}, r, { ms: $("f-ms").value.trim(), sigla: r.sigla || $("f-sigla").value.trim(), ts: new Date().toISOString() }); FL.forEach(function (f) { x[f[0]] = $("f-" + f[0]).value.trim(); }); if (!x.ms || !x.sigla) { $("ms").textContent = "A record needs a name and a number."; return; } if (!r.sigla && R.some(function (y) { return y.sigla === x.sigla; })) { $("ms").textContent = "This number is taken."; return; } delete x.checked; MINE[x.sigla] = x; save("masorah.provenance", MINE); var i = R.findIndex(function (y) { return y.sigla === x.sigla; }); if (i < 0) R.push(x); else R[i] = x; EDIT = false; $("ms").textContent = "Saved in this browser."; show(x); if (DIR) write(); }); }
+function csv() { var q = function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }; return "\ufeff" + ["name", "number", "kind"].concat(FL.map(function (f) { return f[1].toLowerCase(); })).join(",") + "\r\n" + R.map(function (r) { return [r.ms, r.sigla, r.tier].concat(FL.map(function (f) { return r[f[0]]; })).map(q).join(","); }).join("\r\n"); }
+function write() { return DIR.getFileHandle("provenance.csv", { create: true }).then(function (h) { return h.createWritable(); }).then(function (w) { return w.write(csv()).then(function () { return w.close(); }); }).then(function () { $("ms").textContent = "Saved to " + DIR.name + ", provenance.csv"; }).catch(function () { $("ms").textContent = "The folder could not be written."; }); }
+$("cv").onclick = function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" })); a.download = "provenance.csv"; a.click(); }; $("fd").onclick = function () { if (!window.showDirectoryPicker) { $("ms").textContent = "This browser cannot write into a folder. Use Download as CSV."; return; } showDirectoryPicker({ mode: "readwrite" }).then(function (h) { DIR = h; write(); }, function () {}); };
+$("nw").onclick = function () { EDIT = true; show({ ms: "", sigla: "", tier: "T03" }); }; $("q").oninput = $("tr").onchange = list; $("ls").onclick = function (e) { var b = e.target.closest("[data-s]"); if (b) { EDIT = false; show(R.find(function (r) { return r.sigla === b.dataset.s; })); } };
+function look() { var q = $("lq").value.trim(); if (q.length < 3) return; $("lr").innerHTML = "<p class='muted'>Searching…</p>"; fetch("https://api.crossref.org/works?rows=12&select=title,author,issued,container-title,DOI,type&query=" + encodeURIComponent(q), { signal: AbortSignal.timeout(20000) }).then(function (r) { return r.json(); }).then(function (d) { $("lr").innerHTML = "<table data-name='Literature'><thead><tr><th>Title</th><th>Author</th><th>Where</th><th class='r'>Year</th></tr></thead><tbody>" + d.message.items.map(function (x) { return '<tr><td><a target="_blank" rel="noopener" href="https://doi.org/' + esc(x.DOI) + '">' + esc((x.title || ["Untitled"])[0]) + "</a></td><td>" + esc((x.author || []).slice(0, 3).map(function (a) { return (a.given ? a.given + " " : "") + (a.family || a.name || ""); }).join(", ")) + "</td><td>" + esc((x["container-title"] || [""])[0]) + "</td><td class='r'>" + ((x.issued && x.issued["date-parts"][0][0]) || "") + "</td></tr>"; }).join("") + "</tbody></table>"; }).catch(function () { $("lr").innerHTML = "<p class='err'>Crossref did not answer.</p>"; }); }
+$("lg").onclick = look; $("lq").onkeydown = function (e) { if (e.key === "Enter") look(); }; show(R.find(function (r) { return r.sigla === "03c"; }) || R[0]);
+</script><script src="shared-banner.js"></script></body></html>
