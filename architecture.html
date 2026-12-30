@@ -229,7 +229,7 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
     <div class="col-head"><span>Workspaces</span></div>
     <div class="col-body">
       <div class="ws active"><span class="dot"></span>Default<span class="ct">0</span></div>
-      <div class="ws"><span class="dot"></span>Masorah 1525<span class="ct">0</span></div>
+      <div class="ws"><span class="dot"></span>05c Mikraot Gedolot<span class="ct">0</span></div>
       <div class="ws"><span class="dot"></span>Peshitta<span class="ct">0</span></div>
       <button class="btn" style="width:100%;justify-content:center;margin-top:8px">+ New Workspace</button>
 
@@ -461,7 +461,7 @@ function showPanel(p){
 const AGENT_META = {
   retriever:    {ico:'⊕', desc:'Fetches relevant manuscript passages from the Knowledge Graph and Vector Store given a natural-language query.', model:'TF-IDF + NetworkX'},
   analyst:      {ico:'⊗', desc:'Performs ECM coherence, scribal probability, and lectio difficilior scoring on retrieved variants.', model:'pipeline.py v42.1'},
-  synthesizer:  {ico:'⊛', desc:'Composes citation-grounded answers in SBL style with proper Hebrew/Aramaic/Greek interlinear notation.', model:'DistilGPT-2 + SBL templates'},
+  synthesizer:  {ico:'⊛', desc:'Composes citation-grounded answers with Turabian notes with proper Hebrew/Aramaic/Greek interlinear notation.', model:'DistilGPT-2 + Turabian templates'},
   critic:       {ico:'⊜', desc:'Validates citations, flags hallucinations, and enforces ±3σ bright-node thresholds before output.', model:'Bayesian filter'},
   paleography:  {ico:'◉', desc:'ResNet-50 letter classifier + HiMaD fine-tuning for scribal hand detection and dating.', model:'ResNet-50 + HiMaD'},
   forensic_ocr: {ico:'✍', desc:'TesserACT + Dicta-HTR v2 (PyLaia 2.42.0) for Hebrew square-script transcription with ECC bit-check.', model:'TesserACT + Dicta-HTR'},
@@ -469,7 +469,7 @@ const AGENT_META = {
   bright_node:  {ico:'∿', desc:'Flags ±3σ outliers in scribal coherence as candidate Masoretic Code locations.', model:'Gaussian + bootstrap'},
   apparatus_audit: {ico:'⚖', desc:'Audits Masorah Parva/Magna occurrence-count notes against this witness\'s real transcribed text (Q3.7) — matches/mismatches, never fabricated.', model:'apparatus-consistency v1'},
   external_llm: {ico:'\u2301', desc:'Logs every frontier external-LLM call (chat.html) through the same real run/manifest/review system as the other agents — the PDCA feedback loop around Opus 5.5 / Fable 5 / GPT-6 Astra / Gemini 4 Argon / Qwen3.8-Max / Llama 4 / DeepSeek V4.', model:'PDCA bridge'},
-  hina:         {ico:'&#9993;', desc:'Daily research watch. Reads the publication pages of Nachum and Idan Dershowitz, Lutz Edzard, Masoretica, Etnachta and Corpus Masoreticum, plus Crossref, and lists what is new.', model:'none: sources only'},
+  hina:         {ico:'&#9993;', desc:'Daily research watch. Reads the publication pages of Nachum Dershowitz, Lutz Edzard, Masoretica, Etnachta and Corpus Masoreticum, plus Crossref, and lists what is new.', model:'none: sources only'},
   juri:         {ico:'★', desc:'Research lead. Aligns Codex Sassoon word for word and compares it with the Aleppo standard, tracks what the advisors asked for, and prepares the next review sheet every six hours.', model:'deterministic; chat uses the Gateway model'},
 };
 let _agentsCache = [];
@@ -665,7 +665,7 @@ const NODES = [
   {sigla:'Peshitta', tier:'T02', type:'versional', api:'KG', status:'Active'},
   {sigla:'Cairo Genizah', tier:'T02', type:'secondary', api:'VectorStore', status:'Active'},
   {sigla:'Samaritan Pentateuch', tier:'T02', type:'versional', api:'KG', status:'Active'},
-  {sigla:'Ben Hayyim 1525', tier:'T05', type:'baseline', api:'GraphRAG', status:'Active'},
+  {sigla:'05c Mikraot Gedolot', tier:'T05', type:'baseline', api:'GraphRAG', status:'Active'},
   {sigla:'BHS 1977', tier:'T05', type:'critical', api:'GraphRAG', status:'Active'},
 ];
 
@@ -674,7 +674,7 @@ const TYPES = ['primary','secondary','versional','baseline','critical','printed'
 const APIS = ['KG','GraphRAG','VectorStore','Agentic'];
 const STATES = ['Active','Idle','Offline'];
 
-const FILED={},NODE_CODE={'Sassoon 1053':'03c','Leningrad Codex':'03b','Aleppo Codex':'03a','DSS General':'02a','LXX Ralphs':'06d','Peshitta':'02k','Cairo Genizah':'02j','Samaritan Pentateuch':'02h','Ben Hayyim 1525':'05c','BHS 1977':'05k'};
+const FILED={},NODE_CODE={'Sassoon 1053':'03c','Leningrad Codex':'03b','Aleppo Codex':'03a','DSS General':'02a','LXX Ralphs':'06d','Peshitta':'02k','Cairo Genizah':'02j','Samaritan Pentateuch':'02h','05c Mikraot Gedolot':'05c','BHS 1977':'05k'};
 fetch('http://localhost:8000/api/v1/reader/texts',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(d=>{const by={};d.texts.forEach(t=>by[t.code]=t);Object.keys(NODE_CODE).forEach(k=>{const t=by[NODE_CODE[k]];if(t)FILED[k]=t.kind==='empty'?'no text yet':t.kind==='copy'?'copy of a modern edition':t.texts.toLocaleString()+' verses';});renderNodes();}).catch(()=>{});
 function renderNodes(){
   const tbody = document.getElementById('nodeBody');

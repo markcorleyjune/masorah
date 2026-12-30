@@ -848,7 +848,7 @@ async function runBackendHTR(md){
   if(d.lines&&d.lines.length&&d.size){
     const fx=state.natW/d.size[0],fy=state.natH/d.size[1];
     d.lines.forEach((l,i)=>{const id='kr'+i,b=l.box;state.boxes.push({x:b[0]*fx,y:b[1]*fy,w:(b[2]-b[0])*fx,h:(b[3]-b[1])*fy,type:'line',text:l.text,id});state.lines.push({box:id,text:l.text,conf:null});});
-    renderAll();bump();toast('Kraken ('+d.model+') read '+d.lines.length+' lines in '+(d.seconds||'?')+' seconds. Machine reading, please check');return;
+    renderAll();bump();toast('Kraken ('+d.model+') read '+d.lines.length+' lines in '+(d.seconds||'?')+' seconds. OCR reading, please check');return;
   }
   const rawLines=(d.text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
   if(!rawLines.length){toast('Kraken ran but returned no text for this image.');renderAll();bump();return;}

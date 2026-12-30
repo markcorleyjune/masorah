@@ -57,6 +57,7 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
 .tier-row{display:flex;align-items:center;gap:10px;margin-bottom:5px;color:#5A4A28;font-size:11.5px;}
 .lv{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;}
 .lv1{background:#D4F0D8;color:#1A5C24;} .lv2{background:#D0E8F8;color:#1A4070;}
+.tier-row b{color:#3a2a10}.tier-row a{color:#7a5c14}
 .lv3{background:#EAD8F8;color:#4A1870;} .lv4{background:#FDE8D0;color:#7A2800;}
 
 /* MSGS */
@@ -86,8 +87,8 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
 <div class="card">
   <div class="logo">
     <span class="logo-mem">מ</span>
-    <h1>Masorah Workbench</h1>
-    <p>eCBGM v42 · 05c Baseline 1525</p>
+    <h1>Masorah</h1>
+    <p>Seven tiers of witnesses, 01 to 07. Base text: 05c Mikraot Gedolot</p>
   </div>
 
   <div class="tabs" id="loginTabs">
@@ -101,12 +102,11 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
     <div class="msg ok"  id="loginOk"></div>
     <div class="field"><label>Username</label><input type="text" id="username" autocomplete="username" spellcheck="false"></div>
     <div class="field"><label>Password</label><input type="password" id="password" autocomplete="current-password"></div>
-    <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In to Workbench</button>
-    <div class="tiers">
-      <div class="tier-row"><span class="lv lv1">L1</span>Reader · Annotate · Architecture</div>
-      <div class="tier-row"><span class="lv lv2">L2</span>Provenance · Forensics</div>
-      <div class="tier-row"><span class="lv lv3">L3</span>Transcriber · Paleography · Chat · Graph</div>
-      <div class="tier-row"><span class="lv lv4">L4</span>Pipeline · Analysis · LaTeX Publish</div>
+    <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign in</button>
+    <div class="tiers" aria-label="The three levels">
+      <div class="tier-row"><span class="lv lv1">1</span><span><b>Public.</b> Open to everybody, without an account: Manuscripts, Scriptorium, Reader, Map, Glyphs. <a href="index.html">Go in</a></span></div>
+      <div class="tier-row"><span class="lv lv2">2</span><span><b>Workbench.</b> For scholars with an account: read, check, align, compare, explain.</span></div>
+      <div class="tier-row"><span class="lv lv4">3</span><span><b>Juri.</b> For the administrator only: agents, switches, limits, publishing.</span></div>
     </div>
   </div>
 
@@ -118,22 +118,17 @@ body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-
     <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="researcher@university.edu"></div>
     <div class="field"><label>Institution</label><input type="text" id="regInst" placeholder="University / Research Institute"></div>
     <div class="field"><label>Requested Level</label>
-      <select id="regLevel">
-        <option value="1">L1 – Reader (Annotate, Architecture)</option>
-        <option value="2">L2 – Researcher (Provenance, Forensics)</option>
-        <option value="3">L3 – Advanced (Transcriber, Paleography, Chat, Graph)</option>
-        <option value="4">L4 – Full Access (Pipeline, Analysis, Publish)</option>
-      </select>
+      <select id="regLevel"><option value="2">Level 2, Workbench</option></select>
     </div>
     <div class="field"><label>Research Purpose</label><textarea id="regPurpose" placeholder="Describe your research focus and reason for access…"></textarea></div>
-    <button class="btn-primary" onclick="submitRequest()">Submit Access Request</button>
-    <p style="font-size:10px;color:#9A9A9E;margin-top:8px;text-align:center">Requests reviewed within 2–3 business days.</p>
+    <button class="btn-primary" onclick="submitRequest()">Write the e-mail</button>
+    <p style="font-size:10px;color:#9A9A9E;margin-top:8px;text-align:center">Opens your e-mail program with the request to mark.corley@fau.de. Nothing is stored here.</p>
   </div>
 
   <div class="footer">
     <a onclick="showHistory()">Login history</a>
     <span>·</span>
-    <a href="workbench.html">Skip to Workbench →</a>
+    <a href="workbench.html?demo=true">Look at the workbench without an account</a>
   </div>
 </div>
 
@@ -159,6 +154,7 @@ function showMsg(id,cls,txt){
   setTimeout(()=>el.style.display='none',7000);
 }
 
+function goal(){let l=1;try{l=+JSON.parse(sessionStorage.getItem('masorah_user')).level;}catch(e){}const to=new URLSearchParams(location.search).get('to');return to==='3'&&l>=4&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8080/ui#juri':'workbench.html';}
 async function doLogin(){
   const u=document.getElementById('username').value.trim();
   const p=document.getElementById('password').value;
@@ -178,10 +174,10 @@ async function doLogin(){
     if(r.ok){
       const d=await r.json();
       setSession(d.username,d.level,d.full_name||d.username,d.access_token);
-      window.location.href='workbench.html';return;
+      window.location.href=goal();return;
     }
     if(r.status===401){
-      btn.disabled=false;btn.textContent='Sign In to Workbench';
+      btn.disabled=false;btn.textContent='Sign in';
       showMsg('loginErr','err','Invalid username or password.');return;
     }
   }catch(e){/* engine offline/unreachable — fall through to offline auth below */}
@@ -193,10 +189,10 @@ async function doLogin(){
   // Launch_Masorah.bat is running and login is retried.
   const users=getUsers();
   const found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.pw===p);
-  if(found){setSession(found.username,found.level,found.name);window.location.href='workbench.html';return;}
+  if(found){setSession(found.username,found.level,found.name);window.location.href=goal();return;}
 
-  btn.disabled=false;btn.textContent='Sign In to Workbench';
-  showMsg('loginErr','err','Invalid username or password, or the Masorah API is offline — start Launch_Masorah.bat and try again. (Use "Skip to Workbench" below for a read-only look without signing in.)');
+  btn.disabled=false;btn.textContent='Sign in';
+  showMsg('loginErr','err','Invalid username or password, or the Masorah API is offline — start Masorah on the project computer and try again. ');
 }
 
 function setSession(username,level,name,token){
@@ -212,10 +208,9 @@ function submitRequest(){
   const email=document.getElementById('regEmail').value.trim();
   const purpose=document.getElementById('regPurpose').value.trim();
   if(!name||!email||!purpose){showMsg('reqErr','err','Name, email, and purpose are required.');return;}
-  const reqs=JSON.parse(localStorage.getItem(RK)||'[]');
-  reqs.push({id:'REQ-'+Date.now(),name,email,inst:document.getElementById('regInst').value,level:document.getElementById('regLevel').value,purpose,status:'pending',submitted:now()});
-  localStorage.setItem(RK,JSON.stringify(reqs));
-  showMsg('reqOk','ok','Request submitted for '+name+'. You will receive credentials by email within 2–3 business days.');
+  const t='Name: '+name+'\nE-mail: '+email+'\nInstitution: '+document.getElementById('regInst').value+'\nLevel: 2, Workbench\n\nPurpose:\n'+purpose;
+  location.href='mailto:mark.corley@fau.de?subject='+encodeURIComponent('Masorah: request for access')+'&body='+encodeURIComponent(t);
+  showMsg('reqOk','ok','Your e-mail program should be open now. Send the message from there.');return;
   ['regName','regEmail','regInst','regPurpose'].forEach(id=>document.getElementById(id).value='');
 }
 

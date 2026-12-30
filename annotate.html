@@ -26,6 +26,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinz
 dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
 @media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
 @media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
+p .b{margin:2px 0}p>a.b,p>button.b{display:inline-block}
 
 </style></head><body>
 <header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
@@ -48,8 +49,9 @@ dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(
 "use strict";
 var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && location.port === "8000" ? "" : "http://localhost:8000") + "/api/v1", GATE = "http://127.0.0.1:8080/ui";
 function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function ocr(t) { return t.replace(/Read by machine/g, "OCR, not checked").replace(/([Mm])achine reading/g, "OCR reading").replace(/Second Rabbinic Bible,? (of )?1525( \((05c|Principia|Mikraot Gedolot)\))?/g, "Mikraot Gedolot (Venice, 1524 to 1525)").replace(/([Tt]he )?1525 Bible\b|[Tt]he Bible of 1525\b/g, "Mikraot Gedolot").replace(/Cairo Codex of the Prophets/g, "Codex Cairensis, Prophets").replace(/St Petersburg, Evr\. I B 3|Petersburg Codex of the Prophets/g, "Codex Babylonicus Petropolitanus").replace(/London, Or 4445/g, "London, BL Or. 4445"); }   // one word for one thing on every page
 function n(x) { return Number(x || 0).toLocaleString(); }
-function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
+function get(p, ms) { return fetch(API + p, { signal: AbortSignal.timeout(ms || 60000) }).then(function (r) { return r.text().then(function (t) { return JSON.parse(ocr(t)); }).then(function (d) { if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Error " + r.status); return d; }); }); }
 function save(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 function ref(v) { return v.replace(/^(\d?\w+?)\.(\d+)\.(\d+)$/, function (_, b, c, d) { return (BN[b] || b) + " " + c + ":" + d; }); }
 var BN = {}, WN = ["Aleppo", "Sassoon", "MG1525", "Leningrad", "Or4445", "Cairo", "Petersburg"];
