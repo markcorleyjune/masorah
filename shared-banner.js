@@ -39,6 +39,8 @@
   }
   ready(function () {
     stick(); buildNav();
+    // The level, the name and Sign out stand once, beside the menu. Older pages had their own second badge.
+    document.querySelectorAll('.banner [onclick*="masorahLogout"],.banner .logout').forEach(function (b) { b.style.display = 'none'; var u = b.previousElementSibling; if (u && u.tagName !== 'BUTTON') u.style.display = 'none'; });
     wireBrandClick();
     injectFontCtrl(); feedback(); chips();
     var s = document.createElement('script'); s.src = 'live-link.js'; document.body.appendChild(s);
@@ -146,24 +148,23 @@
   window.MasorahJuri = ["architecture.html", "chat.html", "pipeline.html", "pipeline-classic.html", "publish.html", "output.html"];
   if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g"; })]; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
   if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x === "|" || x[1].charAt(0) !== "g" || x[2]; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g" && y[1] !== "s:intf.html" && y[1] !== "s:deut32.html"; }).filter(function (y, i, a) { return y[1] || a[i + 1] && a[i + 1][1]; })]; });
-  // The three levels, first line of every page. The account decides which of them is open; the tabs below show only what is.
+  // The level this visitor or user is in, with the name, at the right end of the banner. Only the current one is shown.
   function user() { try { return JSON.parse(sessionStorage.getItem("masorah_user") || "null"); } catch (e) { return null; } }
   function levels(banner) {
-    if (!banner || banner.querySelector(".mlev")) return; var u = user(), gate = location.port === "8080", have = gate || u && +u.level >= 4 ? 3 : u ? 2 : 1, file = (location.pathname.split("/").pop() || "").toLowerCase(), in3 = gate && !/^#?(quick|chars|words|phrases|notes|align)/.test(location.hash.slice(1)) || window.MasorahJuri.indexOf(file) >= 0, pub = ["", "index.html", "manuscripts.html", "scriptorium.html", "reader.html", "map.html", "fonts.html", "about.html", "login.html"].indexOf(file) >= 0 && !gate, cur = in3 ? 3 : pub ? 1 : 2;
-    var d = document.createElement("div"); d.className = "mlev"; d.setAttribute("aria-label", "Access"); var L = [[1, "Public", "s:index.html"], [2, "Workbench", "s:workbench.html"], [3, "Juri", "g:juri"]];
-    d.innerHTML = L.map(function (x) { var open = have >= x[0] || x[0] === 2 && LOCAL && gate, to = open && (x[0] < 3 || LOCAL) ? url(x[2]) : S + "login.html?to=" + x[0]; return '<a href="' + to + '"' + (cur === x[0] ? ' class="on" aria-current="true"' : "") + (open ? "" : ' data-shut="1"') + "><b>Level " + x[0] + "</b> " + x[1] + (open ? "" : x[0] === 3 ? ", administrator only" : ", sign in") + "</a>"; }).join("") + '<span class="who"></span>';
-    var w = d.querySelector(".who"); if (gate) w.textContent = "Administrator, on this computer"; else if (u) { w.textContent = (u.name || u.username) + ", level " + have + " "; var b = document.createElement("button"); b.type = "button"; b.textContent = "Sign out"; b.onclick = function () { ["masorah_user", "masorah_token"].forEach(function (k) { sessionStorage.removeItem(k); }); ["masorah_session", "masorah_session_ts"].forEach(function (k) { localStorage.removeItem(k); }); location.href = S + "index.html"; }; w.appendChild(b); } else w.innerHTML = '<a href="' + S + 'login.html">Sign in</a>';
-    banner.insertBefore(d, banner.firstChild);
+    var row = banner && banner.querySelector(".banner-row"); if (!row || row.querySelector(".mlev")) return; var u = user(), gate = location.port === "8080", have = gate || u && +u.level >= 4 ? 3 : u ? 2 : 1;
+    var d = document.createElement("div"), w = document.createElement("span"), b = document.createElement("b"); d.className = "mlev"; d.setAttribute("aria-label", "Your access"); b.innerHTML = "Level " + have + "<i> " + ["Public", "Workbench", "Juri"][have - 1] + "</i>"; d.appendChild(b); d.appendChild(w);
+    if (gate) w.textContent = "Mark Corley"; else if (u) { w.textContent = u.name || u.username; var o = document.createElement("button"); o.type = "button"; o.textContent = "Sign out"; o.onclick = function () { ["masorah_user", "masorah_token"].forEach(function (k) { sessionStorage.removeItem(k); }); ["masorah_session", "masorah_session_ts"].forEach(function (k) { localStorage.removeItem(k); }); location.href = S + "index.html"; }; w.appendChild(o); } else w.innerHTML = '<a href="' + S + 'login.html">Sign in</a>';
+    row.insertBefore(d, row.querySelector(".status-cluster"));
   }
   function url(a) { return a.charAt(0) === "g" ? G + a.slice(2) : S + a.slice(2); }
   var css = '.mnav{display:flex;flex:1 1 0;min-width:0;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.mnav::-webkit-scrollbar{display:none}' +
-    '.mlev{display:flex;gap:4px;align-items:center;font:500 13.5px/1.2 "EB Garamond",Georgia,serif;color:#6a5a30;border-bottom:1px solid #eee2bd;margin:0 -4px;padding:3px 4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.mlev::-webkit-scrollbar{display:none}.mlev a{color:#6a5a30;text-decoration:none;padding:3px 10px;border-radius:14px}.mlev a b{font:600 11px Cinzel,serif;color:#7a5c14}.mlev a:hover{background:#fff8e8}.mlev a.on{background:#7a5c14;color:#fff}.mlev a.on b{color:#fff}.mlev .who{margin-left:auto;padding-left:12px}.mlev .who a{background:#7a5c14;color:#fff;font-weight:600;padding:3px 14px}.mlev .who button{border:1px solid #e2d3a6;background:#fff;color:#7a5c14;border-radius:14px;font:500 13px "EB Garamond",serif;padding:2px 10px;cursor:pointer}@media print{.mlev{display:none}}' +
-    '.mnav a,.mnav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:9px var(--np,10px) 7px;font:500 var(--nf,15.5px)/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:7px 7px 0 0}' +
+    '.mlev{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:14px;border-left:1px solid #e2d3a6;font:500 15.5px/1.2 "EB Garamond",Georgia,serif;color:#3a2a10;white-space:nowrap}.mlev b{font:600 12px/1.2 Cinzel,serif;letter-spacing:.04em;color:#7a5c14}.mlev b i{font-style:normal}.mlev a{color:#fff;background:#7a5c14;border-radius:13px;padding:2px 13px;text-decoration:none;font-weight:600}.mlev button{margin-left:9px;border:0;background:none;color:#7a5c14;text-decoration:underline;font:inherit;padding:0;cursor:pointer}@media(max-width:560px){.mlev b i{display:none}.mlev{padding-left:8px}.mlev button{margin-left:6px}}@media print{.mlev{display:none}}' +
+    '.mnav a,.mnav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px var(--np,12px) 9px;font:500 var(--nf,17.5px)/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:7px 7px 0 0}' +
     '.mnav a:hover,.mnav button:hover,.mnav [aria-expanded=true]{background:#fff8e8;color:#7a5c14}.mnav .on{color:#7a5c14;border-bottom-color:#B8860B;font-weight:700}' +
     '.mnav .ch::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}' +
     '.mmenu{position:fixed;z-index:1000;background:#fff;border:1px solid #e2d3a6;border-top:2px solid #B8860B;border-radius:0 0 9px 9px;box-shadow:0 10px 26px rgba(90,65,10,.2);padding:6px;min-width:210px;max-height:80vh;overflow:auto;display:none}.mmenu.open{display:block}' +
     '.mmenu a{display:block;padding:8px 12px;font:500 16px/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;border-radius:6px}.mmenu a:hover,.mmenu a:focus{background:#fff8e8;color:#7a5c14}.mmenu a.on{font-weight:700;color:#7a5c14}.mmenu b{display:block;padding:9px 12px 3px;font:700 12.5px/1.2 "Cinzel",serif;letter-spacing:.05em;color:#7a5c14;break-after:avoid;break-inside:avoid}.mmenu a{break-inside:avoid}.mmenu.wide{columns:5 160px;column-gap:14px;column-rule:1px solid #f0e7cc;width:min(980px,96vw);padding:10px 12px 14px}.mnav .sep{flex:none;width:1px;height:24px;margin:0 8px;background:#e2d3a6}' +
-    '.banner-row{flex-wrap:nowrap!important}@media(max-width:760px){.banner-row .brand h1,.banner-row .brand p{display:none}}';
+    '.banner-row{flex-wrap:nowrap!important;min-height:76px!important}.brand-glyph{font-size:38px!important}.brand h1{font-size:20px!important}@media(max-width:760px){.banner-row{min-height:66px!important}.brand-glyph{font-size:32px!important}}@media(max-width:760px){.banner-row .brand h1,.banner-row .brand p{display:none}}';
   window.MasorahNav = function (host, here) {
     if (!document.getElementById("mnav-css")) { var st = document.createElement("style"); st.id = "mnav-css"; st.textContent = css; document.head.appendChild(st); }
     levels(host.closest(".banner")); var bar = document.createElement("nav"); bar.className = "mnav"; bar.setAttribute("aria-label", "All pages"); var menu = document.createElement("div"); menu.className = "mmenu"; menu.id = "mmenu"; document.body.appendChild(menu); var openAt = -1, timer = 0;
@@ -189,11 +190,11 @@
       bar.querySelectorAll("[data-i]").forEach(function (e) { var x = ITEMS[+e.dataset.i], on = own >= 0 ? +e.dataset.i === own : x[1] === cur || x[1] === top || (x[2] || []).some(function (y) { return y[1] === cur; }); e.classList.toggle("on", on); if (on && !x[2]) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = e.offsetLeft - bar.clientWidth / 2 + e.offsetWidth / 2; });
     }
     function fit() {      // smaller type and spacing before anything has to scroll; never a second line
-      var sizes = [[15.5, 10], [15, 8], [14.5, 7], [14, 6], [13.5, 5]];
+      var sizes = [[17.5, 12], [17, 10], [16.5, 9], [16, 8], [15.5, 8], [15, 7], [14.5, 7], [14, 6], [13.5, 5], [13, 4]];
       for (var i = 0; i < sizes.length; i++) { bar.style.setProperty("--nf", sizes[i][0] + "px"); bar.style.setProperty("--np", sizes[i][1] + "px"); if (bar.scrollWidth <= bar.clientWidth + 1) break; }
       mark(cur);
     }
-    addEventListener("resize", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); mark(here); fit(); setTimeout(fit, 400); return { mark: mark, fit: fit, element: bar };
+    addEventListener("resize", fit); if (window.ResizeObserver) { var bw = 0; new ResizeObserver(function () { if (bar.clientWidth !== bw) { bw = bar.clientWidth; fit(); } }).observe(bar); } if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); mark(here); fit(); setTimeout(fit, 400); return { mark: mark, fit: fit, element: bar };
   };
 })();
 
@@ -220,7 +221,7 @@
   function png(s, n) { var d = drawing(s), i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = d.w * 2; c.height = d.h * 2; var g = c.getContext("2d"); g.scale(2, 2); g.drawImage(i, 0, 0, d.w, d.h); c.toBlob(function (b) { give(b, name(n, "png")); }); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.t); }
   function seen(e) { return e.getClientRects().length > 0 || e.closest("details"); }
   function tables() { return Array.from(document.querySelectorAll("table")).filter(function (t) { return t.rows.length > 2 && !t.closest(".dlm,[data-nodl]") && seen(t); }); }
-  function graphs() { return Array.from(document.querySelectorAll("svg")).filter(function (s) { var r = s.getBoundingClientRect(); return r.width > 260 && r.height > 120 && s.childNodes.length && !s.querySelector("image") && !s.closest(".gv,#stage,#view,button,a,.dlm") && s.id !== "ov"; }); }
+  function graphs() { return Array.from(document.querySelectorAll("svg")).filter(function (s) { var r = s.getBoundingClientRect(); return r.width > 260 && r.height > 120 && s.childNodes.length && !s.querySelector("image") && !s.closest(".gv,#stage,#view,button,a,.dlm,.duo,#meet,.face,[data-nodl]") && s.id !== "ov"; }); }
   function more() { try { return (window.figures ? window.figures() : []).filter(function (x) { return x && x.rows && x.rows.length > 1; }); } catch (e) { return []; } }
   function excel(done) {
     var go = function () {
