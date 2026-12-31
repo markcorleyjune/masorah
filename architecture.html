@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Architecture</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<title>Masorah — Architecture</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg?v=4"><link rel="alternate icon" href="assets/masorah-mem.ico?v=4" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png?v=4">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
+:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#a07818;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#8a6410;--warn:#b8860b;--err:#2b1f0c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);min-height:100vh}
 
@@ -24,8 +24,8 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);mi
 .nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
 .status-cluster{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:13.5px;font-family:'JetBrains Mono',monospace;font-weight:500;border:1px solid var(--bdr);background:var(--paper)}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
-.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
+.pill.live{background:#f3ead0;border-color:#8a6410;color:#6f4d0c}
+.pill.warn{background:#fff3e0;border-color:#b8860b;color:#5a4318}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 .user-chip{display:flex;align-items:center;gap:7px;padding:3px 9px 3px 3px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
 .user-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:13.5px}
@@ -107,17 +107,17 @@ body{font-family:'EB Garamond',serif;background:var(--cream);color:var(--ink);mi
 .nm-tbl td input:focus,.nm-tbl td select:focus{outline:none;border-color:var(--gold);background:#fff}
 
 .coh-bar{position:relative;height:10px;background:var(--gold-bg);border-radius:5px;overflow:hidden;border:1px solid var(--bdr)}
-.coh-bar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold) 0%,var(--amber-dk,#c07000) 100%);border-radius:5px}
+.coh-bar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold) 0%,var(--amber-dk,#a07818) 100%);border-radius:5px}
 .coh-bar .v{position:absolute;right:6px;top:-2px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink2)}
 
 .status-badge{display:inline-block;padding:3px 9px;border-radius:11px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.status-badge.active{background:#e8f5e9;color:#1b5e20;border:1px solid #2e7d32}
-.status-badge.idle{background:#fff3e0;color:#bf360c;border:1px solid #e65100}
+.status-badge.active{background:#f3ead0;color:#6f4d0c;border:1px solid #8a6410}
+.status-badge.idle{background:#fff3e0;color:#5a4318;border:1px solid #b8860b}
 
 .row-actions{display:flex;gap:5px;justify-content:flex-end}
 .icon-btn{background:transparent;border:none;cursor:pointer;padding:5px;border-radius:4px;color:var(--ink3);font-size:15.5px;transition:.14s}
 .icon-btn:hover{background:var(--gold-pale);color:var(--gold-dk)}
-.icon-btn.danger:hover{color:var(--err);background:#fdeaea}
+.icon-btn.danger:hover{color:var(--err);background:#e6e0d2}
 
 /* Agent cards (Masorah AI tab) */
 .agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:18px}
@@ -142,7 +142,7 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
 .footer-bar .ok-dot{color:var(--ok)}
 
 /* ── Agent orchestration: run controls, schedule, kill switch, run log ── */
-.btn.danger{background:#fdeaea;color:var(--err);border-color:var(--err)}
+.btn.danger{background:#e6e0d2;color:var(--err);border-color:var(--err)}
 .btn.danger:hover{background:var(--err);color:#fff}
 .btn.danger.armed{background:var(--err);color:#fff}
 .kill-row{display:flex;align-items:center;gap:10px;margin-left:auto;padding:0 4px}
@@ -155,14 +155,14 @@ input:checked + .slider-tg:before{transform:translateX(18px)}
 .agent-console{height:150px;background:#0e0a02;border:1px solid var(--bdr);border-radius:var(--r);padding:8px 12px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#d8c890;margin-bottom:12px}
 .agent-console .con-line{padding:1px 0}
 .agent-console .con-line .ts{color:#5a4830;margin-right:8px}
-.agent-console .con-line.ok{color:#90c890}
+.agent-console .con-line.ok{color:#dcc789}
 .agent-console .con-line.warn{color:#e8a020}
-.agent-console .con-line.err{color:#f4a8a8}
+.agent-console .con-line.err{color:#b8ad94}
 .agent-status-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600;text-transform:uppercase;margin-top:8px}
-.agent-status-badge.completed{background:#e8f5e9;color:#1b5e20;border:1px solid #2e7d32}
-.agent-status-badge.pending_approval{background:#fff3e0;color:#bf360c;border:1px solid #e65100}
-.agent-status-badge.blocked_kill_switch,.agent-status-badge.blocked_disabled,.agent-status-badge.rejected,.agent-status-badge.killed{background:#fdeaea;color:var(--err);border:1px solid var(--err)}
-.agent-status-badge.error{background:#fdeaea;color:var(--err);border:1px solid var(--err)}
+.agent-status-badge.completed{background:#f3ead0;color:#6f4d0c;border:1px solid #8a6410}
+.agent-status-badge.pending_approval{background:#fff3e0;color:#5a4318;border:1px solid #b8860b}
+.agent-status-badge.blocked_kill_switch,.agent-status-badge.blocked_disabled,.agent-status-badge.rejected,.agent-status-badge.killed{background:#e6e0d2;color:var(--err);border:1px solid var(--err)}
+.agent-status-badge.error{background:#e6e0d2;color:var(--err);border:1px solid var(--err)}
 .agent-status-badge.external{background:var(--gold-pale);color:var(--gold-dk);border:1px solid var(--gold)}
 .agent-status-badge.never{background:#eee;color:#888;border:1px solid #ccc}
 

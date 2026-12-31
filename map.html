@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Map · Manuscript Geography</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<title>Masorah — Map · Manuscript Geography</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg?v=4"><link rel="alternate icon" href="assets/masorah-mem.ico?v=4" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png?v=4">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <!-- Leaflet: real open-source tiled-map renderer (OpenStreetMap tiles) -->
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <script src="assets/leaflet/leaflet.js"></script>
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
+:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#7a4f12;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#a07818;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#8a6410;--warn:#b8860b;--err:#2b1f0c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
@@ -26,7 +26,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk);box-shadow:var(--shadow-sm)}
 .status-cluster{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:13.5px;font-family:'JetBrains Mono',monospace;font-weight:500;border:1px solid var(--bdr);background:var(--paper)}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
+.pill.live{background:#f3ead0;border-color:#8a6410;color:#6f4d0c}.pill.warn{background:#fff3e0;border-color:#b8860b;color:#5a4318}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .user{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
@@ -117,59 +117,59 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
    are approximate — public-domain findspots for well-known
    witnesses, plotted with Leaflet + OpenStreetMap tiles.
    ════════════════════════════════════════════════════════════ */
-const TRAD_COLORS={'Proto-Semitic Inscriptions':'#8a6a20','Second Temple / Qumran':'#c0394b','Masoretic Codices':'#B8860B','Sephardic Targum':'#4a148c','Printed Editions':'#3f8ed0','Epigraphic Data Points':'#5b6b2f'};
+const TRAD_COLORS={'Proto-Semitic Inscriptions':'#7a4f12','Second Temple / Qumran':'#1f170a','Masoretic Codices':'#B8860B','Sephardic Targum':'#8c877c','Printed Editions':'#e0b94f','Epigraphic Data Points':'#56524a'};
 const MSS=[
-{id:'01a_Umm_el_Marra',sigil:'01a',name:"01a Umm el-Marra Cuneiform Tablet",date:-2400,dateLbl:"c. 2400 BCE",tradition:"Proto-Semitic Inscriptions",place:"Syria",lat:35.783,lng:37.517,color:'#8a6a20',
+{id:'01a_Umm_el_Marra',sigil:'01a',name:"01a Umm el-Marra Cuneiform Tablet",date:-2400,dateLbl:"c. 2400 BCE",tradition:"Proto-Semitic Inscriptions",place:"Syria",lat:35.783,lng:37.517,color:'#7a4f12',
   desc:"Early cuneiform tablet from the Umm el-Marra excavation, among the oldest evidence bearing on Northwest Semitic writing traditions."},
-{id:'01b_Wadi_el_Hol',sigil:'01b',name:"01b Wadi el-Ḥôl (Wādī al-Ḥawl) Inscriptions",date:-1775,dateLbl:"c. 1850–1700 BCE",tradition:"Proto-Semitic Inscriptions",place:"Egypt",lat:25.73,lng:32.55,color:'#8a6a20',
+{id:'01b_Wadi_el_Hol',sigil:'01b',name:"01b Wadi el-Ḥôl (Wādī al-Ḥawl) Inscriptions",date:-1775,dateLbl:"c. 1850–1700 BCE",tradition:"Proto-Semitic Inscriptions",place:"Egypt",lat:25.73,lng:32.55,color:'#7a4f12',
   desc:"Two rock inscriptions in the Theban Western Desert, dated by their editors c. 1850–1700 BCE: among the earliest alphabetic writing (Darnell et al., AASOR 59, 2005)."},
-{id:'01c_Serabit_el_Khadim',sigil:'01c',name:"01c Serabit el-Khadim (Sarābīṭ al-Ḫādim) Inscriptions",date:-1500,dateLbl:"c. 1500 BCE",tradition:"Proto-Semitic Inscriptions",place:"Sinai",lat:29.033,lng:33.45,color:'#8a6a20',
+{id:'01c_Serabit_el_Khadim',sigil:'01c',name:"01c Serabit el-Khadim (Sarābīṭ al-Ḫādim) Inscriptions",date:-1500,dateLbl:"c. 1500 BCE",tradition:"Proto-Semitic Inscriptions",place:"Sinai",lat:29.033,lng:33.45,color:'#7a4f12',
   desc:"Proto-Sinaitic inscriptions (incl. Sinai 363) from the turquoise mines; Petrie dated them c. 1500 BCE (Researches in Sinai, 1906, 131); Gardiner read lbʿlt, “to Baʿalat” (JEA 3, 1916)."},
-{id:'01d_Proto_Canaanite',sigil:'01d',name:"01d Proto-Canaanite Inscriptions",date:-1200,dateLbl:"c. 1200 BCE",tradition:"Proto-Semitic Inscriptions",place:"Levant",lat:31.566,lng:34.851,color:'#8a6a20',
+{id:'01d_Proto_Canaanite',sigil:'01d',name:"01d Proto-Canaanite Inscriptions",date:-1200,dateLbl:"c. 1200 BCE",tradition:"Proto-Semitic Inscriptions",place:"Levant",lat:31.566,lng:34.851,color:'#7a4f12',
   desc:"Corpus of Late Bronze/Iron I Proto-Canaanite inscriptions from Levantine sites, bridging Proto-Sinaitic script and the Phoenician alphabet."},
-{id:'01e_Gezer_Calendar',sigil:'01e',name:"01e Gezer Calendar",date:-925,dateLbl:"c. 925 BCE",tradition:"Proto-Semitic Inscriptions",place:"Israel",lat:31.925,lng:34.919,color:'#8a6a20',
+{id:'01e_Gezer_Calendar',sigil:'01e',name:"01e Gezer Calendar",date:-925,dateLbl:"c. 925 BCE",tradition:"Proto-Semitic Inscriptions",place:"Israel",lat:31.925,lng:34.919,color:'#7a4f12',
   desc:"Limestone agricultural calendar found at Gezer, one of the earliest examples of Hebrew writing; now in the Istanbul Archaeology Museums."},
-{id:'01f_Mesha_Stele',sigil:'01f',name:"01f Mesha (Mêšaʿ) Stele",date:-840,dateLbl:"c. 840 BCE",tradition:"Proto-Semitic Inscriptions",place:"Moab (Jordan)",lat:31.5,lng:35.796,color:'#8a6a20',
+{id:'01f_Mesha_Stele',sigil:'01f',name:"01f Mesha (Mêšaʿ) Stele",date:-840,dateLbl:"c. 840 BCE",tradition:"Proto-Semitic Inscriptions",place:"Moab (Jordan)",lat:31.5,lng:35.796,color:'#7a4f12',
   desc:"Moabite royal inscription (the 'Moabite Stone') found at Dhiban, one of the longest and most important early Northwest Semitic inscriptions."},
-{id:'01g_Ketef_Hinnom',sigil:'01g',name:"01g Ketef Hinnom (Kətep Hinnōm) Silver Scrolls",date:-650,dateLbl:"c. 650 BCE",tradition:"Proto-Semitic Inscriptions",place:"Jerusalem",lat:31.771,lng:35.222,color:'#8a6a20',
+{id:'01g_Ketef_Hinnom',sigil:'01g',name:"01g Ketef Hinnom (Kətep Hinnōm) Silver Scrolls",date:-650,dateLbl:"c. 650 BCE",tradition:"Proto-Semitic Inscriptions",place:"Jerusalem",lat:31.771,lng:35.222,color:'#7a4f12',
   desc:"Two silver amulet scrolls bearing the earliest known citation of a biblical text (the Priestly Blessing, Numbers 6:24-26)."},
-{id:'01h_Lachish_Comb',sigil:'01h',name:"01h Lachish (Lākîš) Ivory Comb (Canaanite inscription)",date:-1625,dateLbl:"c. 1700–1550 BCE (by context)",tradition:"Epigraphic Data Points",place:"Tel Lachish",lat:31.565,lng:34.849,color:'#5b6b2f',link:"https://doi.org/10.52486/01.00002.4",cite:"Vainstub et al., Jerusalem Journal of Archaeology 2 (2022): 80, 90, 103",
+{id:'01h_Lachish_Comb',sigil:'01h',name:"01h Lachish (Lākîš) Ivory Comb (Canaanite inscription)",date:-1625,dateLbl:"c. 1700–1550 BCE (by context)",tradition:"Epigraphic Data Points",place:"Tel Lachish",lat:31.565,lng:34.849,color:'#56524a',link:"https://doi.org/10.52486/01.00002.4",cite:"Vainstub et al., Jerusalem Journal of Archaeology 2 (2022): 80, 90, 103",
   desc:"Earliest complete Canaanite sentence: “May this tusk root out the lice of the hai[r and the] beard.” Found 2016 in a later (7th–6th c. BCE) pit; radiocarbon failed, so the date rests on Middle Bronze pottery and scarabs. Data points, not collated witnesses: evidence of early alphabetic writing and of names; with Deut 31:24 they make a writing Moses plausible, not proven."},
-{id:'01i_Sinai_363',sigil:'01i',name:"01i Sinai 363 (Proto-Sinaitic, Serabit el-Khadim)",date:-1500,dateLbl:"c. 1500 BCE (Petrie); MB–LB debated",tradition:"Epigraphic Data Points",place:"Serabit el-Khadim, Sinai",lat:29.033,lng:33.45,color:'#5b6b2f',link:"https://archive.org/details/researchesinsina0000wmfl/page/n306",cite:"Petrie, Researches in Sinai (1906), vii, 131–32; Gardiner, JEA 3 (1916): 1–16; Sass 1988",
+{id:'01i_Sinai_363',sigil:'01i',name:"01i Sinai 363 (Proto-Sinaitic, Serabit el-Khadim)",date:-1500,dateLbl:"c. 1500 BCE (Petrie); MB–LB debated",tradition:"Epigraphic Data Points",place:"Serabit el-Khadim, Sinai",lat:29.033,lng:33.45,color:'#56524a',link:"https://archive.org/details/researchesinsina0000wmfl/page/n306",cite:"Petrie, Researches in Sinai (1906), vii, 131–32; Gardiner, JEA 3 (1916): 1–16; Sass 1988",
   desc:"Proto-Sinaitic inscription from the turquoise mines. Petrie: “we are bound to accept this writing as being of about 1500 B.C.” (p. 131) and it “finally disproves the hypothesis that the Israelites … could not have used writing” (p. 132). A Hebrew reading of the corpus (Petrovich 2016) is a minority view. Data points, not collated witnesses: evidence of early alphabetic writing and of names; with Deut 31:24 they make a writing Moses plausible, not proven."},
-{id:'01j_Soleb_Yhw',sigil:'01j',name:"01j Soleb: “Shasu of Yhw” (tꜣ šꜣsw yhwꜣ)",date:-1370,dateLbl:"c. 1390–1350 BCE (Amenhotep III)",tradition:"Epigraphic Data Points",place:"Soleb, Nubia (Sudan)",lat:20.437,lng:30.333,color:'#5b6b2f',link:"https://doi.org/10.1515/9783110448221-005",cite:"Giveon, Les bédouins Shosou (1971); Adrom and Müller, BZAW 484 (2017): 93–114",
+{id:'01j_Soleb_Yhw',sigil:'01j',name:"01j Soleb: “Shasu of Yhw” (tꜣ šꜣsw yhwꜣ)",date:-1370,dateLbl:"c. 1390–1350 BCE (Amenhotep III)",tradition:"Epigraphic Data Points",place:"Soleb, Nubia (Sudan)",lat:20.437,lng:30.333,color:'#56524a',link:"https://doi.org/10.1515/9783110448221-005",cite:"Giveon, Les bédouins Shosou (1971); Adrom and Müller, BZAW 484 (2017): 93–114",
   desc:"Toponym tꜣ šꜣsw yhwꜣ, “land of the Shasu of Yhw(ꜣ)”, in the temple of Amenhotep III; a Ramesside copy at Amarah West. Whether yhwꜣ names the God of Israel or a place is debated. Data points, not collated witnesses: evidence of early alphabetic writing and of names; with Deut 31:24 they make a writing Moses plausible, not proven."},
-{id:'01k_Merneptah_Stele',sigil:'01k',name:"01k Merneptah Stele: “Israel” (ysrỉꜣr)",date:-1208,dateLbl:"c. 1208 BCE",tradition:"Epigraphic Data Points",place:"Thebes (West Bank)",lat:25.72,lng:32.61,color:'#5b6b2f',link:"https://archive.org/details/ancientrecordsof03brea/page/n295",cite:"Breasted, Ancient Records of Egypt 3 (1906): 264, §617; Hasel, BASOR 296 (1994): 45–61",
+{id:'01k_Merneptah_Stele',sigil:'01k',name:"01k Merneptah Stele: “Israel” (ysrỉꜣr)",date:-1208,dateLbl:"c. 1208 BCE",tradition:"Epigraphic Data Points",place:"Thebes (West Bank)",lat:25.72,lng:32.61,color:'#56524a',link:"https://archive.org/details/ancientrecordsof03brea/page/n295",cite:"Breasted, Ancient Records of Egypt 3 (1906): 264, §617; Hasel, BASOR 296 (1994): 45–61",
   desc:"Earliest undisputed extra-biblical mention of Israel (line 27), written with the determinative for a people: “Israel … is desolated, his seed is not” (Breasted 3:264, §617). Data points, not collated witnesses: evidence of early alphabetic writing and of names; with Deut 31:24 they make a writing Moses plausible, not proven."},
-{id:'01l_Lachish_Letters',sigil:'01l',name:"01l Lachish (Lākîš) Letters (Ostraca), with Jer 34:7",date:-588,dateLbl:"c. 588 BCE",tradition:"Epigraphic Data Points",place:"Tel Lachish",lat:31.565,lng:34.849,color:'#5b6b2f',link:"https://gospelstudies.org.uk/biblicalstudies/pdf/tp/lachish_thomas.pdf",cite:"Torczyner, Lachish I (1938); Thomas, “The Prophet” in the Lachish Ostraca (1946), 6, 21",
+{id:'01l_Lachish_Letters',sigil:'01l',name:"01l Lachish (Lākîš) Letters (Ostraca), with Jer 34:7",date:-588,dateLbl:"c. 588 BCE",tradition:"Epigraphic Data Points",place:"Tel Lachish",lat:31.565,lng:34.849,color:'#56524a',link:"https://gospelstudies.org.uk/biblicalstudies/pdf/tp/lachish_thomas.pdf",cite:"Torczyner, Lachish I (1938); Thomas, “The Prophet” in the Lachish Ostraca (1946), 6, 21",
   desc:"Hebrew letters from the last days of Judah; Ostracon 4 names Lachish and Azekah “just as they are, and in the same order” as Jer 34:7 (Thomas, p. 21). Data points, not collated witnesses: evidence of early alphabetic writing and of names; with Deut 31:24 they make a writing Moses plausible, not proven."},
-{id:'02a_DSS_General',sigil:'02a',name:"02a Dead Sea Scrolls (General Biblical Corpus)",date:-150,dateLbl:"c. 250 BCE - 70 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#c0394b',
+{id:'02a_DSS_General',sigil:'02a',name:"02a Dead Sea Scrolls (General Biblical Corpus)",date:-150,dateLbl:"c. 250 BCE - 70 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#1f170a',
   desc:"The Qumran biblical scroll corpus \u2014 the earliest large-scale witness to the Hebrew Bible text, predating the medieval Masoretic codices by a millennium."},
-{id:'02b_Great_Isaiah_Scroll',sigil:'02b',name:"02b Great Isaiah Scroll (1QIsaa)",date:-150,dateLbl:"c. 350-100 BCE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#c0394b',
+{id:'02b_Great_Isaiah_Scroll',sigil:'02b',name:"02b Great Isaiah Scroll (1QIsaa)",date:-150,dateLbl:"c. 350-100 BCE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#1f170a',
   desc:"The best-preserved of the Qumran scrolls, containing nearly the entire Book of Isaiah."},
-{id:'02c_Nash_Papyrus',sigil:'02c',name:"02c Nash Papyrus",date:-150,dateLbl:"c. 150-100 BCE",tradition:"Second Temple / Qumran",place:"Egypt (Fayyum)",lat:29.31,lng:30.84,color:'#c0394b',
+{id:'02c_Nash_Papyrus',sigil:'02c',name:"02c Nash Papyrus",date:-150,dateLbl:"c. 150-100 BCE",tradition:"Second Temple / Qumran",place:"Egypt (Fayyum)",lat:29.31,lng:30.84,color:'#1f170a',
   desc:"Fragment preserving the Decalogue and Shema, the oldest known Hebrew biblical manuscript prior to the Dead Sea Scrolls discoveries."},
-{id:'02d_Job_Targum',sigil:'02d',name:"02d Targum of Job (11QtgJob)",date:-100,dateLbl:"c. 100 BCE - 50 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#c0394b',
+{id:'02d_Job_Targum',sigil:'02d',name:"02d Targum of Job (11QtgJob)",date:-100,dateLbl:"c. 100 BCE - 50 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.7415,lng:35.4587,color:'#1f170a',
   desc:"Qumran Cave 11 Aramaic Targum of Job, among the earliest attested biblical Targumim."},
-{id:'02l_Masada',sigil:'02l',name:"02l Masada (Məṣādâ) Biblical Scrolls",date:70,dateLbl:"before 74 CE",tradition:"Second Temple / Qumran",place:"Masada",lat:31.3156,lng:35.3536,color:'#c0394b',
+{id:'02l_Masada',sigil:'02l',name:"02l Masada (Məṣādâ) Biblical Scrolls",date:70,dateLbl:"before 74 CE",tradition:"Second Temple / Qumran",place:"Masada",lat:31.3156,lng:35.3536,color:'#1f170a',
   desc:"Biblical scrolls from the fortress, deposited before its fall in 74 CE; their text is proto-Masoretic (Talmon and Yadin, Masada VI, 1999 ‡)."},
-{id:'02m_Qumran_Cave_4',sigil:'02m',name:"02m Qumran Cave 4 (4Q) Biblical Manuscripts",date:-100,dateLbl:"c. 250 BCE–68 CE",tradition:"Second Temple / Qumran",place:"Qumran",lat:31.7413,lng:35.4593,color:'#c0394b',
+{id:'02m_Qumran_Cave_4',sigil:'02m',name:"02m Qumran Cave 4 (4Q) Biblical Manuscripts",date:-100,dateLbl:"c. 250 BCE–68 CE",tradition:"Second Temple / Qumran",place:"Qumran",lat:31.7413,lng:35.4593,color:'#1f170a',
   desc:"The largest group of biblical scrolls: proto-Masoretic, pre-Samaritan, LXX-like, and non-aligned texts (Tov 2022). Test case: 4QDeutʲ at Deut 32:8 reads bny ʾlwhym where 05c Mikraot Gedolot reads bny yśrʾl."},
 {id:'02n_Ashkar_Gilson',sigil:'02n',name:"02n Ashkar-Gilson / London Torah Scroll",date:750,dateLbl:"7th–8th c. CE",tradition:"Masoretic Codices",place:"Duke University (Ashkar-Gilson Ms. 2); London",lat:36.0014,lng:-78.9382,color:'#B8860B',link:"https://doi.org/10.5508/jhs.2014.v14.a7",cite:"Sanders, JHS 14 (2014)",
   desc:"Two fragments of one scroll: “the remnant of a 7th or 8th-century Torah scroll of exceptionally high quality” (Sanders 2014). A witness inside the “Silent Millennium.” Mapped at its present location; place of origin unknown."},
-{id:'02e_Wadi_Murabbaat_Fragments',sigil:'02e',name:"02e Wadi Murabbaʿat Fragments",date:80,dateLbl:"c. 50-135 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.5,lng:35.35,color:'#c0394b',
+{id:'02e_Wadi_Murabbaat_Fragments',sigil:'02e',name:"02e Wadi Murabbaʿat Fragments",date:80,dateLbl:"c. 50-135 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.5,lng:35.35,color:'#1f170a',
   desc:"Bar Kokhba-era cave deposit containing proto-Masoretic biblical text close to the later consonantal Masoretic Text."},
-{id:'02f_En_Gedi_Scroll',sigil:'02f',name:"02f En-Gedi (ʿÊn Gedî) Leviticus Scroll",date:300,dateLbl:"c. 3rd-4th c. CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.4616,lng:35.3866,color:'#c0394b',
+{id:'02f_En_Gedi_Scroll',sigil:'02f',name:"02f En-Gedi (ʿÊn Gedî) Leviticus Scroll",date:300,dateLbl:"c. 3rd-4th c. CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.4616,lng:35.3866,color:'#1f170a',
   desc:"Carbonized synagogue scroll recovered from Ein Gedi and read via micro-CT scanning; its text matches the medieval Masoretic tradition almost exactly."},
-{id:'02g_Severus_Rubrics',sigil:'02g',name:"02g Severus Rubrics (Temple Scroll tradition)",date:200,dateLbl:"c. 2nd-3rd c. CE (tradition)",tradition:"Second Temple / Qumran",place:"Jerusalem",lat:31.7767,lng:35.2345,color:'#c0394b',
+{id:'02g_Severus_Rubrics',sigil:'02g',name:"02g Severus Rubrics (Temple Scroll tradition)",date:200,dateLbl:"c. 2nd-3rd c. CE (tradition)",tradition:"Second Temple / Qumran",place:"Jerusalem",lat:31.7767,lng:35.2345,color:'#1f170a',
   desc:"Rabbinic tradition of scribal notes said to derive from a Torah scroll associated with the Second Temple."},
-{id:'02h_Samaritan_Pentateuch',sigil:'02h',name:"02h Samaritan Pentateuch",date:1000,dateLbl:"Ancient tradition; extant MSS medieval",tradition:"Second Temple / Qumran",place:"Samaria / Nablus",lat:32.222,lng:35.259,color:'#c0394b',
+{id:'02h_Samaritan_Pentateuch',sigil:'02h',name:"02h Samaritan Pentateuch",date:1000,dateLbl:"Ancient tradition; extant MSS medieval",tradition:"Second Temple / Qumran",place:"Samaria / Nablus",lat:32.222,lng:35.259,color:'#1f170a',
   desc:"The Samaritan community's own Torah text tradition, preserved and copied at Mount Gerizim/Nablus, textually independent of the Masoretic line."},
-{id:'02i_Nahal_Hever_Fragments',sigil:'02i',name:"02i Naḥal Ḥever Fragments",date:80,dateLbl:"c. 50 BCE-135 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.35,lng:35.39,color:'#c0394b',
+{id:'02i_Nahal_Hever_Fragments',sigil:'02i',name:"02i Naḥal Ḥever Fragments",date:80,dateLbl:"c. 50 BCE-135 CE",tradition:"Second Temple / Qumran",place:"Judean Desert",lat:31.35,lng:35.39,color:'#1f170a',
   desc:"Cave of Letters/Horror finds including the Greek Minor Prophets scroll (8HevXIIgr), an early revision toward the proto-Masoretic Hebrew."},
-{id:'02j_Cairo_Genizah',sigil:'02j',name:"02j Cairo Genizah Bible Fragments",date:1000,dateLbl:"9th-14th c. (composite)",tradition:"Second Temple / Qumran",place:"Egypt",lat:30.006,lng:31.23,color:'#c0394b',
+{id:'02j_Cairo_Genizah',sigil:'02j',name:"02j Cairo Genizah Bible Fragments",date:1000,dateLbl:"9th-14th c. (composite)",tradition:"Second Temple / Qumran",place:"Egypt",lat:30.006,lng:31.23,color:'#1f170a',
   desc:"Vast fragment corpus recovered from the Ben Ezra Synagogue genizah in Fustat, including Bible texts, Masoretic treatises, and Babylonian-tradition pointing."},
-{id:'02k_Syriac_Peshitta',sigil:'02k',name:"02k Syriac Peshitta",date:450,dateLbl:"c. 5th c. CE",tradition:"Second Temple / Qumran",place:"Mesopotamia/Syria",lat:37.159,lng:38.793,color:'#c0394b',
+{id:'02k_Syriac_Peshitta',sigil:'02k',name:"02k Syriac Peshitta",date:450,dateLbl:"c. 5th c. CE",tradition:"Second Temple / Qumran",place:"Mesopotamia/Syria",lat:37.159,lng:38.793,color:'#1f170a',
   desc:"The standard Bible of Syriac Christianity, translated from Hebrew and an important early witness to a pre-Masoretic text form."},
 {id:'03a_Aleppo_Codex',sigil:'03a',name:"03a Aleppo Codex (Keter Ăram Ṣôbâ)",date:920,dateLbl:"c. 920 CE",tradition:"Masoretic Codices",place:"Tiberias / Aleppo",lat:36.2021,lng:37.1343,color:'#B8860B',
   desc:"Vocalized and annotated by Aharon ben Asher in Tiberias, later kept for centuries in Aleppo, Syria, before relocating to Jerusalem; the traditional 'model codex' of the Masoretic Text."},
@@ -211,39 +211,39 @@ const MSS=[
   desc:"Codex of the Latter Prophets pointed with the Babylonian supralinear vocalization system, a key witness to the Babylonian Masoretic tradition."},
 {id:'03t_Yemenite_Taj',sigil:'03t',name:"03t Yemenite Taj",date:1450,dateLbl:"c. 15th-16th c. CE (tradition older)",tradition:"Masoretic Codices",place:"Yemen",lat:15.3694,lng:44.191,color:'#B8860B',
   desc:"Manuscript representative of the Yemenite Jewish scribal tradition ('Taj', crown), preserving distinctive vocalization and Masoretic conventions."},
-{id:'04a_Huntington_148',sigil:'04a',name:"04a Huntington 148 Targum",date:1250,dateLbl:"c. 13th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#4a148c',
+{id:'04a_Huntington_148',sigil:'04a',name:"04a Huntington 148 Targum",date:1250,dateLbl:"c. 13th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#8c877c',
   desc:"Sephardic-tradition Targum manuscript held in the Huntington collection, Bodleian Library."},
-{id:'04b_MS_Or_2363_2365',sigil:'04b',name:"04b MS Or 2363-2365 Targum",date:1300,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#4a148c',
+{id:'04b_MS_Or_2363_2365',sigil:'04b',name:"04b MS Or 2363-2365 Targum",date:1300,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#8c877c',
   desc:"Multi-volume Sephardic Targum manuscript in the British Library's Oriental collection."},
-{id:'04c_MS_Or_2210',sigil:'04c',name:"04c MS Or 2210 Targum",date:1300,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#4a148c',
+{id:'04c_MS_Or_2210',sigil:'04c',name:"04c MS Or 2210 Targum",date:1300,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Sepharad",lat:39.8628,lng:-4.0273,color:'#8c877c',
   desc:"Sephardic-tradition Targum codex, British Library Oriental collection."},
-{id:'04d_MS_Madrid_116',sigil:'04d',name:"04d MS Madrid 116 Targum",date:1350,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Spain",lat:40.4168,lng:-3.7038,color:'#4a148c',
+{id:'04d_MS_Madrid_116',sigil:'04d',name:"04d MS Madrid 116 Targum",date:1350,dateLbl:"c. 14th c. CE",tradition:"Sephardic Targum",place:"Spain",lat:40.4168,lng:-3.7038,color:'#8c877c',
   desc:"Targum manuscript in a Spanish collection, representative of the later Sephardic Targum tradition."},
-{id:'04e_Berliners_Onkelos',sigil:'04e',name:"04e Berliner's Onkelos Edition",date:1884,dateLbl:"1884 CE (ed. Berliner)",tradition:"Sephardic Targum",place:"Germany",lat:52.52,lng:13.405,color:'#4a148c',
+{id:'04e_Berliners_Onkelos',sigil:'04e',name:"04e Berliner's Onkelos Edition",date:1884,dateLbl:"1884 CE (ed. Berliner)",tradition:"Sephardic Targum",place:"Germany",lat:52.52,lng:13.405,color:'#8c877c',
   desc:"Abraham Berliner's critical edition of Targum Onkelos (Berlin, 1884), a landmark in modern Targum scholarship."},
-{id:'05a_Complutensian',sigil:'05a',name:"05a Complutensian Polyglot",date:1517,dateLbl:"1514-1517 CE",tradition:"Printed Editions",place:"Alcala, Spain",lat:40.4818,lng:-3.3635,color:'#3f8ed0',
+{id:'05a_Complutensian',sigil:'05a',name:"05a Complutensian Polyglot",date:1517,dateLbl:"1514-1517 CE",tradition:"Printed Editions",place:"Alcala, Spain",lat:40.4818,lng:-3.3635,color:'#e0b94f',
   desc:"The first printed polyglot Bible, produced under Cardinal Cisneros at the University of Alcal\u00e1 de Henares."},
-{id:'05b_First_Rabbinic_1517',sigil:'05b',name:"05b First Rabbinic Bible (Bomberg 1517)",date:1517,dateLbl:"1517 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#3f8ed0',
+{id:'05b_First_Rabbinic_1517',sigil:'05b',name:"05b First Rabbinic Bible (Bomberg 1517)",date:1517,dateLbl:"1517 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#e0b94f',
   desc:"Daniel Bomberg's first printed Rabbinic Bible (Miqraʾot Gedolot), edited by Felix Pratensis."},
-{id:'05c_Second_Rabbinic_1525',sigil:'05c',name:"05c Mikraot Gedolot (Venice: Bomberg, ed. Ben Ḥayyim)",date:1525,dateLbl:"1524/25 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#3f8ed0',
+{id:'05c_Second_Rabbinic_1525',sigil:'05c',name:"05c Mikraot Gedolot (Venice: Bomberg, ed. Ben Ḥayyim)",date:1525,dateLbl:"1524/25 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#e0b94f',
   desc:"Jacob ben Hayyim's edition for Bomberg \u2014 the base text of this collation: the standard exemplar used as the baseline in print, the standard Masoretic Bible for centuries."},
-{id:'05e_Second_Rabbinic_1548',sigil:'05e',name:"05e Rabbinic Bible, Venice 1548",date:1548,dateLbl:"1548 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#3f8ed0',
+{id:'05e_Second_Rabbinic_1548',sigil:'05e',name:"05e Rabbinic Bible, Venice 1548",date:1548,dateLbl:"1548 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#e0b94f',
   desc:"Later Bomberg-press reprint of the Ben Hayyim Second Rabbinic Bible."},
-{id:'05d_Third_Rabbinic_1545',sigil:'05d',name:"05d Third Rabbinic Bible (1545/46)",date:1545,dateLbl:"1545-46 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#3f8ed0',
+{id:'05d_Third_Rabbinic_1545',sigil:'05d',name:"05d Third Rabbinic Bible (1545/46)",date:1545,dateLbl:"1545-46 CE",tradition:"Printed Editions",place:"Venice",lat:45.4408,lng:12.3155,color:'#e0b94f',
   desc:"Third major printed Rabbinic Bible edition to appear from the Venice presses."},
-{id:'05f_Western_Targums_1591',sigil:'05f',name:"05f Western Targums (Antwerp Polyglot) 1591",date:1591,dateLbl:"1591 CE",tradition:"Printed Editions",place:"Antwerp",lat:51.2194,lng:4.4025,color:'#3f8ed0',
+{id:'05f_Western_Targums_1591',sigil:'05f',name:"05f Western Targums (Antwerp Polyglot) 1591",date:1591,dateLbl:"1591 CE",tradition:"Printed Editions",place:"Antwerp",lat:51.2194,lng:4.4025,color:'#e0b94f',
   desc:"Targum texts as printed in the Antwerp Polyglot (Biblia Regia), produced under Christophe Plantin."},
-{id:'05g_Letteris_1852',sigil:'05g',name:"05g Letteris Edition",date:1852,dateLbl:"1852 CE",tradition:"Printed Editions",place:"Vienna",lat:48.2082,lng:16.3738,color:'#3f8ed0',
+{id:'05g_Letteris_1852',sigil:'05g',name:"05g Letteris Edition",date:1852,dateLbl:"1852 CE",tradition:"Printed Editions",place:"Vienna",lat:48.2082,lng:16.3738,color:'#e0b94f',
   desc:"Meir Letteris's widely-circulated 19th-century printed Hebrew Bible edition."},
-{id:'05h_Lagarde_Jonathan_1872',sigil:'05h',name:"05h Lagarde Edition of Targum Jonathan",date:1872,dateLbl:"1872 CE",tradition:"Printed Editions",place:"Germany",lat:51.5413,lng:9.9158,color:'#3f8ed0',
+{id:'05h_Lagarde_Jonathan_1872',sigil:'05h',name:"05h Lagarde Edition of Targum Jonathan",date:1872,dateLbl:"1872 CE",tradition:"Printed Editions",place:"Germany",lat:51.5413,lng:9.9158,color:'#e0b94f',
   desc:"Paul de Lagarde's critical edition of Targum Jonathan, a foundational modern scholarly edition."},
-{id:'05i_Sperber_Targum_1959',sigil:'05i',name:"05i Sperber Targum Edition",date:1959,dateLbl:"1959 CE",tradition:"Printed Editions",place:"Leiden",lat:52.1601,lng:4.497,color:'#3f8ed0',
+{id:'05i_Sperber_Targum_1959',sigil:'05i',name:"05i Sperber Targum Edition",date:1959,dateLbl:"1959 CE",tradition:"Printed Editions",place:"Leiden",lat:52.1601,lng:4.497,color:'#e0b94f',
   desc:"Alexander Sperber's critical edition of the Aramaic Targumim, still a standard scholarly reference."},
-{id:'05j_Ginsburg_1894',sigil:'05j',name:"05j Ginsburg Edition",date:1894,dateLbl:"1894 CE",tradition:"Printed Editions",place:"London",lat:51.5074,lng:-0.1278,color:'#3f8ed0',
+{id:'05j_Ginsburg_1894',sigil:'05j',name:"05j Ginsburg Edition",date:1894,dateLbl:"1894 CE",tradition:"Printed Editions",place:"London",lat:51.5074,lng:-0.1278,color:'#e0b94f',
   desc:"Christian D. Ginsburg's massoretico-critical edition of the Hebrew Bible."},
-{id:'05k_BHS_1977',sigil:'05k',name:"05k Biblia Hebraica Stuttgartensia (BHS)",date:1977,dateLbl:"1977 CE",tradition:"Printed Editions",place:"Stuttgart",lat:48.7758,lng:9.1829,color:'#3f8ed0',
+{id:'05k_BHS_1977',sigil:'05k',name:"05k Biblia Hebraica Stuttgartensia (BHS)",date:1977,dateLbl:"1977 CE",tradition:"Printed Editions",place:"Stuttgart",lat:48.7758,lng:9.1829,color:'#e0b94f',
   desc:"The standard modern critical edition, based directly on the Leningrad Codex."},
-{id:'05l_BHQ_Quinta',sigil:'05l',name:"05l Biblia Hebraica Quinta (BHQ)",date:2004,dateLbl:"2004 CE - ongoing",tradition:"Printed Editions",place:"Stuttgart",lat:48.7758,lng:9.1829,color:'#3f8ed0',
+{id:'05l_BHQ_Quinta',sigil:'05l',name:"05l Biblia Hebraica Quinta (BHQ)",date:2004,dateLbl:"2004 CE - ongoing",tradition:"Printed Editions",place:"Stuttgart",lat:48.7758,lng:9.1829,color:'#e0b94f',
   desc:"The current in-progress critical edition superseding BHS, with a fuller textual apparatus."},
 ];
 const state={search:'',yrFrom:-2400,yrTo:2010,trad:new Set()};
@@ -264,7 +264,7 @@ function initMap(){
     const n=seen[key]-1;
     const jLat=m.lat+(n?Math.sin(n*2.4)*0.18:0);
     const jLng=m.lng+(n?Math.cos(n*2.4)*0.18:0);
-    const color=m.color||TRAD_COLORS[m.tradition]||'#8a6a20';
+    const color=m.color||TRAD_COLORS[m.tradition]||'#7a4f12';
     const icon=L.divIcon({className:'',html:`<div class="pin-dot" style="background:${color}"></div>`,iconSize:[16,16],iconAnchor:[8,14]});
     const mk=L.marker([jLat,jLng],{icon}).addTo(map);
     mk.bindPopup(`<div class="pop-sigil">${m.sigil}</div><div class="pop-title">${m.name}</div><div class="pop-meta">📅 ${m.dateLbl} · 📍 ${m.place}</div><div style="font-size:13.5px;color:#3a2a10;margin-bottom:6px">${m.desc}</div>${m.cite?`<div style="font-size:13px;color:#6b5a30;margin-bottom:6px"><i>${m.cite}</i></div>`:''}${m.link?`<a class="pop-link" href="${m.link}" target="_blank" rel="noopener">Open source →</a>`:`<a class="pop-link" href="archives.html">Open in Archives →</a>`}`);
@@ -278,7 +278,7 @@ function buildChips(){
     `<span class="tb-chip" data-t="${t.replace(/"/g,'&quot;')}" onclick="toggleTrad(this)">${t}</span>`
   ).join('');
   document.getElementById('legendBody').innerHTML=trads.map(t=>
-    `<div class="legend-row"><span class="legend-sw" style="background:${TRAD_COLORS[t]||'#8a6a20'}"></span>${t}</div>`
+    `<div class="legend-row"><span class="legend-sw" style="background:${TRAD_COLORS[t]||'#7a4f12'}"></span>${t}</div>`
   ).join('');
 }
 function toggleTrad(el){

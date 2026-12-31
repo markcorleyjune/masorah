@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Transcriber (HTR / OCR Workbench)</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<title>Masorah — Transcriber (HTR / OCR Workbench)</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg?v=4"><link rel="alternate icon" href="assets/masorah-mem.ico?v=4" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png?v=4">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@300;400;700&display=swap" rel="stylesheet">
 <!-- Real in-browser OCR (Tesseract.js) + TIFF decoder (UTIF). Loaded over the internet on first use. -->
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"></script>
 <script src="assets/lib/openseadragon.min.js"></script>
 <style>
-:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#c07000;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#2e7d32;--warn:#e65100;--err:#b71c1c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--z-main:#c9a227;--z-parva:#3a9d6e;--z-magna:#3f8ed0;--z-cant:#e08a1e;--z-targ:#9a6cc4;--z-marg:#d05a3a;--z-scribal:#c0394b;--z-bright:#e8c020}
+:root{--gold:#B8860B;--gold-lt:#d4a020;--gold-dk:#8a6a20;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--gold-glow:#f7e7a0;--cream:#ffffff;--paper:#ffffff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--ink4:#a8956a;--amber:#E8A020;--amber-dk:#a07818;--bdr:#e8d8a0;--bdr2:#d8c890;--bdr3:#bfa860;--ok:#8a6410;--warn:#b8860b;--err:#2b1f0c;--r:6px;--r2:10px;--r3:14px;--shadow-sm:0 1px 3px rgba(120,90,20,.10);--shadow:0 4px 14px rgba(120,90,20,.14);--shadow-lg:0 12px 36px rgba(120,90,20,.22);--z-main:#c9a227;--z-parva:#7a4f12;--z-magna:#3f3a32;--z-cant:#e0b94f;--z-targ:#8c877c;--z-marg:#5f4a1e;--z-scribal:#1f170a;--z-bright:#e8c020}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:15.5px}
@@ -26,7 +26,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk);box-shadow:var(--shadow-sm)}
 .status-cluster{display:flex;align-items:center;gap:9px;flex-shrink:0}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:18px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600;border:1px solid var(--bdr);background:var(--paper)}
-.pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
+.pill.live{background:#f3ead0;border-color:#8a6410;color:#6f4d0c}.pill.warn{background:#fff3e0;border-color:#b8860b;color:#5a4318}
 .pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .user{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
@@ -58,7 +58,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .ai-model.sel{background:var(--gold-pale);outline:1px solid var(--gold)}
 .ai-model .mi{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14.5px;flex-shrink:0}
 .ai-model .mt{font-weight:600;font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
-.ai-model .mt .badge{font-size:13px;background:#6a3fd0;color:#fff;padding:1px 5px;border-radius:8px;font-family:'JetBrains Mono',monospace}
+.ai-model .mt .badge{font-size:13px;background:#5a4318;color:#fff;padding:1px 5px;border-radius:8px;font-family:'JetBrains Mono',monospace}
 .ai-model .ms{font-size:13px;color:var(--ink3);margin-top:2px}
 .ai-model .lang{font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--ink4);margin-top:3px}
 
@@ -84,8 +84,8 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 #zonePolySvg polygon.zone-scribal{stroke:var(--z-scribal);fill:var(--z-scribal)}
 #zonePolySvg polygon.zone-bright{stroke:var(--z-bright);fill:var(--z-bright)}
 #zonePolySvg polygon.sel{stroke:#fff;stroke-width:3}
-.box.line{border-color:#36c06a;background:rgba(54,192,106,.07)}
-.box.word{border-color:rgba(63,142,208,.85);background:rgba(63,142,208,.06)}
+.box.line{border-color:#d4a72c;background:rgba(212,167,44,.07)}
+.box.word{border-color:rgba(138,100,16,.85);background:rgba(138,100,16,.06)}
 .box.region{border-color:var(--gold-lt);background:rgba(184,134,11,.08);border-style:dashed}
 .box.sel{border-color:#fff;box-shadow:0 0 0 1.5px var(--gold),0 0 10px rgba(255,255,255,.5)}
 .box.zone-main{border-color:var(--z-main)}.box.zone-parva{border-color:var(--z-parva)}.box.zone-magna{border-color:var(--z-magna)}
@@ -99,12 +99,12 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .es-btn{background:var(--gold);color:#fff;border:none;padding:9px 16px;border-radius:var(--r);font-family:inherit;font-size:14.5px;cursor:pointer;font-weight:600}
 .es-btn.ghost{background:rgba(255,255,255,.08);border:1px solid #6a5a30;color:#e8d8a0}
 #scanFx{position:absolute;inset:0;pointer-events:none;display:none;z-index:30}#scanFx.on{display:block}
-.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#36c06a,#7fffb0,#36c06a,transparent);box-shadow:0 0 16px 5px rgba(54,192,106,.6);animation:scan 1.7s linear infinite}
+.scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#d4a72c,#f6dd94,#d4a72c,transparent);box-shadow:0 0 16px 5px rgba(212,167,44,.6);animation:scan 1.7s linear infinite}
 @keyframes scan{0%{top:0}100%{top:100%}}
-.scan-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(54,192,106,.08) 28px,rgba(54,192,106,.08) 29px)}
-.scan-badge{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(20,28,20,.9);border:1px solid #36c06a;color:#9affc0;font-family:'JetBrains Mono',monospace;font-size:13.5px;padding:7px 14px;border-radius:18px;display:flex;align-items:center;gap:9px}
+.scan-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(212,167,44,.08) 28px,rgba(212,167,44,.08) 29px)}
+.scan-badge{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(28,24,16,.9);border:1px solid #d4a72c;color:#f6dd94;font-family:'JetBrains Mono',monospace;font-size:13.5px;padding:7px 14px;border-radius:18px;display:flex;align-items:center;gap:9px}
 .scan-prog{width:120px;height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
-.scan-prog i{display:block;height:100%;width:0;background:#36c06a;transition:width .2s}
+.scan-prog i{display:block;height:100%;width:0;background:#d4a72c;transition:width .2s}
 .viewer-bottom{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;z-index:20}
 .vb-btn{width:30px;height:30px;border-radius:var(--r);border:1px solid var(--bdr);background:rgba(253,250,242,.92);color:var(--ink2);cursor:pointer;font-size:15.5px}
 .vb-btn:hover{background:#fff;color:var(--gold-dk)}
@@ -733,7 +733,7 @@ function renderLines(){
     <div class="tline" data-i="${i}">
       <div class="tline-n">${i+1}</div>
       <div class="tline-txt" contenteditable="true" dir="rtl" lang="he" data-ph="line ${i+1}…" onfocus="seeLine(${i})" oninput="editLine(${i},this.textContent)">${l.text||''}</div>
-      <div class="tline-conf">${l.n!=null?`<button title="This line is right as it stands" aria-pressed="${!!l.ok}" style="border:1px solid var(--bdr);border-radius:5px;padding:1px 6px;cursor:pointer;background:${l.ok?'#d9efdc':'#fff'}" onclick="okLine(${i})">✓</button>`:l.conf!=null?Math.round(l.conf)+'%':''}</div>
+      <div class="tline-conf">${l.n!=null?`<button title="This line is right as it stands" aria-pressed="${!!l.ok}" style="border:1px solid var(--bdr);border-radius:5px;padding:1px 6px;cursor:pointer;background:${l.ok?'#f1e6c6':'#fff'}" onclick="okLine(${i})">✓</button>`:l.conf!=null?Math.round(l.conf)+'%':''}</div>
     </div>`).join('')||'<div style="color:var(--ink4);font-size:13.5px;text-align:center;padding:20px">Run OCR/HTR or draw lines to populate the transcription.</div>';
 }
 function okLine(i){const l=state.lines[i];l.ok=!l.ok;bump();renderLines();}
