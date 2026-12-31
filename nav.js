@@ -17,7 +17,7 @@
     ["Juri", "g:juri", [
       ["Agents", ""], ["Juri and Hina", "g:juri"], ["Control", "g:control"], ["Skills", "g:skills"], ["Limits of ML", "g:deep"],
       ["Operate", ""], ["Dashboard", "g:gateway/dash"], ["Approvals", "g:gateway/calls"], ["Keys and routes", "g:gateway/keys"], ["Pipeline", "s:pipeline.html"],
-      ["Govern", ""], ["Registry and policies", "g:registry"], ["Costs", "g:cost"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"],
+      ["Govern", ""], ["Registry and policies", "g:registry"], ["Costs", "g:cost"], ["Access and visits", "g:access"], ["Governance", "g:gov"], ["Architecture", "s:architecture.html"],
       ["Publish", ""], ["Write and typeset", "s:publish.html"], ["Results", "s:output.html"], ["Findings of Hina", "g:hina"], ["masorah.io", "g:publish"]], "admin"]
   ];
   // Everything under Juri is for the administrator: on the page of the Gateway, which this computer gives only to its owner, and on the site for a user of level 4. The agents have their own token.
@@ -26,13 +26,13 @@
   window.MasorahJuri = ["architecture.html", "chat.html", "pipeline.html", "pipeline-classic.html", "publish.html", "output.html"];
   if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g"; })]; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
   if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x === "|" || x[1].charAt(0) !== "g" || x[2]; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g" && y[1] !== "s:intf.html" && y[1] !== "s:deut32.html"; }).filter(function (y, i, a) { return y[1] || a[i + 1] && a[i + 1][1]; })]; });
-  // The level this visitor or user is in, with the name, at the right end of the banner. Only the current one is shown.
+  // The level this visitor or user is in, with the name, at the far right of the banner, with Sign in or Sign out. Only the current one is shown.
   function user() { try { return JSON.parse(sessionStorage.getItem("masorah_user") || "null"); } catch (e) { return null; } }
   function levels(banner) {
     var row = banner && banner.querySelector(".banner-row"); if (!row || row.querySelector(".mlev")) return; var u = user(), gate = location.port === "8080", have = gate || u && +u.level >= 4 ? 3 : u ? 2 : 1;
     var d = document.createElement("div"), w = document.createElement("span"), b = document.createElement("b"); d.className = "mlev"; d.setAttribute("aria-label", "Your access"); b.innerHTML = "Level " + have + "<i> " + ["Public", "Workbench", "Juri"][have - 1] + "</i>"; d.appendChild(b); d.appendChild(w);
     if (gate) w.textContent = "Mark Corley"; else if (u) { w.textContent = u.name || u.username; var o = document.createElement("button"); o.type = "button"; o.textContent = "Sign out"; o.onclick = function () { ["masorah_user", "masorah_token"].forEach(function (k) { sessionStorage.removeItem(k); }); ["masorah_session", "masorah_session_ts"].forEach(function (k) { localStorage.removeItem(k); }); location.href = S + "index.html"; }; w.appendChild(o); } else w.innerHTML = '<a href="' + S + 'login.html">Sign in</a>';
-    row.insertBefore(d, row.querySelector(".status-cluster"));
+    row.appendChild(d);
   }
   // The logo: Masorah above the Hebrew word, drawn to exactly the same width. The ink itself is measured, not the boxes of the letters.
   function logo(banner) {
@@ -43,9 +43,20 @@
     function same() { var h = parseFloat(getComputedStyle(g).fontSize), a = ink(g, h * 20), b = ink(t, 400); if (!(a.w > 0 && b.w > 0)) return; var z = 400 * a.w / 20 / b.w; t.style.fontSize = z.toFixed(3) + "px"; t.style.marginLeft = (a.l / 20 - b.l * z / 400).toFixed(2) + "px"; }
     same(); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("600 26px 'EB Garamond'", "Masorah"), document.fonts.load("400 38px 'Frank Ruhl Libre'", g.textContent)]).then(same, same); setTimeout(same, 1500);
   }
+  // The foot of every page: the mark, masorah.io and the version. 1 is the standard, then the year, then the count within the year. A new year begins again at 1.
+  var VERSION = { standard: 1, year: 26, count: 42 };
+  function version(v) { var y = +new Date(Date.now() + 324e5).toISOString().slice(2, 4); return v.standard + "." + (y > v.year ? y + ".1" : v.year + "." + v.count); }
+  function foot() {
+    if (document.querySelector(".mfoot") || /[?&]pane=/.test(location.search)) return; var f = document.createElement("footer"); f.className = "mfoot";
+    f.innerHTML = '<a href="' + S + 'index.html"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#fdf6e3"/><path transform="translate(9.68 56.50) scale(0.08208 -0.08208)" fill="#7a5c14" d="M118 283 147 340Q150 346 150 351Q150 363 137 364L92 370Q65 374 50 395Q35 416 35 454Q35 495 47 530Q59 564 74 597H93V584Q93 568 100 561Q106 554 118 552L171 544Q202 539 213 518Q224 496 224 457Q224 426 220 410L221 409Q293 445 311 562H322Q339 562 370 545Q402 528 424 508Q468 469 488 404Q509 340 509 269Q509 218 501 152Q493 87 480 0H207L237 184H464Q468 208 468 232Q468 295 434 338Q399 380 330 380Q278 380 246 358Q214 336 189 308Q150 265 133 188Q116 111 116 0H73Q73 107 84 172Q94 236 118 283Z"/></svg>masorah.io</a><span>Version <b></b></span>';
+    var b = f.querySelector("b"); b.textContent = version(VERSION); document.body.appendChild(f);
+    fetch(S + "assets/version.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { if (v && v.year) b.textContent = version(v); }).catch(function () {});
+  }
+  window.MasorahFoot = foot;
   function url(a) { return a.charAt(0) === "g" ? G + a.slice(2) : S + a.slice(2); }
   var css = '.mnav{display:flex;flex:1 1 0;min-width:0;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.mnav::-webkit-scrollbar{display:none}' +
     '.mlev{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:14px;border-left:1px solid #e2d3a6;font:500 15.5px/1.2 "EB Garamond",Georgia,serif;color:#3a2a10;white-space:nowrap}.mlev b{font:600 12px/1.2 Cinzel,serif;letter-spacing:.04em;color:#7a5c14}.mlev b i{font-style:normal}.mlev a{color:#fff;background:#7a5c14;border-radius:13px;padding:2px 13px;text-decoration:none;font-weight:600}.mlev button{margin-left:9px;border:0;background:none;color:#7a5c14;text-decoration:underline;font:inherit;padding:0;cursor:pointer}@media(max-width:560px){.mlev b i{display:none}.mlev{padding-left:8px}.mlev button{margin-left:6px}}@media print{.mlev{display:none}}' +
+    '.mfoot{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px 18px;border-top:1px solid #e2d3a6;background:#fdfaf2;color:#6a5a30;font:500 15.5px/1.3 "EB Garamond",Georgia,serif}.mfoot a{display:inline-flex;align-items:center;gap:8px;color:#7a5c14;font-weight:600;text-decoration:none}.mfoot a:hover{text-decoration:underline}.mfoot b{font-weight:600}' +
     '.mnav a,.mnav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px var(--np,12px) 9px;font:500 var(--nf,17.5px)/1.3 "EB Garamond",Georgia,serif;color:#3a2a10;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:7px 7px 0 0}' +
     '.mnav a:hover,.mnav button:hover,.mnav [aria-expanded=true]{background:#fff8e8;color:#7a5c14}.mnav .on{color:#7a5c14;border-bottom-color:#B8860B;font-weight:700}' +
     '.mnav .ch::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}' +
@@ -71,7 +82,7 @@
       if (focus && e.matches(":focus-visible")) menu.querySelector("a").focus();
     }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); }); document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target) && !bar.contains(e.target)) shut(); }); bar.addEventListener("scroll", shut); addEventListener("scroll", shut, { passive: true });
-    host.replaceWith(bar); var cur = "";
+    host.replaceWith(bar); foot(); var cur = "";
     function mark(a) {
       cur = a || ""; var top = cur.split("/")[0], own = ITEMS.findIndex(function (x) { return x !== "|" && !x[2] && x[1] === cur; });
       bar.querySelectorAll("[data-i]").forEach(function (e) { var x = ITEMS[+e.dataset.i], on = own >= 0 ? +e.dataset.i === own : x[1] === cur || x[1] === top || (x[2] || []).some(function (y) { return y[1] === cur; }); e.classList.toggle("on", on); if (on && !x[2]) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = e.offsetLeft - bar.clientWidth / 2 + e.offsetWidth / 2; });

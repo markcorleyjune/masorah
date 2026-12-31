@@ -1,228 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masorah — Sign In</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Frank+Ruhl+Libre:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masorah — Sign In</title><link rel="icon" type="image/svg+xml" href="assets/masorah-mem.svg"><link rel="alternate icon" href="assets/masorah-mem.ico" sizes="any"><link rel="apple-touch-icon" href="assets/masorah-mem.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'EB Garamond',serif;min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(rgba(40,28,10,.62),rgba(40,28,10,.68)),url('assets/sassoon1053_dan4_bg.jpg') center/cover no-repeat,radial-gradient(ellipse at 55% 40%,#FBF5E0 0%,#F5EBCC 45%,#EBE0B8 100%);}
+:root{--gold:#B8860B;--gold-dk:#7a5c14;--gold-bg:#fdfaf2;--gold-pale:#fff8e8;--paper:#fff;--ink:#1a1208;--ink2:#3a2a10;--ink3:#6a5a30;--bdr:#e2d3a6;--err:#a3231c;--ok:#1b5e20;--r:7px;--r2:10px;--head:92px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-padding-top:calc(var(--head) + 70px)}
+body{font:1.03rem/1.55 'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);min-height:100vh}
+.banner{background:linear-gradient(180deg,var(--paper),var(--gold-bg));border-bottom:3px double var(--gold);padding:0 24px;box-shadow:0 4px 14px rgba(120,90,20,.1);position:sticky;top:0;z-index:100}
+.banner-row{display:flex;align-items:center;gap:16px;min-height:66px;max-width:1700px;margin:0 auto;flex-wrap:wrap;padding:7px 0}
+.brand{display:flex;align-items:center;gap:12px;padding-right:16px;border-right:1px solid var(--bdr);cursor:pointer}.brand-glyph{font:34px/1 'Frank Ruhl Libre',serif;color:var(--gold)}.brand h1{font:700 19px/1.1 'Cinzel',serif;letter-spacing:.06em}
+.nav{display:flex;flex:1}.nav a{padding:5px 9px;font-size:15px;color:var(--ink2);text-decoration:none;border-radius:var(--r);white-space:nowrap}.nav a:hover{background:var(--gold-pale);color:var(--gold-dk)}.nav a.active{color:var(--gold-dk);font-weight:700;background:var(--gold-pale)}.nav-ico{color:var(--gold)}
+.status-cluster{display:flex;align-items:center;gap:9px}.pill{padding:4px 11px;border-radius:20px;font:500 12px 'JetBrains Mono',monospace;border:1px solid var(--bdr);white-space:nowrap}.pill.live{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.pill.warn{background:#fff3e0;border-color:#e65100;color:#a5380a}
+.bar{position:sticky;top:var(--head);z-index:90;background:var(--paper);border-bottom:1px solid var(--bdr);padding:9px 24px}.bar>div{max-width:1700px;margin:0 auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+main{max-width:1700px;margin:0 auto;padding:16px 24px 60px}
+h2{font:600 1.25rem 'Cinzel',serif;color:var(--ink)}h3{font:600 .95rem 'Cinzel',serif;color:var(--gold-dk);margin:16px 0 5px}p{margin-bottom:8px}a{color:var(--gold-dk)}
+.muted{color:var(--ink3);font-size:.94rem}.err{color:var(--err)}
+.b{padding:6px 13px;border:1px solid var(--gold);border-radius:var(--r);background:var(--paper);color:var(--gold-dk);font:600 13px 'Cinzel',serif;cursor:pointer;text-decoration:none;white-space:nowrap}.b:hover{background:var(--gold-pale)}.b.p{background:var(--gold-dk);color:#fff}.b:disabled{opacity:.45;cursor:default}.b[aria-pressed=true]{background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold)}
+select,input[type=text],input[type=search]{padding:6px 10px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;background:var(--paper);color:inherit;max-width:100%}
+label{white-space:nowrap}:focus-visible{outline:2px solid #1f5fa8;outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 17px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,90,20,.08);min-width:0}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+.tag{display:inline-block;font:500 11.5px/1 'JetBrains Mono',monospace;border-radius:20px;padding:5px 9px;border:1px solid var(--bdr);background:var(--gold-pale);color:var(--ink2);white-space:nowrap}.tag.ok{background:#e8f5e9;border-color:#2e7d32;color:var(--ok)}.tag.no{background:#fff3e0;border-color:#e65100;color:#a5380a}
+table{width:100%;border-collapse:collapse}th{text-align:left;font:600 12px 'Cinzel',serif;color:var(--gold-dk);border-bottom:2px solid var(--gold)}th,td{padding:6px 10px 6px 0;vertical-align:top}td{border-bottom:1px solid #f0e7cc}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e9e2cd}.k-same{background:#4f8f5b!important}.k-spelling{background:#d8a21b!important}.k-letters{background:#b3261e!important}.k-slip{background:#b9b0a0!important}.k-division{background:#8fa9c9!important}
+.key{display:flex;gap:13px;flex-wrap:wrap;font-size:.93rem;color:var(--ink2)}.key .dot{margin-right:5px}
+dialog{border:1px solid var(--gold);border-radius:var(--r2);padding:0;width:min(860px,94vw);max-height:86vh;color:var(--ink);background:var(--paper);margin:auto}dialog::backdrop{background:rgba(26,18,8,.45)}.dh{position:sticky;top:0;background:var(--gold-bg);border-bottom:1px solid var(--bdr);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.db{padding:14px 18px 20px}
+@media(max-width:760px){.banner,.bar{position:static}main{padding:12px 14px 50px}.bar,.banner{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:no-preference){.b,.nav a{transition:background .14s}}
+p .b{margin:2px 0}p>a.b,p>button.b{display:inline-block}
 
-/* PARCHMENT TEXTURE GRID */
-body::after{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(184,134,11,.04) 29px,rgba(184,134,11,.04) 30px),repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(184,134,11,.04) 29px,rgba(184,134,11,.04) 30px);pointer-events:none;z-index:0;}
-
-/* MULTIPLE GOLDEN MEMS — varied positions, sizes, opacities */
-.bg-mem{position:fixed;font-family:'Frank Ruhl Libre',serif;font-weight:700;color:#B8860B;pointer-events:none;user-select:none;z-index:1;line-height:1;}
-#m1{font-size:520px;opacity:.055;top:50%;left:50%;transform:translate(-50%,-50%);}
-#m2{font-size:180px;opacity:.08;top:4%;left:3%;transform:rotate(-15deg);}
-#m3{font-size:140px;opacity:.06;top:5%;right:4%;transform:rotate(12deg);}
-#m4{font-size:110px;opacity:.07;bottom:5%;left:5%;transform:rotate(8deg);}
-#m5{font-size:130px;opacity:.06;bottom:4%;right:5%;transform:rotate(-10deg);}
-#m6{font-size:90px;opacity:.05;top:40%;left:1%;transform:rotate(-20deg);}
-#m7{font-size:80px;opacity:.05;top:45%;right:1%;transform:rotate(18deg);}
-#m8{font-size:65px;opacity:.06;top:18%;left:30%;transform:rotate(-8deg);}
-#m9{font-size:70px;opacity:.05;bottom:18%;right:28%;transform:rotate(6deg);}
-
-/* CARD */
-.card{position:relative;z-index:10;background:rgba(255,253,248,.97);border:1px solid rgba(184,134,11,.35);border-radius:14px;padding:38px 42px;width:420px;box-shadow:0 18px 56px rgba(100,70,10,.18),0 2px 8px rgba(184,134,11,.12);backdrop-filter:blur(3px);}
-
-/* LOGO */
-.logo{text-align:center;margin-bottom:26px;}
-.logo-mem{font-family:'Frank Ruhl Libre',serif;font-size:60px;font-weight:700;color:#B8860B;line-height:1;display:block;text-shadow:0 2px 14px rgba(184,134,11,.25);}
-.logo h1{font-size:19px;font-weight:700;color:#1a1208;margin-top:8px;}
-.logo p{font-size:11px;color:#6a5a30;margin-top:3px;}
-
-/* TABS */
-.tabs{display:flex;gap:5px;margin-bottom:22px;}
-.tab-btn{flex:1;padding:7px 10px;background:#F5EBCC;border:1px solid rgba(184,134,11,.25);border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#7A5800;transition:.15s;}
-.tab-btn:hover{background:#EDD88A;border-color:#B8860B;}
-.tab-btn.active{background:#B8860B;color:#fff;border-color:#B8860B;box-shadow:0 2px 8px rgba(184,134,11,.3);}
-
-/* FORM */
-.form-sec{display:none;}
-.form-sec.active{display:block;}
-.field{margin-bottom:15px;}
-.field label{display:block;font-size:10px;font-weight:700;color:#7A5800;text-transform:uppercase;margin-bottom:4px;letter-spacing:.06em;}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid rgba(184,134,11,.3);border-radius:10px;font-family:inherit;font-size:13px;background:#FEFCF8;color:#1a1208;transition:.15s;}
-.field input:focus,.field select:focus{border-color:#B8860B;outline:none;box-shadow:0 0 0 3px rgba(184,134,11,.12);background:#fff;}
-.field textarea{resize:vertical;min-height:65px;}
-
-/* BUTTONS */
-.btn-primary{width:100%;padding:12px;background:#B8860B;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;box-shadow:0 3px 10px rgba(184,134,11,.3);letter-spacing:.02em;}
-.btn-primary:hover{background:#D4A017;box-shadow:0 4px 16px rgba(184,134,11,.4);}
-.btn-primary:active{background:#9A6E08;transform:translateY(1px);}
-
-/* TIER INFO */
-.tiers{margin-top:16px;padding-top:13px;border-top:1px solid rgba(184,134,11,.15);}
-.tier-row{display:flex;align-items:center;gap:10px;margin-bottom:5px;color:#5A4A28;font-size:11.5px;}
-.lv{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;}
-.lv1{background:#D4F0D8;color:#1A5C24;} .lv2{background:#D0E8F8;color:#1A4070;}
-.tier-row b{color:#3a2a10}.tier-row a{color:#7a5c14}
-.lv3{background:#EAD8F8;color:#4A1870;} .lv4{background:#FDE8D0;color:#7A2800;}
-
-/* MSGS */
-.msg{padding:9px 12px;border-radius:6px;margin-bottom:12px;display:none;font-size:12px;line-height:1.5;}
-.msg.err{background:rgba(183,28,28,.07);border:1px solid #EF9A9A;color:#B71C1C;}
-.msg.ok{background:rgba(46,125,50,.07);border:1px solid #A5D6A7;color:#2E7D32;}
-
-/* FOOTER */
-.footer{margin-top:14px;text-align:center;font-size:10.5px;color:#9A8A60;display:flex;gap:10px;justify-content:center;align-items:center;}
-.footer a{color:#B8860B;cursor:pointer;text-decoration:none;font-weight:600;}
-.footer a:hover{text-decoration:underline;}
-</style>
-</head>
-<body>
-
-<!-- MULTIPLE HEBREW MEM WATERMARKS -->
-<div class="bg-mem" id="m1">מ</div>
-<div class="bg-mem" id="m2">מ</div>
-<div class="bg-mem" id="m3">מ</div>
-<div class="bg-mem" id="m4">מ</div>
-<div class="bg-mem" id="m5">מ</div>
-<div class="bg-mem" id="m6">מ</div>
-<div class="bg-mem" id="m7">מ</div>
-<div class="bg-mem" id="m8">מ</div>
-<div class="bg-mem" id="m9">מ</div>
-
-<div class="card">
-  <div class="logo">
-    <span class="logo-mem">מ</span>
-    <h1>Masorah</h1>
-    <p>Seven tiers of witnesses, 01 to 07. Base text: 05c Mikraot Gedolot</p>
-  </div>
-
-  <div class="tabs" id="loginTabs">
-    <button class="tab-btn active" onclick="showTab('login',this)">Sign In</button>
-    <button class="tab-btn" onclick="showTab('request',this)">Request Access</button>
-  </div>
-
-  <!-- SIGN IN -->
-  <div class="form-sec active" id="tab-login">
-    <div class="msg err" id="loginErr"></div>
-    <div class="msg ok"  id="loginOk"></div>
-    <div class="field"><label>Username</label><input type="text" id="username" autocomplete="username" spellcheck="false"></div>
-    <div class="field"><label>Password</label><input type="password" id="password" autocomplete="current-password"></div>
-    <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign in</button>
-    <div class="tiers" aria-label="The three levels">
-      <div class="tier-row"><span class="lv lv1">1</span><span><b>Public.</b> Open to everybody, without an account: Manuscripts, Scriptorium, Reader, Map, Glyphs. <a href="index.html">Go in</a></span></div>
-      <div class="tier-row"><span class="lv lv2">2</span><span><b>Workbench.</b> For scholars with an account: read, check, align, compare, explain.</span></div>
-      <div class="tier-row"><span class="lv lv4">3</span><span><b>Juri.</b> For the administrator only: agents, switches, limits, publishing.</span></div>
-    </div>
-  </div>
-
-  <!-- REQUEST ACCESS -->
-  <div class="form-sec" id="tab-request">
-    <div class="msg err" id="reqErr"></div>
-    <div class="msg ok"  id="reqOk"></div>
-    <div class="field"><label>Full Name</label><input type="text" id="regName" placeholder="Dr. Jane Smith"></div>
-    <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="researcher@university.edu"></div>
-    <div class="field"><label>Institution</label><input type="text" id="regInst" placeholder="University / Research Institute"></div>
-    <div class="field"><label>Requested Level</label>
-      <select id="regLevel"><option value="2">Level 2, Workbench</option></select>
-    </div>
-    <div class="field"><label>Research Purpose</label><textarea id="regPurpose" placeholder="Describe your research focus and reason for access…"></textarea></div>
-    <button class="btn-primary" onclick="submitRequest()">Write the e-mail</button>
-    <p style="font-size:10px;color:#9A9A9E;margin-top:8px;text-align:center">Opens your e-mail program with the request to mark.corley@fau.de. Nothing is stored here.</p>
-  </div>
-
-  <div class="footer">
-    <a onclick="showHistory()">Login history</a>
-    <span>·</span>
-    <a href="workbench.html?demo=true">Look at the workbench without an account</a>
-  </div>
-</div>
-
+.loginp{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center;padding:34px 16px;background:linear-gradient(rgba(40,28,10,.6),rgba(40,28,10,.66)),url('assets/sassoon1053_dan4_bg.jpg') center/cover fixed}
+.lcard{background:#fffdf8;border:1px solid var(--bdr);border-radius:14px;padding:30px 36px 28px;width:min(460px,100%);box-shadow:0 18px 56px rgba(60,40,5,.35)}
+.lcard h1{font:600 1.5rem 'Cinzel',serif;margin:0 0 4px}.lcard>p{color:var(--ink3);margin-bottom:18px}
+.ltabs{display:flex;gap:6px;margin-bottom:18px}.ltabs button{flex:1;padding:9px 10px}
+.lcard label{display:block;margin-bottom:14px;color:var(--ink2);font-weight:600}.lcard input,.lcard textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #c9b98a;border-radius:var(--r);font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+.lcard .b.wide{display:block;width:100%;text-align:center;padding:12px;font-size:15px}.lsay{min-height:1.5em;margin:10px 0 0;color:var(--ink2)}
+.llev{border-top:1px solid var(--bdr);margin-top:16px;padding-top:14px}.llev p{margin:0 0 6px}
+</style></head><body>
+<header class="banner" id="banner"><div class="banner-row"><div class="brand"><div class="brand-glyph" lang="he">מָסוֹרָה</div><div class="brand-text"><h1>Masorah</h1></div></div><nav class="nav"></nav><div class="status-cluster"></div></div></header>
+<main class="loginp"><div class="lcard">
+<h1>Sign in</h1><p>Base text of the collation: Mikraot Gedolot (05c)</p>
+<div class="ltabs" role="tablist"><button class="b" role="tab" id="t-in" aria-selected="true" aria-pressed="true">Sign in</button><button class="b" role="tab" id="t-req" aria-selected="false" aria-pressed="false">Request access</button></div>
+<section id="s-in">
+ <form id="f-in"><label>User name<input id="username" autocomplete="username" spellcheck="false" autocapitalize="none"></label><label>Password<input type="password" id="password" autocomplete="current-password"></label><button class="b p wide">Sign in</button></form>
+ <div id="own" hidden><p style="margin:14px 0 8px;text-align:center;color:var(--ink3)">or</p><a class="b wide" id="ownb" href="http://127.0.0.1:8080/ui#signin">Sign in as administrator of this computer</a></div>
+ <div id="pub" hidden><p>Accounts are checked by the project computer. This public page never asks for a password.</p><a class="b p wide" id="pubb" href="http://localhost:8000/static/login.html">Sign in</a></div>
+ <p class="lsay" id="say" role="status"></p>
+</section>
+<section id="s-req" hidden><form id="f-req"><label>Full name<input id="regName" autocomplete="name" required></label><label>E-mail<input type="email" id="regEmail" autocomplete="email" required></label><label>Institution<input id="regInst" autocomplete="organization"></label><label>Your research<textarea id="regPurpose" rows="3" required></textarea></label><button class="b p wide">Write the e-mail</button></form><p class="lsay" id="say2" role="status">Opens your e-mail program with the request to mark.corley@fau.de. Nothing is stored here.</p></section>
+<div class="llev"><p><b>Level 1, public.</b> Open to everybody: Manuscripts, Scriptorium, Reader, Map, Glyphs. <a href="index.html">Go in</a></p><p><b>Level 2, Workbench.</b> For scholars with an account: read, check, align, compare, explain. <a href="workbench.html?demo=true">Have a look</a></p></div>
+</div></main>
 <script>
-// Real credentials live server-side only (see main_api.py / masorah_users.local.json).
-// This page never ships a password, real or demo, in its own source — the
-// only way to sign in is via the real /api/v1/auth/login API below.
-const UK='masorah_users', RK='masorah_requests';
-
-function getUsers(){try{return JSON.parse(localStorage.getItem(UK)||'[]');}catch{return [];}}
-function now(){return new Date().toISOString();}
-
-function showTab(id,btn){
-  document.querySelectorAll('.form-sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  if(btn) btn.classList.add('active');
-}
-
-function showMsg(id,cls,txt){
-  const el=document.getElementById(id);if(!el)return;
-  el.className='msg '+cls;el.textContent=txt;el.style.display='block';
-  setTimeout(()=>el.style.display='none',7000);
-}
-
-function goal(){let l=1;try{l=+JSON.parse(sessionStorage.getItem('masorah_user')).level;}catch(e){}const to=new URLSearchParams(location.search).get('to');return to==='3'&&l>=4&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8080/ui#juri':'workbench.html';}
-async function doLogin(){
-  const u=document.getElementById('username').value.trim();
-  const p=document.getElementById('password').value;
-  const btn=document.getElementById('loginBtn');
-  if(!u||!p){showMsg('loginErr','err','Please enter username and password.');return;}
-  btn.disabled=true;btn.textContent='Signing in…';
-
-  // Try the real API FIRST — this is the only path that returns a genuine
-  // JWT, which every authenticated agent endpoint (chat/RAG, HTR, pipeline,
-  // CBGM, forensics) requires. Previously this branch ran last and its
-  // returned access_token was discarded entirely, so agent calls always
-  // 401'd even when the engine was running and credentials were correct.
-  try{
-    const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),1200);
-    const r=await fetch('http://localhost:8000/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p}),signal:ctrl.signal});
-    clearTimeout(t);
-    if(r.ok){
-      const d=await r.json();
-      setSession(d.username,d.level,d.full_name||d.username,d.access_token);
-      window.location.href=goal();return;
-    }
-    if(r.status===401){
-      btn.disabled=false;btn.textContent='Sign in';
-      showMsg('loginErr','err','Invalid username or password.');return;
-    }
-  }catch(e){/* engine offline/unreachable — fall through to offline auth below */}
-
-  // Engine offline — fall back to any locally-registered users approved via
-  // the Request Access flow (stored only in this browser's own localStorage,
-  // never shipped in page source). No JWT is issued on this path, so
-  // authenticated agent features stay in demo/offline mode until
-  // Launch_Masorah.bat is running and login is retried.
-  const users=getUsers();
-  const found=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.pw===p);
-  if(found){setSession(found.username,found.level,found.name);window.location.href=goal();return;}
-
-  btn.disabled=false;btn.textContent='Sign in';
-  showMsg('loginErr','err','Invalid username or password, or the Masorah API is offline — start Masorah on the project computer and try again. ');
-}
-
-function setSession(username,level,name,token){
-  const data=JSON.stringify({username,level,name});
-  sessionStorage.setItem('masorah_user',data);
-  if(token){sessionStorage.setItem('masorah_token',token);}else{sessionStorage.removeItem('masorah_token');}
-  localStorage.setItem('masorah_session',data);
-  localStorage.setItem('masorah_session_ts',Date.now().toString());
-}
-
-function submitRequest(){
-  const name=document.getElementById('regName').value.trim();
-  const email=document.getElementById('regEmail').value.trim();
-  const purpose=document.getElementById('regPurpose').value.trim();
-  if(!name||!email||!purpose){showMsg('reqErr','err','Name, email, and purpose are required.');return;}
-  const t='Name: '+name+'\nE-mail: '+email+'\nInstitution: '+document.getElementById('regInst').value+'\nLevel: 2, Workbench\n\nPurpose:\n'+purpose;
-  location.href='mailto:mark.corley@fau.de?subject='+encodeURIComponent('Masorah: request for access')+'&body='+encodeURIComponent(t);
-  showMsg('reqOk','ok','Your e-mail program should be open now. Send the message from there.');return;
-  ['regName','regEmail','regInst','regPurpose'].forEach(id=>document.getElementById(id).value='');
-}
-
-function showHistory(){
-  const log=JSON.parse(localStorage.getItem('masorah_login_log')||'[]');
-  if(!log.length){alert('No login history yet.');return;}
-  alert('Recent logins:\n\n'+log.slice(0,15).map(e=>e.t.slice(0,19).replace('T',' ')+'  '+e.user).join('\n'));
-}
-
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
-document.getElementById('username').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('password').focus();});
+// No password, real or demo, stands in this page. The only check is done by the server on the project computer.
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = location.port === "8000" ? "" : "http://localhost:8000";
+  ["masorah_users", "masorah_requests", "masorah_login_log"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });      // an older page kept accounts in the browser
+  function tab(r) { $("s-in").hidden = r; $("s-req").hidden = !r; [["t-in", !r], ["t-req", r]].forEach(function (x) { $(x[0]).setAttribute("aria-selected", x[1]); $(x[0]).setAttribute("aria-pressed", x[1]); }); }
+  $("t-in").onclick = function () { tab(false); }; $("t-req").onclick = function () { tab(true); };
+  function in_(d) {
+    var u = JSON.stringify({ username: d.username, level: d.level, name: d.full_name || d.username }); sessionStorage.setItem("masorah_user", u); sessionStorage.setItem("masorah_token", d.access_token); localStorage.setItem("masorah_session", u); localStorage.setItem("masorah_session_ts", "" + Date.now());
+    var to = new URLSearchParams(location.search).get("to"); location.replace(to === "3" && d.level >= 4 ? "http://127.0.0.1:8080/ui#juri" : "workbench.html");
+  }
+  function ask(path, body) { return fetch(API + "/api/v1/auth/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.ok) return in_(d); $("say").textContent = r.status === 429 ? "Too many tries. Please wait a quarter of an hour." : path === "once" ? "This sign-in has run out. Please press the button once more." : "User name or password do not fit."; }); }).catch(function () { $("say").textContent = "The project computer does not answer. Open Masorah on its desktop and try again."; }); }
+  if (!LOCAL) { $("f-in").hidden = true; $("pub").hidden = false; $("pubb").href += location.search; }
+  else $("own").hidden = false;
+  $("f-in").onsubmit = function (e) { e.preventDefault(); var u = $("username").value.trim(), p = $("password").value; if (!u || !p) { $("say").textContent = "Please give your user name and password."; return; } $("say").textContent = "One moment"; ask("login", { username: u, password: p }); };
+  $("f-req").onsubmit = function (e) { e.preventDefault(); var t = "Name: " + $("regName").value + "\nE-mail: " + $("regEmail").value + "\nInstitution: " + $("regInst").value + "\nLevel: 2, Workbench\n\nResearch:\n" + $("regPurpose").value; location.href = "mailto:mark.corley@fau.de?subject=" + encodeURIComponent("Masorah: request for access") + "&body=" + encodeURIComponent(t); $("say2").textContent = "Your e-mail program should be open now. Send the message from there."; };
+  var once = /^#once=([\w-]{20,})$/.exec(location.hash); if (once && LOCAL) { history.replaceState(null, "", location.pathname + location.search); $("say").textContent = "One moment"; ask("once", { code: once[1] }); }
+})();
 </script>
-<script src="live-link.js"></script>
-</body>
-</html>
+<script src="shared-banner.js"></script></body></html>

@@ -1,5 +1,5 @@
 Masorah: seven witnesses of the Hebrew Bible, aligned word for word
-Made on 2026-12-31 07:52
+Made on 2026-12-31 09:19
 
 For each codex there are three files with the same columns:
   ..._variants.csv    every reading that differs from Mikraot Gedolot (05c) or from the standard text

@@ -19,46 +19,46 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 .brand{display:flex;align-items:center;gap:14px;padding-right:18px;border-right:1px solid var(--bdr)}
 .brand-glyph{font-family:'Frank Ruhl Libre',serif;font-size:42px;color:var(--gold);line-height:1;text-shadow:1px 1px 0 #fff,2px 2px 4px rgba(120,90,20,.2)}
 .brand-text h1{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.06em;line-height:1.1}
-.brand-text p{font-size:11px;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.brand-text p{font-size:13.5px;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .nav{display:flex;gap:1px;flex:1;overflow-x:auto}.nav::-webkit-scrollbar{height:0}
-.nav a{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;font-size:14px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:all .14s;border:1px solid transparent}
+.nav a{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;font-size:15.5px;color:var(--ink2);text-decoration:none;border-radius:var(--r);font-weight:500;white-space:nowrap;transition:all .14s;border:1px solid transparent}
 .nav a:hover{background:var(--gold-pale);color:var(--gold-dk);border-color:var(--bdr)}
 .nav a.active{background:var(--gold);color:#fff;border-color:var(--gold-dk);box-shadow:var(--shadow-sm)}
 .status-cluster{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:500;border:1px solid var(--bdr);background:var(--paper)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:13.5px;font-family:'JetBrains Mono',monospace;font-weight:500;border:1px solid var(--bdr);background:var(--paper)}
 .pill.live{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}.pill.warn{background:#fff3e0;border-color:#e65100;color:#bf360c}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .user{display:flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border:1px solid var(--bdr);border-radius:20px;background:var(--paper)}
-.user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:13px}
-.user-n{font-size:12px;color:var(--ink2)}
-.user-lvl{font-size:9px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
-.logout{background:none;border:none;font-size:11px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r)}
+.user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif;font-size:14.5px}
+.user-n{font-size:13.5px;color:var(--ink2)}
+.user-lvl{font-size:13px;background:var(--gold);color:#fff;padding:1px 5px;border-radius:9px;font-family:'JetBrains Mono',monospace}
+.logout{background:none;border:none;font-size:13.5px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r)}
 .logout:hover{color:var(--err)}
 
 .toolbar{display:flex;align-items:center;gap:7px 12px;min-height:52px;padding:7px 20px;background:var(--gold-bg);border-bottom:1px solid var(--bdr);flex-shrink:0;flex-wrap:wrap}
-.toolbar h2{font-family:'Cinzel',serif;font-size:14px;color:var(--ink2);white-space:nowrap}
-.tb-search{flex:0 0 220px;padding:6px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:12.5px;background:var(--paper)}
+.toolbar h2{font-family:'Cinzel',serif;font-size:15.5px;color:var(--ink2);white-space:nowrap}
+.tb-search{flex:0 0 220px;padding:6px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-family:inherit;font-size:14.5px;background:var(--paper)}
 .tb-search:focus{outline:none;border-color:var(--gold)}
 .tb-sep{width:1px;height:22px;background:var(--bdr)}
-.year-range{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3)}
+.year-range{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--ink3)}
 .year-range input[type=range]{width:150px;accent-color:var(--gold)}
-.tb-chip{font-size:11px;padding:4px 10px;border:1px solid var(--bdr);border-radius:14px;background:var(--paper);color:var(--ink2);cursor:pointer}
+.tb-chip{font-size:13.5px;padding:4px 10px;border:1px solid var(--bdr);border-radius:14px;background:var(--paper);color:var(--ink2);cursor:pointer}
 .tb-chip.sel{background:var(--gold);color:#fff;border-color:var(--gold-dk)}
-.tb-reset{margin-left:auto;font-size:11.5px;color:var(--gold-dk);background:none;border:none;text-decoration:underline;cursor:pointer;white-space:nowrap}
-.tb-count{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.tb-reset{margin-left:auto;font-size:13.5px;color:var(--gold-dk);background:none;border:none;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.tb-count{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--ink3);white-space:nowrap}
 .tb-count b{color:var(--gold-dk)}
 
 .mapwrap{flex:1;position:relative;min-height:0}
 #leafletMap{position:absolute;inset:0}
 .leaflet-popup-content{font-family:'EB Garamond',serif}
-.pop-sigil{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold-dk);font-weight:700}
-.pop-title{font-family:'Cinzel',serif;font-size:13.5px;color:var(--ink);margin:2px 0 4px}
-.pop-meta{font-size:11.5px;color:var(--ink3);margin-bottom:6px}
-.pop-link{font-size:11.5px;color:var(--gold-dk);text-decoration:none;font-weight:600}
+.pop-sigil{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold-dk);font-weight:700}
+.pop-title{font-family:'Cinzel',serif;font-size:14.5px;color:var(--ink);margin:2px 0 4px}
+.pop-meta{font-size:13.5px;color:var(--ink3);margin-bottom:6px}
+.pop-link{font-size:13.5px;color:var(--gold-dk);text-decoration:none;font-weight:600}
 
 .pin-dot{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.legend{position:absolute;bottom:16px;left:16px;background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:10px 14px;box-shadow:var(--shadow);font-size:11px;color:var(--ink2);z-index:500}
+.legend{position:absolute;bottom:16px;left:16px;background:var(--paper);border:1px solid var(--bdr);border-radius:var(--r2);padding:10px 14px;box-shadow:var(--shadow);font-size:13.5px;color:var(--ink2);z-index:500}
 .legend-row{display:flex;align-items:center;gap:6px;margin-top:4px}
 .legend-sw{width:11px;height:11px;border-radius:50%;flex-shrink:0}
 </style>
@@ -79,7 +79,6 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
     <div class="status-cluster">
       <!-- Map is open access - no session exists here, so no user/logout is shown.
            Full workbench (index.html and gated pages) requires requesting access first. -->
-      <a href="login.html" style="background:var(--gold);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:var(--r);white-space:nowrap">🔒 Request Access</a>
     </div>
   </div>
 </header>
@@ -104,7 +103,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(-
 <div class="mapwrap">
   <div id="leafletMap"></div>
   <div class="legend">
-    <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.06em">Tradition</div>
+    <div style="font-family:'Cinzel',serif;font-size:13.5px;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.06em">Tradition</div>
     <div id="legendBody"></div>
   </div>
 </div>
@@ -268,7 +267,7 @@ function initMap(){
     const color=m.color||TRAD_COLORS[m.tradition]||'#8a6a20';
     const icon=L.divIcon({className:'',html:`<div class="pin-dot" style="background:${color}"></div>`,iconSize:[16,16],iconAnchor:[8,14]});
     const mk=L.marker([jLat,jLng],{icon}).addTo(map);
-    mk.bindPopup(`<div class="pop-sigil">${m.sigil}</div><div class="pop-title">${m.name}</div><div class="pop-meta">📅 ${m.dateLbl} · 📍 ${m.place}</div><div style="font-size:11.5px;color:#3a2a10;margin-bottom:6px">${m.desc}</div>${m.cite?`<div style="font-size:10.5px;color:#6b5a30;margin-bottom:6px"><i>${m.cite}</i></div>`:''}${m.link?`<a class="pop-link" href="${m.link}" target="_blank" rel="noopener">Open source →</a>`:`<a class="pop-link" href="archives.html">Open in Archives →</a>`}`);
+    mk.bindPopup(`<div class="pop-sigil">${m.sigil}</div><div class="pop-title">${m.name}</div><div class="pop-meta">📅 ${m.dateLbl} · 📍 ${m.place}</div><div style="font-size:13.5px;color:#3a2a10;margin-bottom:6px">${m.desc}</div>${m.cite?`<div style="font-size:13px;color:#6b5a30;margin-bottom:6px"><i>${m.cite}</i></div>`:''}${m.link?`<a class="pop-link" href="${m.link}" target="_blank" rel="noopener">Open source →</a>`:`<a class="pop-link" href="archives.html">Open in Archives →</a>`}`);
     mk._rec=m;
     markers.push(mk);
   });
