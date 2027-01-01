@@ -1,5 +1,5 @@
 Masorah: seven witnesses of the Hebrew Bible, aligned word for word
-Made on 2026-12-31 11:19
+Made on 2027-01-01 04:01
 
 For each codex there are three files with the same columns:
   ..._variants.csv    every reading that differs from Mikraot Gedolot (05c) or from the standard text
@@ -12,7 +12,7 @@ Seven_side_by_side_variants.csv sets all seven beside each other at every word w
 03b_Leningrad: 299,591 of 305,507 words aligned, 27,080 readings that differ from Mikraot Gedolot (05c) or from the standard text
 03c_Sassoon_1053: 284,247 of 305,507 words aligned, 23,682 readings that differ from Mikraot Gedolot (05c) or from the standard text
 03m_London_Or_4445: 75,823 of 305,507 words aligned, 6,003 readings that differ from Mikraot Gedolot (05c) or from the standard text
-03n_Cairo_Prophets: 132,906 of 305,507 words aligned, 15,406 readings that differ from Mikraot Gedolot (05c) or from the standard text
+03n_Cairo_Prophets: 140,713 of 305,507 words aligned, 12,320 readings that differ from Mikraot Gedolot (05c) or from the standard text
 03s_Petersburg_Prophets_916: 71,575 of 305,507 words aligned, 4,618 readings that differ from Mikraot Gedolot (05c) or from the standard text
 
 How to read the files
