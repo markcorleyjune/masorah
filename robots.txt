@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Sitemap: http://masorah.io/sitemap.xml

@@ -130,7 +130,7 @@
   // Three levels. First: open to every visitor. Second: the workbench, in the order of the research. Third: the agents, for the administrator only.
   // An entry without an address is a heading inside a menu.
   var ITEMS = [
-    ["Start", "s:index.html"], ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Glyphs", "s:fonts.html"], ["About", "s:about.html", [["About", "s:about.html"], ["App", "s:app.html"]], "user"], "|",
+    ["Start", "s:index.html"], ["Manuscripts", "s:manuscripts.html"], ["Scriptorium", "s:scriptorium.html"], ["Reader", "s:reader.html"], ["Map", "s:map.html"], ["Glyphs", "s:fonts.html"], ["About", "s:about.html"], "|",
     ["Workbench", "s:workbench.html", [
       ["1 Read", ""], ["Overview", "s:workbench.html"], ["Archives", "s:archives.html"], ["Transcriber", "s:transcriber.html"], ["Annotate", "s:annotate.html"], ["Paleography", "s:paleography.html"], ["Provenance", "s:provenance.html"],
       ["2 Check", ""], ["Quick check", "g:quick"], ["Letters", "g:chars"], ["Words", "g:words"], ["Phrases", "g:phrases"], ["Masorah notes", "g:notes"], ["Review sheets", "g:align/sheets"],
@@ -147,14 +147,13 @@
   function admin() { if (location.port === "8080") return true; if (!LOCAL) return false; try { var u = JSON.parse(sessionStorage.getItem("masorah_user") || "null"); return !u || +u.level >= 4; } catch (e) { return false; } }
   var ADMIN = window.MasorahAdmin = admin(), CLOSED = ["architecture.html", "chat.html", "pipeline.html", "publish.html"];
   window.MasorahJuri = ["architecture.html", "chat.html", "pipeline.html", "pipeline-classic.html", "publish.html", "output.html"];
-  // About has a second page, App, for everybody who has signed in. A visitor sees About alone.
-  ITEMS = ITEMS.map(function (x) { return x[3] !== "user" ? x : ADMIN ? [x[0], x[1], [x[2][0], ["App", "g:app"], ["App for other users", "s:app.html"]]] : user() ? [x[0], x[1], x[2]] : [x[0], x[1]]; });
   if (!ADMIN) { ITEMS = ITEMS.filter(function (x) { return x[3] !== "admin"; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g"; })]; }); if (CLOSED.indexOf((location.pathname.split("/").pop() || "").toLowerCase()) >= 0) { var shut_ = function () { document.body.innerHTML = '<main style="max-width:640px;margin:18vh auto;padding:0 20px;font:20px/1.5 Georgia,serif;color:#3a2a10"><h1 style="font-size:28px">Only for the administrator</h1><p>This page belongs to the running of the agents. Sign in with an administrator account on the project computer.</p><p><a href="index.html" style="color:#7a5c14">To the first page</a></p></main>'; }; if (document.body) shut_(); else document.addEventListener("DOMContentLoaded", shut_); return window.MasorahNav = function (h) { h.remove(); }; } }
   if (!LOCAL) ITEMS = ITEMS.filter(function (x) { return x === "|" || x[1].charAt(0) !== "g" || x[2]; }).map(function (x) { return !x[2] ? x : [x[0], x[1], x[2].filter(function (y) { return y[1].charAt(0) !== "g" && y[1] !== "s:intf.html" && y[1] !== "s:deut32.html"; }).filter(function (y, i, a) { return y[1] || a[i + 1] && a[i + 1][1]; })]; });
   // The level this visitor or user is in, with the name, at the far right of the banner, with Sign in or Sign out. Only the current one is shown.
   function user() { try { return JSON.parse(sessionStorage.getItem("masorah_user") || "null"); } catch (e) { return null; } }
   function levels(banner) {
     var row = banner && banner.querySelector(".banner-row"); if (!row || row.querySelector(".mlev")) return; var u = user(), gate = location.port === "8080", have = gate || u && +u.level >= 4 ? 3 : u ? 2 : 1;
+    if (!LOCAL && !u) return;      // accounts are kept on the project computer, so nobody is asked to sign in on the internet
     var d = document.createElement("div"), w = document.createElement("span"), b = document.createElement("b"); d.className = "mlev"; d.setAttribute("aria-label", "Your access"); b.innerHTML = "Level " + have + "<i> " + ["Public", "Workbench", "Agents"][have - 1] + "</i>"; d.appendChild(b); d.appendChild(w);
     if (gate) w.textContent = "Mark Corley"; else if (u) { w.textContent = u.name || u.username; var o = document.createElement("button"); o.type = "button"; o.textContent = "Sign out"; o.onclick = function () { ["masorah_user", "masorah_token"].forEach(function (k) { sessionStorage.removeItem(k); }); ["masorah_session", "masorah_session_ts"].forEach(function (k) { localStorage.removeItem(k); }); location.href = S + "index.html"; }; w.appendChild(o); } else w.innerHTML = '<a href="' + S + 'login.html">Sign in</a>';
     row.appendChild(d);
